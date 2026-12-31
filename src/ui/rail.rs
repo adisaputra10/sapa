@@ -53,7 +53,7 @@ pub fn destination_id(destination: Destination) -> egui::Id {
 
 /// How far the macOS traffic lights reach past the rail: what a header
 /// beside the rail leaves free at its left. Zero elsewhere and in full
-/// screen. The caption buttons ZapFast draws on the left (GNOME) are not
+/// screen. The caption buttons Sapa draws on the left (GNOME) are not
 /// counted here: headers measure their room from `ui::caption_room`.
 pub fn lights_overhang(ctx: &egui::Context) -> f32 {
     lights_past(ctx, WIDTH)
@@ -80,7 +80,7 @@ pub(crate) fn badge_rect_id(destination: Destination) -> egui::Id {
 /// side. Beside the list the row is the title bar the buttons share with the
 /// headers. With the list hidden, macOS's lights have a strip of their own
 /// above the rail instead ([`super::macos_title_strip`]), and the caption
-/// buttons ZapFast draws on the left (GNOME's) their own row. Zero when no
+/// buttons Sapa draws on the left (GNOME's) their own row. Zero when no
 /// buttons sit over the rail.
 pub(crate) fn buttons_row(ctx: &egui::Context, hidden: bool, strip: bool) -> f32 {
     if strip || theme::traffic_light_inset(ctx) <= 0.0 {
@@ -99,6 +99,7 @@ pub enum Destination {
     Calls,
     Updates,
     Communities,
+    Telegram,
     /// The unread chats of every account, with a second account linked.
     AllUnread,
     Starred,
@@ -117,6 +118,7 @@ impl Destination {
             Self::Calls => app.page == Page::Calls,
             Self::Updates => app.page == Page::Updates,
             Self::Communities => app.page == Page::Communities,
+            Self::Telegram => app.page == Page::Telegram,
             Self::AllUnread => every,
             Self::Starred => app.page == Page::Chats && app.show_starred && !every,
             Self::Archived => chats && app.show_archived,
@@ -178,6 +180,11 @@ impl Destination {
                     actions.push(Action::Open(Page::Communities));
                 }
             }
+            Self::Telegram => {
+                if app.page != Page::Telegram {
+                    actions.push(Action::Open(Page::Telegram));
+                }
+            }
             Self::AllUnread => {
                 if !self.lit(app) {
                     actions.push(Action::ShowAllUnread(true));
@@ -220,7 +227,7 @@ pub fn show(app: &mut App, ui: &mut egui::Ui, hidden: bool) {
     let palette = app.palette;
     let strip = super::macos_title_strip(app, ui.ctx());
     // Beside the list, the window's buttons over the rail (the traffic
-    // lights, or the caption buttons ZapFast draws on the left) sit in one
+    // lights, or the caption buttons Sapa draws on the left) sit in one
     // title bar with the headers, so the rail's top takes the list's colour.
     let title_bar = !hidden && buttons_row(ui.ctx(), hidden, strip) > 0.0;
     // Its own panel id: sharing the list's would hand that resizable panel
@@ -271,12 +278,14 @@ pub fn show(app: &mut App, ui: &mut egui::Ui, hidden: bool) {
         .into_iter()
         .filter(|destination| destination.offered(app))
         .collect();
-        let foot = bottom.len() as f32 * (PLATE + GAP) + GAP + AVATAR + GAP;
+        // One more plate than destinations: the privacy blur's.
+        let foot = (bottom.len() + 1) as f32 * (PLATE + GAP) + GAP + AVATAR + GAP;
         let top = [
             Destination::Chats,
             Destination::Calls,
             Destination::Updates,
             Destination::Communities,
+            Destination::Telegram,
         ];
         let minimum = top.len() as f32 * PLATE
             + (top.len() - 1) as f32 * GAP
@@ -333,6 +342,8 @@ pub fn show(app: &mut App, ui: &mut egui::Ui, hidden: bool) {
             }
             let rest = (ui.available_height() - foot).max(0.0);
             ui.add_space(rest);
+            ui.add_space(GAP);
+            blur_button(app, ui, &palette);
             for destination in bottom {
                 ui.add_space(GAP);
                 destination_button(app, ui, &palette, destination, PLATE);
@@ -349,6 +360,42 @@ pub fn show(app: &mut App, ui: &mut egui::Ui, hidden: bool) {
     // beside the conversation the rail ends as the list does.
     if hidden {
         widgets::paint_edge_beside(ui, &palette, rect, app.locale.rtl());
+    }
+}
+
+/// Turns the privacy blur on and off, lit while it is on.
+fn blur_button(app: &mut App, ui: &mut egui::Ui, palette: &Palette) {
+    let on = app.settings.privacy_blur;
+    let text = if on {
+        gettext(app.locale, "Stop blurring chats (Ctrl+Shift+H)")
+    } else {
+        gettext(app.locale, "Blur chats for privacy (Ctrl+Shift+H)")
+    };
+    let label = super::keys::label(&text);
+    let (cell, _) = ui.allocate_exact_size(vec2(ui.available_width(), PLATE), Sense::hover());
+    let plate = Rect::from_center_size(cell.center(), Vec2::splat(PLATE));
+    let response = ui
+        .interact(plate, egui::Id::unique("nav-rail-blur"), Sense::click())
+        .on_hover_cursor(egui::CursorIcon::PointingHand);
+    theme::reveal_focus(&response);
+    response.widget_info(|| {
+        egui::WidgetInfo::selected(egui::Role::Button, ui.is_enabled(), on, label.as_str())
+    });
+    let hovered = response.hovered() || response.has_focus();
+    if on {
+        widgets::highlight_card(ui, palette, plate, palette.surface_active);
+    } else if hovered {
+        widgets::highlight_card(ui, palette, plate, palette.surface_hover);
+    }
+    let tint = if on || hovered {
+        palette.text
+    } else {
+        palette.secondary
+    };
+    let icon = if on { Icon::EyeOff } else { Icon::Eye };
+    theme::paint_icon(ui, icon, plate, ICON, tint);
+    if response.bidi_hover_text(label).clicked() {
+        app.actions.push(Action::TogglePrivacyBlur);
     }
 }
 
@@ -434,6 +481,7 @@ fn destination_button(
                 ),
             )
         }
+        Destination::Telegram => (Icon::Telegram, Stop::Telegram, "Telegram".to_owned()),
         Destination::AllUnread => {
             // As the app icon counts them: a muted number's chats stay out.
             badge = app.unread_chat_count_everywhere();

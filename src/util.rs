@@ -1052,9 +1052,9 @@ pub fn hue(seed: &str) -> f32 {
 }
 
 /// Embedded SVG app logo used across platform surfaces.
-const MARK: &[u8] = include_bytes!("../packaging/icons/zapfast.svg");
+const MARK: &[u8] = include_bytes!("../packaging/icons/sapa.svg");
 /// The same mark without its rim and shading, which blur below this size.
-const SMALL_MARK: &[u8] = include_bytes!("../packaging/icons/zapfast-small.svg");
+const SMALL_MARK: &[u8] = include_bytes!("../packaging/icons/sapa-small.svg");
 const SMALL_BELOW: usize = 40;
 
 /// Rasterizes the logo to straight-alpha RGBA.
@@ -1109,7 +1109,7 @@ fn plain_disc(size: usize) -> Vec<u8> {
 }
 
 /// Converts the logo to a monochrome macOS menu-bar template: the disc,
-/// with the bubble cut out of it.
+/// with the S cut out of it.
 pub fn tray_template_rgba(size: usize) -> Vec<u8> {
     // The flat mark at every size: a template has no room for shading.
     let mut rgba = render_mark(SMALL_MARK, size).unwrap_or_else(|| plain_disc(size));
@@ -1434,7 +1434,7 @@ mod tests {
     #[test]
     fn image_loader_reads_native_paths() {
         use egui::load::BytesPoll;
-        let dir = std::env::temp_dir().join(format!("zapfast-image-paths-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("sapa-image-paths-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("猫 photo 100% #1.png");
         std::fs::write(&path, b"image bytes").unwrap();
@@ -1554,7 +1554,7 @@ mod tests {
         // tray that asks for the themed icon then draws a missing-icon
         // marker (#396).
         let svg = std::str::from_utf8(MARK).expect("the icon is UTF-8");
-        assert!(!svg.contains("<filter"), "packaging/icons/zapfast.svg");
+        assert!(!svg.contains("<filter"), "packaging/icons/sapa.svg");
     }
 
     #[test]
@@ -1900,8 +1900,8 @@ mod tests {
         assert_eq!(icon[middle + 3], 255);
     }
 
-    /// The menu-bar template is the disc with the bubble cut out: solid in
-    /// the bubble's middle, clear along its outline and outside the disc.
+    /// The menu-bar template is the disc with the S cut out: solid in
+    /// the gaps of the S, clear along its stroke and outside the disc.
     #[test]
     fn the_tray_icon_counts_unread_chats_up_to_nine_and_more() {
         use super::{app_icon_rgba, tray_icons, tray_template_rgba};
@@ -1937,15 +1937,15 @@ mod tests {
     }
 
     #[test]
-    fn the_tray_template_cuts_the_bubble_out_of_the_disc() {
+    fn the_tray_template_cuts_the_s_out_of_the_disc() {
         let size = 64;
         let template = tray_template_rgba(size);
         let alpha = |x: usize, y: usize| template[(y * size + x) * 4 + 3];
         assert_eq!(alpha(0, 0), 0);
-        assert_eq!(alpha(32, 32), 255, "inside the bubble is disc");
+        assert_eq!(alpha(35, 24), 255, "inside the upper bowl of the S is disc");
         assert_eq!(alpha(32, 4), 255, "so is the rim above it");
         let outline = (0..32).map(|y| alpha(32, y)).min().unwrap();
-        assert!(outline < 40, "the outline is cut out: {outline}");
+        assert!(outline < 40, "the stroke is cut out: {outline}");
         assert!(
             template
                 .as_chunks::<4>()

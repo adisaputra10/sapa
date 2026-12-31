@@ -1,1 +1,1 @@
-zapfast-installer-v1
+sapa-installer-v1

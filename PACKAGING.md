@@ -5,9 +5,9 @@ it pins the shared CLI and nFPM versions and declares Linux amd64/arm64 inputs,
 DEB/RPM/Arch/AppImage contents, dependencies, recipe templates and downstream repositories.
 Application assets and native recipes stay in `packaging/`.
 
-Version 0.13.0 introduces the ZapFast name and `zapfast` binary. Its AUR recipes
+Version 0.13.0 introduces the Sapa name and `sapa` binary. Its AUR recipes
 provide and replace the corresponding FastsApp packages. The GitHub repository is
-`crmne/zapfast`, so source archives extract into `zapfast-VERSION`. Use the
+`crmne/zapfast`, so source archives extract into `sapa-VERSION`. Use the
 configuration from the matching tag to rebuild an older FastsApp release.
 Existing release files keep their original names.
 
@@ -61,8 +61,8 @@ pin together. Applications need no packaging Gemfile, lockfile or Ruby wrapper.
 
 ## Package repositories
 
-Linux machines can install and update ZapFast with their own package manager
-from the signed repositories at `https://pkgs.plenty.is`, which ZapFast shares
+Linux machines can install and update Sapa with their own package manager
+from the signed repositories at `https://pkgs.plenty.is`, which Sapa shares
 with Takt and the other apps published there under the name `plenty`: the DEB
 goes to apt at `/apt`, the RPM to dnf (and zypper) at `/rpm`, and the Arch
 package to pacman at `/arch`, all signed with the OpenPGP key
@@ -74,7 +74,7 @@ versions of each package. The AppImage is attached to the release only, and
 the AUR recipes are separate and unchanged.
 
 Each AppImage carries update information
-(`gh-releases-zsync|crmne|zapfast|latest|zapfast-*-x86_64.AppImage.zsync`, and
+(`gh-releases-zsync|crmne|sapa|latest|sapa-*-x86_64.AppImage.zsync`, and
 the same for `aarch64`), and its `.zsync` file is attached beside it, so
 AppImageUpdate and similar tools find the newest stable release and download
 only what changed. A prerelease's AppImage points at the newest stable release
@@ -192,39 +192,39 @@ Validate startup on clean Windows too; the import check does not exercise
 the interface or dynamically loaded libraries.
 
 Windows releases ship the portable zip and a per-user Windows Installer
-package, `zapfast-vX.Y.Z-<target>.msi`, built by native-packages from
-`packaging/windows/zapfast.wxs` (`packaging/windows/msi.rb`). Releases up to
+package, `sapa-vX.Y.Z-<target>.msi`, built by native-packages from
+`packaging/windows/sapa.wxs` (`packaging/windows/msi.rb`). Releases up to
 0.20.1 also shipped an Inno Setup program (`-setup.exe`); it is gone, because
 the package is the one winget's manifests install, and the one signed and tested.
 
 The package takes over a copy the Inno Setup program installed: it installs
 into that folder, removes Inno's uninstaller and its Settings > Apps entry, and
 leaves the user's data (session, archive, settings) alone, as they live
-outside the program folder. ZapFast 0.20.0 and later update to the package by
+outside the program folder. Sapa 0.20.0 and later update to the package by
 themselves (the updater prefers the `.msi`). Older versions look for a
 `-setup.exe` that new releases no longer have, so they stop finding updates;
 their users download the `.msi` once (`docs/_guide/download.md` says so).
-`packaging/windows/zapfast.iss` stays only so `test-installer.ps1` can make an
+`packaging/windows/sapa.iss` stays only so `test-installer.ps1` can make an
 Inno install for the package to take over.
 
 The package also registers the `whatsapp:` link scheme for the user, under
-`HKCU\Software\Classes`, as `zapfast.desktop` declares it on Linux: a link
-runs `zapfast.exe` with the link. When another program already registered
+`HKCU\Software\Classes`, as `sapa.desktop` declares it on Linux: a link
+runs `sapa.exe` with the link. When another program already registered
 `whatsapp:`, with a `whatsapp\shell\open\command` or a default verb of its
 own under `whatsapp\shell`, for the user or the whole machine, the package
 leaves the links to it; a registration that is exactly the command the
 replaced install wrote is renewed. Windows Installer removes these values by
 name on uninstall and when an update replaces the package, so a program that
-registered `whatsapp:` after ZapFast loses its registration then. `wa:`, which
-`zapfast.desktop` also declares, is left out because ZapFast does not read
+registered `whatsapp:` after Sapa loses its registration then. `wa:`, which
+`sapa.desktop` also declares, is left out because Sapa does not read
 `wa:` links.
 
 ## Windows signing
 
-Tag releases sign `zapfast.exe` and the MSI with Azure Artifact Signing, as
+Tag releases sign `sapa.exe` and the MSI with Azure Artifact Signing, as
 **PlentyLabs UG (haftungsbeschränkt) & Co. KG**, through native-packages:
 `windows.signing` in `native-packages.yaml` turns it on,
-`native-packages sign-windows` signs `zapfast.exe` before the zip and the MSI
+`native-packages sign-windows` signs `sapa.exe` before the zip and the MSI
 pack it, and `native-packages build` signs the MSI before recording its
 checksum. Each
 signature is SHA-256 Authenticode with Microsoft's RFC 3161 timestamp, checked
@@ -237,8 +237,8 @@ is shared by Carmine's Windows apps and managed in `crmne/terraform`
 
 No secret is involved. The Windows build jobs run in this repository's
 `windows-signing` environment, which deploys only from `v*` tags, and sign in
-through GitHub's OIDC token as the Entra app `GitHub zapfast Windows signing`.
-That app trusts only `repo:crmne@106617/zapfast@1350713137:environment:windows-signing` (GitHub's immutable subject, with the owner's and repository's ids) and holds
+through GitHub's OIDC token as the Entra app `GitHub sapa Windows signing`.
+That app trusts only `repo:crmne@106617/sapa@1350713137:environment:windows-signing` (GitHub's immutable subject, with the owner's and repository's ids) and holds
 the "Artifact Signing Certificate Profile Signer" role on the account. The
 environment's variables, none of them secret, are `AZURE_CLIENT_ID`,
 `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `AZURE_SIGNING_ENDPOINT`,
@@ -256,7 +256,7 @@ with this identity.
 
 ## Flatpak
 
-`packaging/flatpak/rocks.zapfast.ZapFast.yml` builds from source, with offline Cargo
+`packaging/flatpak/rocks.sapa.Sapa.yml` builds from source, with offline Cargo
 sources generated from the selected revision's lockfile. The adjacent bundle
 manifest reuses the Linux release binary, as in Spotifast. Both grant Wayland/X11,
 GPU, audio, network, keyring and tray access; attachments chosen by the user use
@@ -267,11 +267,11 @@ Generate a pinned Flathub checkout (Python needs `aiohttp`, `tomlkit` and `PyYAM
 
 ```sh
 packaging/flatpak/flathub.sh vX.Y.Z /path/to/flathub-checkout
-flatpak-builder --user --install --force-clean build-dir /path/to/flathub-checkout/rocks.zapfast.ZapFast.yml
+flatpak-builder --user --install --force-clean build-dir /path/to/flathub-checkout/rocks.sapa.Sapa.yml
 ```
 
 Flathub submission/review is a separate publication step; the manifest alone does
-not make ZapFast available in Flathub. A maintainer must submit it manually:
+not make Sapa available in Flathub. A maintainer must submit it manually:
 [Flathub's requirements](https://docs.flathub.org/docs/for-app-authors/requirements#generative-ai-policy)
 prohibit AI agents from submitting or writing submission interactions and require
 disclosure of generated material. Review the manifests and these changes before
@@ -281,7 +281,7 @@ in `checksums.txt`. No existing release files are replaced by this change.
 
 ## openSUSE OBS
 
-`packaging/rpm/zapfast.spec` builds ZapFast from its release source for the
+`packaging/rpm/sapa.spec` builds Sapa from its release source for the
 `home:paolino` OBS project. Fill in `@VERSION@` and `@DATE@` (in RPM changelog
 form, such as `Tue Nov 03 2026`), then build a source RPM and submit it. Cargo
 fetches the locked dependencies during the build, so the OBS package needs
@@ -289,16 +289,16 @@ network access during builds.
 
 ```sh
 sed -e "s/@VERSION@/X.Y.Z/g" -e "s/@DATE@/$(LC_ALL=C date '+%a %b %d %Y')/" \
-  packaging/rpm/zapfast.spec > zapfast.spec
-spectool -g -R zapfast.spec && rpmbuild -bs zapfast.spec
+  packaging/rpm/sapa.spec > sapa.spec
+spectool -g -R sapa.spec && rpmbuild -bs sapa.spec
 ```
 
-Fedora users install ZapFast from the RPM repository at `https://pkgs.plenty.is`
+Fedora users install Sapa from the RPM repository at `https://pkgs.plenty.is`
 (Package repositories above), which the one-line installer adds to dnf.
 
 ## Fedora COPR bridge
 
-The [paolino/zapfast](https://copr.fedorainfracloud.org/coprs/paolino/zapfast/)
+The [paolino/sapa](https://copr.fedorainfracloud.org/coprs/paolino/zapfast/)
 COPR is retired; its last regular build was 0.21.3. One more build, 0.22.1,
 moves its users to `pkgs.plenty.is` on their next `dnf upgrade`. The same spec
 makes it: on Fedora only (`%if 0%{?fedora}`) it adds a `%post` scriptlet,
@@ -311,8 +311,8 @@ makes it: on Fedora only (`%if 0%{?fedora}`) it adds a `%post` scriptlet,
 - never replaces either file, so a system where the installer ran stays as it
   is, and adds nothing when another key holds that name;
 - sets `enabled=0` in the COPR's repository file
-  (`_copr:copr.fedorainfracloud.org:paolino:zapfast.repo`, or the older
-  `_copr_paolino-zapfast.repo`), leaving the file in place;
+  (`_copr:copr.fedorainfracloud.org:paolino:sapa.repo`, or the older
+  `_copr_paolino-sapa.repo`), leaving the file in place;
 - never fails the transaction, changes nothing when run again, and does
   nothing on erase.
 
@@ -334,13 +334,13 @@ container with the config mounted read-only, from the `v0.22.1` tag:
 
 ```sh
 git fetch origin tag v0.22.1
-git archive --format=tar.gz --prefix=zapfast-0.22.1/ -o zapfast-0.22.1.tar.gz v0.22.1
+git archive --format=tar.gz --prefix=sapa-0.22.1/ -o sapa-0.22.1.tar.gz v0.22.1
 docker run --rm -v "$HOME/.config/copr:/root/.config/copr:ro" -v "$PWD:/work" -w /work fedora:44 sh -ec '
   dnf -y -q install rpm-build copr-cli
-  tar -xzOf zapfast-0.22.1.tar.gz zapfast-0.22.1/packaging/rpm/zapfast.spec |
-    sed -e "s/@VERSION@/0.22.1/g" -e "s/@DATE@/$(LC_ALL=C date "+%a %b %d %Y")/" > zapfast.spec
-  rpmbuild -bs --define "_sourcedir $PWD" --define "_srcrpmdir $PWD" zapfast.spec
-  copr-cli build paolino/zapfast zapfast-0.22.1-0.1.fc44.src.rpm'
+  tar -xzOf sapa-0.22.1.tar.gz sapa-0.22.1/packaging/rpm/sapa.spec |
+    sed -e "s/@VERSION@/0.22.1/g" -e "s/@DATE@/$(LC_ALL=C date "+%a %b %d %Y")/" > sapa.spec
+  rpmbuild -bs --define "_sourcedir $PWD" --define "_srcrpmdir $PWD" sapa.spec
+  copr-cli build paolino/sapa sapa-0.22.1-0.1.fc44.src.rpm'
 ```
 
 `git archive` makes the tag's tree that `Source0` names, without a download.
@@ -349,11 +349,11 @@ locked dependencies.
 
 ## winget
 
-`packaging/winget/` holds the manifests for the `crmne.ZapFast` package in
+`packaging/winget/` holds the manifests for the `crmne.Sapa` package in
 [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs). They install
 the per-user MSI of each stable release, which also takes over a copy installed
 by the Inno Setup installer; its fixed UpgradeCode tells winget which installed
-program is ZapFast. v0.19.0 and earlier ship no MSI, so the first winget
+program is Sapa. v0.19.0 and earlier ship no MSI, so the first winget
 version is the first release that does.
 
 Submission is a manual step for the maintainer, after the release's assets and
@@ -369,6 +369,6 @@ winget install --manifest /path/to/winget-pkgs/manifests/c/crmne/ZapFast/X.Y.Z
 Commit only that version's directory and open a pull request to
 `microsoft/winget-pkgs` (or use `wingetcreate submit` on the directory). Its
 validation installs the package and records anything else it needs. Later
-releases can reuse the same command or `wingetcreate update crmne.ZapFast`;
+releases can reuse the same command or `wingetcreate update crmne.Sapa`;
 change the templates here when the description or installers change, so the
 next submission keeps them.

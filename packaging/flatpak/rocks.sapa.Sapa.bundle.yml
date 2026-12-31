@@ -1,11 +1,11 @@
 # The release workflow's Flatpak: the binary the Linux job built, packaged
-# into the same sandbox as rocks.zapfast.ZapFast.yml describes. The
+# into the same sandbox as rocks.sapa.Sapa.yml describes. The
 # job unpacks the release tarball into built/ beside this file first.
-id: rocks.zapfast.ZapFast
+id: rocks.sapa.Sapa
 runtime: org.freedesktop.Platform
 runtime-version: '26.08'
 sdk: org.freedesktop.Sdk
-command: zapfast
+command: sapa
 finish-args:
   - --socket=wayland
   - --socket=fallback-x11
@@ -20,19 +20,19 @@ finish-args:
   - --talk-name=org.freedesktop.Notifications
   - --persist=.local/state
 modules:
-  - name: zapfast
+  - name: sapa
     buildsystem: simple
     build-commands:
-      - install -Dm755 zapfast /app/bin/zapfast
-      - install -Dm644 packaging/applications/*.desktop /app/share/applications/rocks.zapfast.ZapFast.desktop
-      - sed -i 's/^Icon=.*$/Icon=rocks.zapfast.ZapFast/;s/^StartupWMClass=zapfast$/StartupWMClass=rocks.zapfast.ZapFast/' /app/share/applications/rocks.zapfast.ZapFast.desktop
-      - install -Dm644 packaging/icons/zapfast.svg /app/share/icons/hicolor/scalable/apps/rocks.zapfast.ZapFast.svg
-      - install -Dm644 packaging/flatpak/rocks.zapfast.ZapFast.metainfo.xml /app/share/metainfo/rocks.zapfast.ZapFast.metainfo.xml
-      - install -Dm644 LICENSE /app/share/licenses/zapfast/LICENSE
+      - install -Dm755 sapa /app/bin/sapa
+      - install -Dm644 packaging/applications/*.desktop /app/share/applications/rocks.sapa.Sapa.desktop
+      - sed -i 's/^Icon=.*$/Icon=rocks.sapa.Sapa/;s/^StartupWMClass=sapa$/StartupWMClass=rocks.sapa.Sapa/' /app/share/applications/rocks.sapa.Sapa.desktop
+      - install -Dm644 packaging/icons/sapa.svg /app/share/icons/hicolor/scalable/apps/rocks.sapa.Sapa.svg
+      - install -Dm644 packaging/flatpak/rocks.sapa.Sapa.metainfo.xml /app/share/metainfo/rocks.sapa.Sapa.metainfo.xml
+      - install -Dm644 LICENSE /app/share/licenses/sapa/LICENSE
     sources:
       - type: dir
         path: built
       # Metainfo belongs to this packaging checkout, not the portable archive.
       - type: file
-        path: rocks.zapfast.ZapFast.metainfo.xml
+        path: rocks.sapa.Sapa.metainfo.xml
         dest: packaging/flatpak

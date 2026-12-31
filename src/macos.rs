@@ -24,7 +24,7 @@ struct MenuInput(Arc<Mutex<Vec<egui::Event>>>);
 
 impl egui::plugin::Plugin for MenuInput {
     fn debug_name(&self) -> &'static str {
-        "zapfast-macos-menu"
+        "sapa-macos-menu"
     }
 
     fn input_hook(&mut self, _ctx: &egui::Context, input: &mut egui::RawInput) {
@@ -49,9 +49,9 @@ fn item(id: &str, text: &str, shortcut: Option<&str>) -> MenuItem {
 fn build_menu(locale: crate::i18n::Locale) -> tray_icon::menu::Result<Menu> {
     use crate::i18n::{gettext, pgettext};
     let menu = Menu::new();
-    let app = Submenu::new("ZapFast", true);
+    let app = Submenu::new("Sapa", true);
     app.append_items(&[
-        &item("about", gettext(locale, "About ZapFast").as_ref(), None),
+        &item("about", gettext(locale, "About Sapa").as_ref(), None),
         &Native::separator(),
         &item(
             "settings",
@@ -61,13 +61,13 @@ fn build_menu(locale: crate::i18n::Locale) -> tray_icon::menu::Result<Menu> {
         &Native::separator(),
         &Native::services(None),
         &Native::separator(),
-        &Native::hide(Some(gettext(locale, "Hide ZapFast").as_ref())),
+        &Native::hide(Some(gettext(locale, "Hide Sapa").as_ref())),
         &Native::hide_others(None),
         &Native::show_all(None),
         &Native::separator(),
         &item(
             "quit",
-            gettext(locale, "Quit ZapFast").as_ref(),
+            gettext(locale, "Quit Sapa").as_ref(),
             Some("Super+KeyQ"),
         ),
     ])?;
@@ -149,11 +149,7 @@ fn build_menu(locale: crate::i18n::Locale) -> tray_icon::menu::Result<Menu> {
         // The window's zoom, not the setting.
         &Native::maximize(Some(pgettext(locale, "application menu", "Zoom").as_ref())),
         &Native::separator(),
-        &item(
-            "show-window",
-            gettext(locale, "Show ZapFast").as_ref(),
-            None,
-        ),
+        &item("show-window", gettext(locale, "Show Sapa").as_ref(), None),
     ])?;
     let help = Submenu::new(gettext(locale, "Help").as_ref(), true);
     help.append_items(&[
@@ -162,7 +158,7 @@ fn build_menu(locale: crate::i18n::Locale) -> tray_icon::menu::Result<Menu> {
             gettext(locale, "Keyboard Shortcuts").as_ref(),
             Some("Super+Slash"),
         ),
-        &item("help", gettext(locale, "ZapFast Help").as_ref(), None),
+        &item("help", gettext(locale, "Sapa Help").as_ref(), None),
     ])?;
     menu.append_items(&[&app, &file, &edit, &view, &window, &help])?;
     window.set_as_windows_menu_for_nsapp();

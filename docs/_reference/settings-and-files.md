@@ -6,38 +6,38 @@ nav_order: 0
 
 ## File locations
 
-ZapFast follows each platform's conventions. Each linked number has its own
+Sapa follows each platform's conventions. Each linked number has its own
 folder, `<id>` below, so files, caches, and keys never mix between numbers.
 On Linux:
 
 | What | Where | Notes |
 | --- | --- | --- |
-| Settings | `~/.config/zapfast/settings.json` | JSON, safe to edit, or declared with the [Home Manager module](/download/); the app lock password and the locked-chats code are kept only as salted verifiers |
-| Account list | `~/.config/zapfast/accounts.json` | Which numbers are linked here and which one is showing |
-| Session keys | `~/.local/state/zapfast/accounts/<id>/session.db` | Deleting it unlinks that number |
-| Message archive | `~/.local/state/zapfast/accounts/<id>/archive.db` | Encrypted; the only copy of history WhatsApp will not send again |
-| Per-number settings | `~/.local/state/zapfast/accounts/<id>/settings.json` | Notifications, receipts, typing, automatic downloads, background history, the last open chat, the chat-list chip or label, the theme, and the wallpaper |
-| Stickers and packs | `~/.local/state/zapfast/accounts/<id>/stickers/` | Plain WebP files; each pack is a folder |
-| Wallpaper image | `~/.local/state/zapfast/accounts/<id>/wallpaper.jpg` | Copy of the chosen picture (or `.png`, `.webp`, `.gif`) |
-| Notification sounds | `~/.local/state/zapfast/sounds/` | Copies of the chosen message and mention sounds |
-| Chat notification sounds | `~/.local/state/zapfast/accounts/<id>/chat-sounds/` | Copies of the sounds chosen for each chat |
-| Attachments, avatars | `~/.cache/zapfast/accounts/<id>/` | Safe to delete; available files download again when viewed |
-| Last run's log | `~/.local/state/zapfast/zapfast.log` | `--verbose` for more |
-| The run before's log | `~/.local/state/zapfast/zapfast.previous.log` | Kept for one more start |
-| Crash log | `~/.local/state/zapfast/panic.log` | Safe to delete |
+| Settings | `~/.config/sapa/settings.json` | JSON, safe to edit, or declared with the [Home Manager module](/download/); the app lock password and the locked-chats code are kept only as salted verifiers |
+| Account list | `~/.config/sapa/accounts.json` | Which numbers are linked here and which one is showing |
+| Session keys | `~/.local/state/sapa/accounts/<id>/session.db` | Deleting it unlinks that number |
+| Message archive | `~/.local/state/sapa/accounts/<id>/archive.db` | Encrypted; the only copy of history WhatsApp will not send again |
+| Per-number settings | `~/.local/state/sapa/accounts/<id>/settings.json` | Notifications, receipts, typing, automatic downloads, background history, the last open chat, the chat-list chip or label, the theme, and the wallpaper |
+| Stickers and packs | `~/.local/state/sapa/accounts/<id>/stickers/` | Plain WebP files; each pack is a folder |
+| Wallpaper image | `~/.local/state/sapa/accounts/<id>/wallpaper.jpg` | Copy of the chosen picture (or `.png`, `.webp`, `.gif`) |
+| Notification sounds | `~/.local/state/sapa/sounds/` | Copies of the chosen message and mention sounds |
+| Chat notification sounds | `~/.local/state/sapa/accounts/<id>/chat-sounds/` | Copies of the sounds chosen for each chat |
+| Attachments, avatars | `~/.cache/sapa/accounts/<id>/` | Safe to delete; available files download again when viewed |
+| Last run's log | `~/.local/state/sapa/sapa.log` | `--verbose` for more |
+| The run before's log | `~/.local/state/sapa/sapa.previous.log` | Kept for one more start |
+| Crash log | `~/.local/state/sapa/panic.log` | Safe to delete |
 
 Three environment variables put these folders somewhere else, each an absolute
-path to the folder itself: `ZAPFAST_CONFIG_DIR` for the settings and the
-account list, `ZAPFAST_STATE_DIR` for the numbers' folders and the logs, and
-`ZAPFAST_CACHE_DIR` for the cache. An empty or relative path is ignored. Set
-them before you link: ZapFast does not move existing files, and an archive moved
+path to the folder itself: `SAPA_CONFIG_DIR` for the settings and the
+account list, `SAPA_STATE_DIR` for the numbers' folders and the logs, and
+`SAPA_CACHE_DIR` for the cache. An empty or relative path is ignored. Set
+them before you link: Sapa does not move existing files, and an archive moved
 by hand cannot be opened, because its key in the keyring belongs to the folder
-it was made in. For a second set of numbers, change all three. Only one ZapFast
+it was made in. For a second set of numbers, change all three. Only one Sapa
 runs at a time, whatever its folders.
 
 Back up the archive if you need its history. WhatsApp sends only recent
-history to a new device, although ZapFast can request some older messages from
-the phone. Clearing the media cache makes ZapFast download attachments again.
+history to a new device, although Sapa can request some older messages from
+the phone. Clearing the media cache makes Sapa download attachments again.
 Each cached file's name starts with a digest of its chat and message, so one
 message's download never replaces another's; a document's own name follows it.
 A message deleted for everyone, or deleted for you, takes its downloaded file
@@ -45,7 +45,7 @@ out of the media cache, unless another message uses the same file; a deleted
 for everyone message also keeps no copy of its original in the archive. Files
 in a download folder you chose stay.
 Expired attachments may still be available through the phone.
-If a downloaded file has gone when you try to open it, ZapFast says so and its
+If a downloaded file has gone when you try to open it, Sapa says so and its
 message offers the download again, without a restart.
 A download is reported as complete only after its local path is recorded in
 the archive. If that write fails, the attachment shows a failure instead;
@@ -83,25 +83,25 @@ The mark never names the chat, a number, or an address. Files in the cache are
 not marked, and Linux has no such mark.
 
 On macOS, settings, state, and the logs are in
-`~/Library/Application Support/me.paolino.zapfast` and the caches in
-`~/Library/Caches/me.paolino.zapfast`. On Windows, settings are in
-`%APPDATA%\paolino\zapfast\config`, state and the logs in
-`%LOCALAPPDATA%\paolino\zapfast\data`, and the caches in
-`%LOCALAPPDATA%\paolino\zapfast\cache`.
+`~/Library/Application Support/me.paolino.sapa` and the caches in
+`~/Library/Caches/me.paolino.sapa`. On Windows, settings are in
+`%APPDATA%\paolino\sapa\config`, state and the logs in
+`%LOCALAPPDATA%\paolino\sapa\data`, and the caches in
+`%LOCALAPPDATA%\paolino\sapa\cache`.
 
-On first start, ZapFast moves the corresponding `fastsapp` directories (or
+On first start, Sapa moves the corresponding `fastsapp` directories (or
 `fastwhatsapp` from earlier versions), including the session, archive, saved
-stickers, and the remembered window size and position. Existing ZapFast
+stickers, and the remembered window size and position. Existing Sapa
 directories are never overwritten.
-Quit FastsApp first; launching ZapFast while it is running brings the existing
+Quit FastsApp first; launching Sapa while it is running brings the existing
 window forward. A single-number setup from before 0.19 moves into
 `accounts/1/` on first start, keyring key included; if that cannot finish (a
-locked keyring, or a folder already in the way), ZapFast stops without moving
+locked keyring, or a folder already in the way), Sapa stops without moving
 anything and says why in its log. If `accounts/1/` already holds a linked
-session, ZapFast uses it and leaves any older files beside it alone; an older
-ZapFast still installed can leave such files.
+session, Sapa uses it and leaves any older files beside it alone; an older
+Sapa still installed can leave such files.
 
-On Linux and macOS, ZapFast restricts its configuration, state, and cache
+On Linux and macOS, Sapa restricts its configuration, state, and cache
 directories to your user (`0700`) and stops at startup if it cannot. Windows
 uses the permissions inherited from your user profile.
 
@@ -114,7 +114,7 @@ Credential Manager. Back up both the archive and its keyring entry: copying
 only `archive.db` to another computer is not enough.
 
 If the keyring is locked or unavailable, unlock it and click **Retry**;
-ZapFast keeps the archive intact and waits before connecting. It never saves
+Sapa keeps the archive intact and waits before connecting. It never saves
 a replacement plaintext archive.
 
 A missing key is different from a locked keyring. Restore the original
@@ -123,7 +123,7 @@ creating new credentials will not help: neither can decrypt the existing
 archive. If the key cannot come back, **Start over…** renames the unreadable
 archive to `archive-unreadable-<date>.db`, forgets the linked session, and
 shows the linking screen; linking again brings recent history back from your
-phone. Remove the old ZapFast entry under **Linked devices** on the phone
+phone. Remove the old Sapa entry under **Linked devices** on the phone
 afterwards.
 
 Only the archive and its SQLite journal are encrypted. Session keys,
@@ -174,7 +174,7 @@ name or description, in the interface language or in English.
   on the right, rows start with their picture on the right, and back arrows
   point right. Your messages sit on the left. The window's own buttons stay in
   their corner.
-- **Custom title bar** (Windows and Linux, off by default): ZapFast draws
+- **Custom title bar** (Windows and Linux, off by default): Sapa draws
   its own title bar instead of the desktop's. The window buttons sit in the
   top corner of whichever pane is there (the open chat's header, the info
   panel, Settings, the Calls page, the call screen), on the left or the
@@ -194,32 +194,32 @@ name or description, in the interface language or in English.
   come into view. When off, click one to download it. Visible stickers still
   download automatically. Larger attachments download only when clicked.
 - **Fetch older history**: off by default, and set for
-  each number. When on, ZapFast asks the phone for older messages without you
+  each number. When on, Sapa asks the phone for older messages without you
   scrolling: the open chat first, then pinned chats and the ten most recently
   active ones (never channels). It sends at most one request every five
   minutes, since each one wakes the phone, and only while no other history request is waiting. Each chat is
-  asked for at most five pages each time ZapFast runs, and a chat the phone
+  asked for at most five pages each time Sapa runs, and a chat the phone
   does not answer goes to the back of the queue. Unanswered requests back off
   for that chat only; other chats keep the normal twenty-second gap. After
   three unanswered requests in a row, that chat's background recovery pauses
-  until one of those requests gets a late reply, or ZapFast reconnects or
+  until one of those requests gets a late reply, or Sapa reconnects or
   restarts. This does not mark history complete or prevent manual requests.
   A short chat you open asks the phone once; if nothing comes, a link at its
   top asks again.
   A matched background reply resets that chat's timeout count, even if late.
   Requests that cannot be sent still back off the whole account. Pages fetched
   this way go into the archive without moving the view. A chat the phone says
-  has nothing older is not asked again. When off, ZapFast does not ask the
+  has nothing older is not asked again. When off, Sapa does not ask the
   phone for older messages on its own: opening a chat stays quiet (an iPhone
   shows a "Finished syncing" notification for each request). It still asks
   when you scroll to the top of a chat, click **Load older messages from your
   phone** above an empty or short one, or choose **Reload earlier messages**.
   A poll you can see whose earlier votes are missing also asks for history
-  with this off, but only once each time ZapFast runs.
+  with this off, but only once each time Sapa runs.
 - **Keep chats archived**: on by default. When off, a new message, received or
   sent, brings an archived chat back to the list. Applies to all accounts here
   whose phone has not sent its own **Keep chats archived**; once a phone has,
-  ZapFast follows the phone for that account. It does not change the phone's
+  Sapa follows the phone for that account. It does not change the phone's
   setting.
 - **Pause other media while recording or playing**: pause music and videos in
   other apps while you record, or while a voice message, audio, or video plays
@@ -235,7 +235,7 @@ name or description, in the interface language or in English.
   number in the account switcher turns the same setting off and on for that
   number without switching to it.
 - **Show message content in notifications**: on by default. When off, every
-  notification says only "New message" from ZapFast, without the chat, the
+  notification says only "New message" from Sapa, without the chat, the
   sender, the text, or a picture, as behind the app lock. A chat with a sound
   of its own still plays it, so people nearby who know the sound can tell who
   wrote; every other notification plays the message sound. Clicking one still
@@ -243,11 +243,11 @@ name or description, in the interface language or in English.
 - **Message sound** and **Mention sound**: Pidgin's sounds, the system sound,
   none, or an audio file. On macOS, Pidgin's sounds and the system sound play
   with the notification, so Do Not Disturb, Focus, and the notification
-  settings for ZapFast silence them; an audio file of your own plays
-  regardless. ZapFast keeps its own copy of a chosen audio file (WAV, MP3 or
+  settings for Sapa silence them; an audio file of your own plays
+  regardless. Sapa keeps its own copy of a chosen audio file (WAV, MP3 or
   Ogg Vorbis, up to 10 MB), so moving or deleting the original keeps the
   sound; a chat's own sound is copied the same way. Copies no setting uses any
-  more are deleted the next time ZapFast starts.
+  more are deleted the next time Sapa starts.
 - **Play sounds for group messages**: when off, only mentions and replies to
   you make a sound in groups.
 - **Limit repeat notifications**: off by default. Choose **Direct messages**,
@@ -265,7 +265,7 @@ name or description, in the interface language or in English.
   From an audio interface with more than two input channels, the first two
   are recorded: connect the microphone to input 1 or 2.
 - **Speaker**: what voice messages, videos, calls, their ringing, and the
-  notification sounds ZapFast plays itself play through (the system sound,
+  notification sounds Sapa plays itself play through (the system sound,
   and on macOS every sound that plays with a notification, follow the
   system). The change waits until nothing plays: a sound already playing,
   or a video left paused, keeps the previous speaker until it ends or is
@@ -293,8 +293,8 @@ Settings opens.
   unaffected. With account read receipts off, reading a direct message still
   tells your own devices, so your phone stops counting it as unread; the sender
   is not told.
-  The chat ZapFast reopens when it starts stays unread until you press a key,
-  click, or scroll in the window, so starting ZapFast never sends receipts by
+  The chat Sapa reopens when it starts stays unread until you press a key,
+  click, or scroll in the window, so starting Sapa never sends receipts by
   itself. Unlocking the app lock does not count.
 - **Show when you are typing**: send typing and recording state.
 - **Last seen**, **Online**, **Profile photo**, **About**, **Groups**, **Read
@@ -302,23 +302,23 @@ Settings opens.
   servers and shared with your phone. They can be changed while connected.
 - **Blocked contacts**: view your WhatsApp account’s blocked contacts and unblock
   them, including people without a local chat. Changes require a connection.
-- **App lock**: hide ZapFast behind a password. See [App lock](#app-lock).
+- **App lock**: hide Sapa behind a password. See [App lock](#app-lock).
 
 **System**
 
-- **Keep running when the window closes** (Linux and Windows): keep ZapFast
-  linked in the tray. With this off ZapFast has no tray icon; an icon already
+- **Keep running when the window closes** (Linux and Windows): keep Sapa
+  linked in the tray. With this off Sapa has no tray icon; an icon already
   there leaves at the next start.
 - **Tray icon** (Linux and Windows): **Colour**, the default, or **White** or
   **Black** to match your panel or taskbar. The macOS menu bar draws its icon
   black or white to match itself, so there is nothing to choose there.
 - **Show in the menu bar** (macOS): the menu bar icon. Closing the window
-  always keeps ZapFast running in the Dock, which reopens it; **Quit**
-  (Command+Q) quits. With this off ZapFast has no menu bar icon; an icon
+  always keeps Sapa running in the Dock, which reopens it; **Quit**
+  (Command+Q) quits. With this off Sapa has no menu bar icon; an icon
   already there leaves at the next start, and **Start at login** opens the
   window, since the Dock cannot bring back a window that was never made.
 - **Start at login**: start in the tray without a window, where the platform
-  supports it. If the desktop's tray is not up yet, ZapFast waits up to 30
+  supports it. If the desktop's tray is not up yet, Sapa waits up to 30
   seconds for it, then opens the window, since a desktop without a tray could
   not bring it back. On macOS this is a login item under System Settings >
   General > Login Items, which macOS may ask you to allow there; inside a
@@ -328,7 +328,7 @@ Settings opens.
   checks off, and the line beside it shows the result.
 - **Download updates automatically**: download and verify a new release in the
   background; restarting stays your choice. Package managers and Flatpak update
-  ZapFast themselves.
+  Sapa themselves.
 - **Proxy**: for the WhatsApp connection, media, profile pictures, GIF search,
   Signal sticker imports, link previews for the messages you write, and update
   checks. It accepts `socks5h://host:port` (the proxy resolves names, as Tor
@@ -340,26 +340,26 @@ Settings opens.
   saved value that is not a proxy address at all is ignored. A call's
   signaling goes through the proxy, but its audio and video do not: they
   travel over UDP straight to WhatsApp's call relays, which see this
-  computer's address. ZapFast remembers approval for the
+  computer's address. Sapa remembers approval for the
   current proxy's protocol, host, and port. Changing any of those makes
-  ZapFast ask again. Changing only the username or password keeps approval.
+  Sapa ask again. Changing only the username or password keeps approval.
   On a ringing call, **Accept** opens the warning when the proxy still needs
   approval. Choose **Answer anyway** to answer or **Decline** to reject the
   call. If the proxy is already approved, **Accept** answers immediately.
   For a call link, the join confirmation includes the warning when the
   proxy needs approval.
-- **Company certificate authorities**: ZapFast trusts the certificate roots built
+- **Company certificate authorities**: Sapa trusts the certificate roots built
   into it, not the system's. On a network that re-signs TLS with its own
-  authority, the connection fails with "TLS failure". Start ZapFast with
-  `ZAPFAST_CA_BUNDLE` set to a PEM file, such as
+  authority, the connection fails with "TLS failure". Start Sapa with
+  `SAPA_CA_BUNDLE` set to a PEM file, such as
   `/etc/ssl/certs/ca-certificates.crt` on Debian and Ubuntu, and its
   certificates replace the built-in roots for the WhatsApp connection, linking,
   media, profile pictures and GIFs, with or without a proxy. A file that cannot
   be read or holds no usable certificate leaves the built-in roots in use.
   Signal sticker imports keep their pinned authority, and link previews and
-  update checks do not use `ZAPFAST_CA_BUNDLE`.
+  update checks do not use `SAPA_CA_BUNDLE`.
 - **GIPHY API key**: for GIF search, unless the build includes one. Set
-  `ZAPFAST_GIPHY_KEY` at compile time to include a default key. The earlier
+  `SAPA_GIPHY_KEY` at compile time to include a default key. The earlier
   `FASTSAPP_GIPHY_KEY` remains a fallback for existing builds.
 
 **Account** edits your WhatsApp name, About, and picture, and unlinks this
@@ -372,10 +372,10 @@ hints under the message box** in the Keyboard shortcuts dialog brings it back),
 **Also save to your phone's contacts** where you add or rename a contact, voice
 playback speed, and the chat list and search pane widths.
 
-ZapFast also remembers the window's size, position, and maximized state in
+Sapa also remembers the window's size, position, and maximized state in
 `settings.json`, including when reopening from the tray or a notification. The
 window opens at the same size whatever the interface's zoom. On Wayland the
-compositor controls placement, so ZapFast keeps the size without choosing the
+compositor controls placement, so Sapa keeps the size without choosing the
 position.
 
 Labels always get a chip each, in a row under the filter chips, once a label
@@ -391,10 +391,10 @@ the one above: it stays on only if both were on.
 ## App lock
 
 Like WhatsApp Web's screen lock, **Settings > Privacy > App lock** hides
-ZapFast behind a password of at least six characters. ZapFast then starts
+Sapa behind a password of at least six characters. Sapa then starts
 locked and locks again after 1 minute, 15 minutes (the default), or 1 hour
 without input, a choice under **Lock after**; time hidden in the tray counts.
-**Lock ZapFast** in the tray menu and `Ctrl+Shift+L` lock it at once.
+**Lock Sapa** in the tray menu and `Ctrl+Shift+L` lock it at once.
 
 While locked, the window shows only the lock screen. Messages keep arriving
 but stay unread, and notifications say only "New message", without the chat,
@@ -406,12 +406,12 @@ Wrong passwords make the next try wait, up to half a minute. **Forgot
 password? Unlink this computer** is the only way back in without it: it
 unlinks this computer and deletes the chats stored here. The app lock turns
 off once no account is left here, also when you unlink from your phone. If the
-message archive of an account does not open, ZapFast cannot delete its chats:
+message archive of an account does not open, Sapa cannot delete its chats:
 the app lock stays on and the lock screen says so. Unlock the keyring if it is
 locked, or restore the original one if the archive's key is missing, as described
-under [Archive encryption](#archive-encryption). Then quit ZapFast, start it
+under [Archive encryption](#archive-encryption). Then quit Sapa, start it
 again, and unlink. Closing the window can leave it running, and **Start over…**
-is there only while ZapFast is unlocked.
+is there only while Sapa is unlocked.
 
 The app lock keeps people using this computer out of your chats; it encrypts
 nothing beyond the archive, and someone who can edit your files can remove it
@@ -421,7 +421,7 @@ opens the other.
 
 ## Updates
 
-With **Check for updates** on, ZapFast asks GitHub once a day for a newer
+With **Check for updates** on, Sapa asks GitHub once a day for a newer
 release. **Update** in the banner downloads and verifies it, and **Restart to
 update** installs it when convenient. Downloads are checked against the
 release's SHA-256 checksums, whose manifest must carry a valid Ed25519
@@ -433,7 +433,7 @@ update server answered with an error page. Try again later."
 Release builds also carry GitHub provenance attestations
 (`gh attestation verify FILE -R crmne/zapfast`).
 
-The in-app updater handles portable downloads (keep `zapfast-portable.txt`
+The in-app updater handles portable downloads (keep `sapa-portable.txt`
 beside the executable), the Windows installer, and the macOS app in
 Applications. AUR, DEB, RPM, Flatpak, Nix, Cargo, and Homebrew installations
 update through their package manager; an AppImage is replaced by downloading
@@ -441,10 +441,10 @@ the new one, or by an updater such as AppImageUpdate.
 
 ## The log
 
-Each run starts `zapfast.log` afresh and records warnings and errors, never
+Each run starts `sapa.log` afresh and records warnings and errors, never
 message contents, phone numbers, or keys. Include the end of this file when
 reporting an issue. **Settings > Files > Log > Open** shows it. The run before
-is kept beside it as `zapfast.previous.log`: if ZapFast froze and you had to
+is kept beside it as `sapa.previous.log`: if Sapa froze and you had to
 restart it, that file holds what happened.
 
 During a call the log also records the call's numbers every few seconds: the
@@ -453,8 +453,8 @@ health. They are counts and sizes only.
 
 ### Saving a call's video for diagnosis
 
-To work on a video call's picture quality, start ZapFast with
-`ZAPFAST_CALL_VIDEO_DUMP` set to a folder. Each video call then writes the
+To work on a video call's picture quality, start Sapa with
+`SAPA_CALL_VIDEO_DUMP` set to a folder. Each video call then writes the
 video it sends and the video it receives there, as raw H.264
 (`<time>-<call>-sent.h264` and `-received.h264`), which `ffmpeg` and media
 players read. Nothing is written without the variable. The files are the
@@ -463,7 +463,7 @@ agreed, and delete the files when you are done.
 
 ### Saving a call's audio for diagnosis
 
-To work on echo cancellation, start ZapFast with `ZAPFAST_CALL_AUDIO_DUMP` set
+To work on echo cancellation, start Sapa with `SAPA_CALL_AUDIO_DUMP` set
 to a folder. Each call's microphone stream then writes four files there,
 `<time>-<stream>-reference.wav` (the other side's voice as your speaker played
 it), `-microphone.wav` (your microphone before any processing), `-output.wav`

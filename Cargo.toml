@@ -1,5 +1,5 @@
 [package]
-name = "zapfast"
+name = "sapa"
 version = "0.23.0"
 edition = "2024"
 rust-version = "1.98"
@@ -11,11 +11,11 @@ keywords = ["whatsapp", "chat", "egui", "messaging"]
 categories = ["gui"]
 
 [lib]
-name = "zapfast"
+name = "sapa"
 path = "src/lib.rs"
 
 [[bin]]
-name = "zapfast"
+name = "sapa"
 path = "src/main.rs"
 
 [dependencies]
@@ -71,7 +71,7 @@ tiny-skia = { version = "0.12", default-features = false, features = ["std", "si
 # and recent sticker sync events (#1538), boolean AB props (#1539), favorite
 # chats sync (#1544), media re-upload that works and expired downloads that no
 # longer force a media_conn refresh each (#1648, #1653, #1659; the 429s of
-# ZapFast #405), and the typed send, edit, picture and poll APIs (#1614, #1626,
+# Sapa #405), and the typed send, edit, picture and poll APIs (#1614, #1626,
 # #1630, #1640). Protobuf structs are non-exhaustive since #1676, so they are
 # built from `Default` and assigned field by field. Device-store
 # compatibility retains the legacy created_at column. All carried fixes have
@@ -89,7 +89,7 @@ tiny-skia = { version = "0.12", default-features = false, features = ["std", "si
 # that #1836 made fail closed: a stale stored primary identity is recovered
 # (#1864, #1866, #1868), kept across PN/LID migration (#1869), and an
 # unverifiable companion message asks for a retry instead of being dropped
-# (#1870, #1880, #1883); ZapFast #1052. Since 0.8.0 it decodes MLow's low-rate
+# (#1870, #1880, #1883); Sapa #1052. Since 0.8.0 it decodes MLow's low-rate
 # frames (#2067), holds the peer's last video rotation (#2161), keeps pictures
 # the depacketizer was splitting or dropping (#2162), and leaves a Bot
 # placeholder for a bot reply it cannot open (#2163). Since 0.9.0 our phone and
@@ -103,13 +103,18 @@ tiny-skia = { version = "0.12", default-features = false, features = ["std", "si
 # codecs, and the native UDP relay transport.
 whatsapp-rust = { git = "https://github.com/oxidezap/whatsapp-rust", rev = "5c78c7d9125a96c454a8060cf998a66edfaf90db", default-features = false, features = ["sqlite-storage", "tokio-transport", "tokio-runtime", "ureq-client", "tokio-native", "voip", "ring"] }
 tokio = { version = "1", features = ["rt-multi-thread", "sync", "time", "macros", "fs", "net", "io-util"] }
+# Telegram accounts (src/telegram). Without `sqlite-storage`, whose libsql
+# would link a second SQLite beside SQLCipher: the session is ours to keep.
+grammers-client = { version = "0.12", default-features = false }
+grammers-mtsender = "0.12"
+grammers-session = { version = "0.12", default-features = false }
 # Queue between the call's audio streams and the engine.
 async-channel = "2.5"
 # Opens the WhatsApp WebSocket through a proxy. Both crates are already
 # included through the Tokio transport at these versions.
 tokio-websockets = { version = "0.13.3", default-features = false, features = ["client"] }
 http = "1"
-# The WebSocket's TLS connector, built from ZAPFAST_CA_BUNDLE. Already in the
+# The WebSocket's TLS connector, built from SAPA_CA_BUNDLE. Already in the
 # tree through the Tokio transport.
 tokio-rustls = { version = "0.26", default-features = false }
 # Encodes HTTP proxy credentials. Already included through several crates.
@@ -169,7 +174,7 @@ openh264-sys2 = { version = "0.9", default-features = false }
 # has it.
 mp4 = { git = "https://github.com/crmne/mp4-rust", rev = "35560e94f5e871a2b2d88bfe964013b39af131e8" }
 # rodio decodes and mixes; fastframe-audio plays and records, so neither of
-# rodio's own device features is on. The crmne/rodio fork (branch `zapfast`)
+# rodio's own device features is on. The crmne/rodio fork (branch `sapa`)
 # is upstream's master, which carries what no release has yet:
 # RustAudio/rodio#833 (https://github.com/RustAudio/rodio/pull/833), without
 # which an MP4 with a picture and a sound track plays a tenth of a second of
@@ -221,10 +226,10 @@ fastframe-theme = { git = "https://github.com/crmne/fastframe", tag = "v0.20.0" 
 fastframe-log = { git = "https://github.com/crmne/fastframe", tag = "v0.20.0" }
 # The tray item: StatusNotifier on Linux, tray-icon on Windows and macOS.
 fastframe-tray = { git = "https://github.com/crmne/fastframe", tag = "v0.20.0" }
-# Keeps ZapFast running without a window, remembers its geometry, recovers it
+# Keeps Sapa running without a window, remembers its geometry, recovers it
 # off screen, and brings it forward on niri.
 fastframe-shell = { git = "https://github.com/crmne/fastframe", tag = "v0.20.0" }
-# Window chrome: centres the macOS traffic lights on ZapFast's own header and
+# Window chrome: centres the macOS traffic lights on Sapa's own header and
 # lets its headers move the window.
 fastframe-titlebar = { git = "https://github.com/crmne/fastframe", tag = "v0.20.0" }
 # One running copy per user: the lock, and the channel a second launch uses.
@@ -253,7 +258,7 @@ fastframe-file = { git = "https://github.com/crmne/fastframe", tag = "v0.20.0" }
 fastframe-audio = { git = "https://github.com/crmne/fastframe", tag = "v0.20.0" }
 # Self-update from GitHub releases with signed checksums, a helper and rollback.
 fastframe-update = { git = "https://github.com/crmne/fastframe", tag = "v0.20.0", features = ["reqwest"] }
-# The painters fastframe-ui's components draw with, taken from ZapFast's own
+# The painters fastframe-ui's components draw with, taken from Sapa's own
 # (Apple's Messages balloon, raised surfaces, where capitals centre), and the
 # pacing of decorative animations while a screen reader is attached.
 fastframe-ui = { git = "https://github.com/crmne/fastframe", tag = "v0.20.0" }
@@ -298,7 +303,7 @@ epaint_default_fonts = { git = "https://github.com/crmne/egui", rev = "2df0f7e8e
 # `Occluded` for the xdg-shell suspended state with commits on the app's behalf
 # while it isn't presenting (rust-windowing/winit#4709, #4710), macOS Quit
 # through close requests (winit#4692) with `take_quit_request` to tell a Quit
-# from a close click (which ZapFast does not call yet), and Windows drags between monitors of
+# from a close click (which Sapa does not call yet), and Windows drags between monitors of
 # different scale (winit#4694). eframe from the fork above calls the Occluded
 # API. File drops on Wayland (#178), with egui's clipboard on winit's one
 # data device: Hyprland sends the clipboard only to a client's first data
@@ -317,7 +322,7 @@ epaint_default_fonts = { git = "https://github.com/crmne/egui", rev = "2df0f7e8e
 # panicking (crmne/spotifast#1067).
 # On macOS a quit Apple Event's sender waits for the answer, and the held
 # letter stays out of the accent picker's choice.
-# A file drag on Wayland and X11 moves the cursor (crmne/winit#14), so ZapFast
+# A file drag on Wayland and X11 moves the cursor (crmne/winit#14), so Sapa
 # knows which chat the files are over, and a Windows window keeps DWM's frame
 # as it leaves fullscreen.
 winit = { git = "https://github.com/crmne/winit", rev = "6da77fa582d4945fc5f0843e835cee8a963c1789" }

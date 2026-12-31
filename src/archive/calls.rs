@@ -1,6 +1,6 @@
 //! Call entries: the calls of a chat as messages of their own kind, which is
 //! how WhatsApp files them too. They come from the phone's call-log messages
-//! in history and from the call records ZapFast files (the phone's call log
+//! in history and from the call records Sapa files (the phone's call log
 //! and the calls it took part in, under ids that start with
 //! [`crate::model::CALL_ENTRY_PREFIX`]).
 
@@ -56,7 +56,7 @@ impl Archive {
         )
     }
 
-    /// ZapFast's own entries for a call the phone has now filed itself: the
+    /// Sapa's own entries for a call the phone has now filed itself: the
     /// same side's local entries around `timestamp`. If either entry was
     /// cleared, retire it only on an exact call-id match.
     pub fn local_call_twins(
@@ -142,7 +142,7 @@ impl Archive {
         Ok(())
     }
 
-    /// The ids of ZapFast's own call entries in one chat.
+    /// The ids of Sapa's own call entries in one chat.
     pub fn local_call_entries(&self, chat: &str) -> Result<Vec<String>> {
         let mut statement = self.connection.prepare(
             "SELECT id FROM messages
@@ -531,10 +531,10 @@ mod tests {
         archive.ensure_chat(ada, "Ada").unwrap();
         archive.ensure_chat(grace, "Grace").unwrap();
         archive
-            .insert_message(&entry(ada, "zapfast-call-a", true, 100), None)
+            .insert_message(&entry(ada, "sapa-call-a", true, 100), None)
             .unwrap();
         archive
-            .insert_message(&entry(grace, "zapfast-call-b", false, 300), None)
+            .insert_message(&entry(grace, "sapa-call-b", false, 300), None)
             .unwrap();
         let mut text = entry(ada, "TEXT", false, 200);
         text.content = Content::Text {
@@ -544,7 +544,7 @@ mod tests {
         archive.insert_message(&text, None).unwrap();
         let log = archive.call_log(CALL_LOG_LIMIT).unwrap();
         let ids: Vec<&str> = log.iter().map(|entry| entry.id.as_str()).collect();
-        assert_eq!(ids, ["zapfast-call-b", "zapfast-call-a"]);
+        assert_eq!(ids, ["sapa-call-b", "sapa-call-a"]);
         assert_eq!(log[0].chat, grace);
     }
 
@@ -626,7 +626,7 @@ mod tests {
         let chat = "15550001111@s.whatsapp.net";
         archive.ensure_chat(chat, "Ada").unwrap();
         archive
-            .insert_message(&entry(chat, "zapfast-call-1", false, 100), None)
+            .insert_message(&entry(chat, "sapa-call-1", false, 100), None)
             .unwrap();
         archive
             .insert_message(&entry(chat, "PHONE-CALL-LOG", false, 200), None)

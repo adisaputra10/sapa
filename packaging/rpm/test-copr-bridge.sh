@@ -14,8 +14,8 @@ bridge=$(cd -- "$(dirname -- "$0")" && pwd)/copr-bridge.sh
 fingerprint=B0B95BF2B3E883399AD408210F7B5D50F63E25E8
 repo=/etc/yum.repos.d/plenty.repo
 key=/etc/pki/rpm-gpg/RPM-GPG-KEY-plenty
-copr=/etc/yum.repos.d/_copr:copr.fedorainfracloud.org:paolino:zapfast.repo
-old_copr=/etc/yum.repos.d/_copr_paolino-zapfast.repo
+copr=/etc/yum.repos.d/_copr:copr.fedorainfracloud.org:paolino:sapa.repo
+old_copr=/etc/yum.repos.d/_copr_paolino-sapa.repo
 
 [ "$(id -u)" -eq 0 ] && { [ -e /run/.containerenv ] || [ -e /.dockerenv ]; } ||
   { echo "Run this as root in a throwaway container: it writes to /etc." >&2; exit 1; }
@@ -26,7 +26,7 @@ pass() { echo "ok: $*"; }
 same() { [ "$(md5sum <"$1")" = "$(md5sum <"$2")" ]; }
 reset() { rm -f "$repo" "$key" "$copr" "$old_copr"; }
 copr_repo() {
-  printf '[copr:copr.fedorainfracloud.org:paolino:zapfast]\nname=Copr repo for zapfast owned by paolino\nbaseurl=https://download.copr.fedorainfracloud.org/results/paolino/zapfast/fedora-$releasever-$basearch/\nenabled=1\ngpgcheck=1\n' >"$1"
+  printf '[copr:copr.fedorainfracloud.org:paolino:sapa]\nname=Copr repo for sapa owned by paolino\nbaseurl=https://download.copr.fedorainfracloud.org/results/paolino/zapfast/fedora-$releasever-$basearch/\nenabled=1\ngpgcheck=1\n' >"$1"
 }
 bridge() { sh "$bridge" || fail "the scriptlet exited $?"; }
 
@@ -58,7 +58,7 @@ same "$repo" "$work/repo" || fail "plenty.repo differs from the installer's"
 same "$key" "$work/key" || fail "the key file differs from the bundled key"
 [ "$(stat -c %a "$repo") $(stat -c %a "$key")" = "644 644" ] || fail "modes are not 0644"
 [ ! -e "$copr" ] && [ ! -e "$old_copr" ] || fail "made a COPR file"
-ls /etc/yum.repos.d /etc/pki/rpm-gpg | grep -q zapfast-new && fail "left a temporary file"
+ls /etc/yum.repos.d /etc/pki/rpm-gpg | grep -q sapa-new && fail "left a temporary file"
 pass "fresh system gets the installer's plenty.repo and key"
 
 # A COPR user: the COPR turned off in place, and a second run changes nothing.
@@ -101,11 +101,11 @@ pass "another key under that name: nothing changed"
 # A write that fails still lets the transaction finish, and adds nothing.
 reset
 copr_repo "$copr"
-mkdir -p "$key.zapfast-new"
+mkdir -p "$key.sapa-new"
 bridge
 [ ! -e "$key" ] && [ ! -e "$repo" ] || fail "wrote files after a failed write"
 grep -q '^enabled=1$' "$copr" || fail "turned the COPR off after a failed write"
-rmdir "$key.zapfast-new"
+rmdir "$key.sapa-new"
 pass "a failed write exits 0 and changes nothing"
 reset
 echo "all copr-bridge checks passed"

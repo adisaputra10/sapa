@@ -1,4 +1,4 @@
-//! ZapFast internals exposed for diagnostics and tests.
+//! Sapa internals exposed for diagnostics and tests.
 
 pub mod a11y;
 pub mod account;
@@ -59,6 +59,7 @@ pub mod sounds;
 pub mod sticker_meta;
 pub mod sticker_search;
 pub mod target;
+pub mod telegram;
 pub mod theme;
 pub mod timestretch;
 pub mod tls;

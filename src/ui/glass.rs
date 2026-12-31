@@ -23,9 +23,60 @@ const PASSES: usize = 1;
 /// gathers the colours behind it.
 const SATURATION: f32 = 1.3;
 
+/// How strongly a region is blurred.
+#[derive(Clone, Copy)]
+struct Strength {
+    downscale: i32,
+    passes: usize,
+    saturation: f32,
+    /// Cover the region in flat grey where the context cannot blur.
+    must_hide: bool,
+}
+
+/// The header's glass: the letters under it stay faintly legible.
+const HEADER: Strength = Strength {
+    downscale: DOWNSCALE,
+    passes: PASSES,
+    saturation: SATURATION,
+    must_hide: false,
+};
+
+/// The privacy blur: nothing under it can be read.
+const PRIVATE: Strength = Strength {
+    downscale: 4,
+    passes: 3,
+    saturation: 1.0,
+    must_hide: true,
+};
+
+fn enabled_id() -> egui::Id {
+    egui::Id::unique("privacy-blur")
+}
+
+/// Says whether this frame blurs private content.
+pub fn set_private(ctx: &egui::Context, on: bool) {
+    ctx.data_mut(|data| data.insert_temp(enabled_id(), on));
+}
+
+/// Blurs what is already drawn in `rect` while the privacy blur is on, unless
+/// the pointer is over it or `reveal` says it is in use. Call it after the
+/// content it hides.
+pub fn veil(ui: &egui::Ui, rect: egui::Rect, reveal: bool) {
+    let on = ui.ctx().data(|data| data.get_temp::<bool>(enabled_id()));
+    let rect = rect.intersect(ui.clip_rect());
+    if on != Some(true) || reveal || !rect.is_positive() || ui.rect_contains_pointer(rect) {
+        return;
+    }
+    ui.painter().add(callback(rect, 0.0, PRIVATE));
+}
+
 /// A paint callback that frosts `rect`, the bottom `fade` points easing from
 /// blurred to sharp.
 pub fn shape(rect: egui::Rect, fade: f32) -> egui::Shape {
+    callback(rect, fade, HEADER)
+}
+
+fn callback(rect: egui::Rect, fade: f32, strength: Strength) -> egui::Shape {
     egui::Shape::Callback(egui::PaintCallback {
         rect,
         callback: Arc::new(egui_glow::CallbackFn::new(move |info, painter| {
@@ -40,7 +91,21 @@ pub fn shape(rect: egui::Rect, fade: f32) -> egui::Shape {
             }
             if let Some((_, Some(glass))) = glass.as_mut() {
                 // SAFETY: as above.
-                unsafe { glass.frost(gl, &info, fade) };
+                unsafe { glass.frost(gl, &info, fade, strength) };
+            } else if strength.must_hide {
+                let clip = info.clip_rect_in_pixels();
+                // SAFETY: as above.
+                unsafe {
+                    gl.enable(glow::SCISSOR_TEST);
+                    gl.scissor(
+                        clip.left_px,
+                        clip.from_bottom_px,
+                        clip.width_px,
+                        clip.height_px,
+                    );
+                    gl.clear_color(0.5, 0.5, 0.5, 1.0);
+                    gl.clear(glow::COLOR_BUFFER_BIT);
+                }
             }
         })),
     })
@@ -139,7 +204,13 @@ impl Glass {
     }
 
     /// Blurs the region of the bound framebuffer under `info`'s rectangle.
-    unsafe fn frost(&mut self, gl: &glow::Context, info: &egui::PaintCallbackInfo, fade: i32) {
+    unsafe fn frost(
+        &mut self,
+        gl: &glow::Context,
+        info: &egui::PaintCallbackInfo,
+        fade: i32,
+        strength: Strength,
+    ) {
         let region = info.viewport_in_pixels();
         let clip = info.clip_rect_in_pixels();
         let (x, y, w, h) = (
@@ -151,7 +222,10 @@ impl Glass {
         if w <= 0 || h <= 0 {
             return;
         }
-        let small = ((w / DOWNSCALE).max(1), (h / DOWNSCALE).max(1));
+        let small = (
+            (w / strength.downscale).max(1),
+            (h / strength.downscale).max(1),
+        );
         unsafe {
             let screen = gl.get_parameter_framebuffer(glow::DRAW_FRAMEBUFFER_BINDING);
             self.sharp.resize(gl, (w, h));
@@ -183,7 +257,7 @@ impl Glass {
             gl.uniform_1_i32(gl.get_uniform_location(self.blur, "u_texture").as_ref(), 0);
             let step = gl.get_uniform_location(self.blur, "u_step");
             gl.viewport(0, 0, small.0, small.1);
-            for _ in 0..PASSES {
+            for _ in 0..strength.passes {
                 for (from, to, direction) in [(0, 1, (1.0, 0.0)), (1, 0, (0.0, 1.0))] {
                     gl.bind_framebuffer(glow::DRAW_FRAMEBUFFER, Some(self.small[to].framebuffer));
                     gl.bind_texture(glow::TEXTURE_2D, Some(self.small[from].texture));
@@ -214,7 +288,7 @@ impl Glass {
             gl.uniform_1_i32(uniform("u_sharp").as_ref(), 0);
             gl.uniform_1_i32(uniform("u_blur").as_ref(), 1);
             gl.uniform_1_f32(uniform("u_fade").as_ref(), fade as f32 / h as f32);
-            gl.uniform_1_f32(uniform("u_saturation").as_ref(), SATURATION);
+            gl.uniform_1_f32(uniform("u_saturation").as_ref(), strength.saturation);
             gl.draw_arrays(glow::TRIANGLES, 0, 3);
             gl.bind_texture(glow::TEXTURE_2D, None);
             gl.active_texture(glow::TEXTURE0);

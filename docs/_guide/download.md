@@ -1,12 +1,12 @@
 ---
 title: Download
-description: Get ZapFast for Linux, macOS, or Windows, with install instructions for each.
+description: Get Sapa for Linux, macOS, or Windows, with install instructions for each.
 nav_order: 1
 seo:
   title: Download for Linux, macOS, and Windows
 ---
 
-{% assign v = site.zapfast_version %}
+{% assign v = site.sapa_version %}
 {% assign name = site.release_asset_prefix %}
 {% assign app = site.release_app_name %}
 {% assign base = "https://github.com/crmne/zapfast/releases/download/v" | append: v %}
@@ -80,7 +80,7 @@ the [releases page](https://github.com/crmne/zapfast/releases).
 [Download for Mac]({{ base }}/{{ name }}-v{{ v }}-macos-universal.dmg), open
 it and drag **{{ app }}** to **Applications**. It is signed and notarized by
 Apple, so it opens without changing any security setting. Homebrew users can
-run `brew install --cask crmne/tap/zapfast` themselves.
+run `brew install --cask crmne/tap/sapa` themselves.
 
 ### Windows ZIP
 
@@ -122,10 +122,10 @@ yay -S {{ name }}-git    # built from the latest commit
 ### Gentoo
 
 Enable and sync the [GURU overlay](https://wiki.gentoo.org/wiki/Project:GURU/Information_for_End_Users)
-first. Portage cannot find `gui-apps/zapfast` until GURU is set up:
+first. Portage cannot find `gui-apps/sapa` until GURU is set up:
 
 ```sh
-sudo emerge --ask gui-apps/zapfast
+sudo emerge --ask gui-apps/sapa
 ```
 
 ### Flatpak
@@ -182,7 +182,7 @@ nix profile install github:crmne/zapfast
 ```
 
 NixOS configurations can add the repository as a flake input and include
-`inputs.zapfast.packages.${pkgs.system}.default` in
+`inputs.sapa.packages.${pkgs.system}.default` in
 `environment.systemPackages`.
 
 #### Home Manager
@@ -191,9 +191,9 @@ The flake's [Home Manager](https://github.com/nix-community/home-manager)
 module installs {{ app }} and declares its settings:
 
 ```nix
-imports = [ inputs.zapfast.homeManagerModules.default ];
+imports = [ inputs.sapa.homeManagerModules.default ];
 
-programs.zapfast = {
+programs.sapa = {
   enable = true;
   settings = {
     check_for_updates = false;
@@ -224,5 +224,5 @@ file for each key in `secretFiles`, for example one that sops-nix or agenix
 decrypts. The module reads those files when it activates:
 
 ```nix
-programs.zapfast.secretFiles.proxy = config.sops.secrets.zapfast-proxy.path;
+programs.sapa.secretFiles.proxy = config.sops.secrets.sapa-proxy.path;
 ```

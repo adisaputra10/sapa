@@ -11,7 +11,7 @@ pub mod communities;
 pub mod conversation;
 pub mod dialogs;
 pub(crate) mod focus;
-mod glass;
+pub(crate) mod glass;
 pub mod image_editor;
 pub mod image_preview;
 pub mod info;
@@ -32,6 +32,7 @@ pub mod picker;
 pub mod polls;
 pub mod rail;
 pub mod settings;
+mod telegram;
 pub mod update;
 pub mod updates;
 mod viewfinder;
@@ -50,6 +51,7 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
     let ctx = ui.ctx().clone();
     let ctx = &ctx;
     mirror::set_rtl(ctx, app.locale.rtl());
+    glass::set_private(ctx, app.settings.privacy_blur);
     track_keyboard_focus(ctx);
     info::release_thumbnails(app, ctx);
     picker::release_gif_animations(app, ctx);
@@ -159,7 +161,7 @@ fn list_pane_only(app: &App) -> bool {
         Page::Calls => app.current_chat().is_none() || !app.call_picked(),
         Page::Updates => app.status_viewer.is_none() && !app.status_composing,
         Page::Communities => app.current_chat().is_none() && app.selected_community.is_none(),
-        Page::Settings | Page::Wallpaper => false,
+        Page::Telegram | Page::Settings | Page::Wallpaper => false,
     }
 }
 
@@ -204,8 +206,9 @@ fn main_view(app: &mut App, ui: &mut egui::Ui, list_only: bool) {
         title_strip(app, ui);
     }
     if !narrow(ui.ctx()) && !crowded {
-        rail::show(app, ui, !full_list);
-        if full_list {
+        // Telegram has its own list, so the rail stands alone beside it.
+        rail::show(app, ui, !full_list && app.page != Page::Telegram);
+        if full_list && app.page != Page::Telegram {
             chats::show(app, ui);
         }
     }
@@ -223,6 +226,7 @@ fn main_view(app: &mut App, ui: &mut egui::Ui, list_only: bool) {
             );
             match app.page {
                 Page::Settings => settings::show(app, ui),
+                Page::Telegram => telegram::show(app, ui),
                 Page::Chats => conversation::show(app, ui),
                 // The open chat stays beside the call history.
                 Page::Calls if app.current_chat().is_some() => conversation::show(app, ui),
@@ -605,7 +609,7 @@ fn drop_target(app: &mut App, ctx: &egui::Context) {
 }
 
 /// Connection and history-sync banner.
-/// What the banner needs beside the caption buttons ZapFast draws: its line
+/// What the banner needs beside the caption buttons Sapa draws: its line
 /// and a button.
 const BANNER_MIN_CONTENT: f32 = 320.0;
 
@@ -630,7 +634,7 @@ fn banner(app: &mut App, ui: &mut egui::Ui) {
             let update = update.as_ref().expect("checked above");
             (
                 Icon::Info,
-                crate::i18n::gettext(app.locale, "ZapFast {version} is available")
+                crate::i18n::gettext(app.locale, "Sapa {version} is available")
                     .replace("{version}", &update.version),
                 palette.accent,
                 false,
@@ -678,7 +682,7 @@ fn banner(app: &mut App, ui: &mut egui::Ui) {
         .show(ui, |ui| {
             // Over a page with no header (Settings, or no chat open) the
             // banner takes the top-right corner from the caption buttons
-            // ZapFast draws, beside them or under them.
+            // Sapa draws, beside them or under them.
             let room = caption_room(ui.ctx(), ui.max_rect(), BANNER_MIN_CONTENT);
             caption_drag(ui, ui.max_rect().with_max_y(ui.max_rect().top() + room.top));
             ui.add_space(room.top);
@@ -866,7 +870,7 @@ fn toasts(app: &mut App, ctx: &egui::Context) {
 
 /// Draggable space across the top of the linking and lock screens, which
 /// have no header: for the macOS traffic lights, or for the caption buttons
-/// ZapFast draws.
+/// Sapa draws.
 fn titlebar_strip(app: &App, ui: &mut egui::Ui) {
     let linked = app.is_linked() && !app.app_lock.is_locked();
     if linked {
@@ -969,7 +973,7 @@ pub fn titlebar_drag(ui: &mut egui::Ui, rect: egui::Rect) {
     fastframe_titlebar::drag(ui, rect);
 }
 
-/// Makes `rect` drag the window while ZapFast draws the title bar, for the
+/// Makes `rect` drag the window while Sapa draws the title bar, for the
 /// places macOS leaves to its own title bar strip: the pages, the panels at
 /// the right, and the screens over the window. Call it before the widgets
 /// inside `rect`, so they keep their clicks.
@@ -979,7 +983,7 @@ pub(crate) fn caption_drag(ui: &mut egui::Ui, rect: egui::Rect) {
     }
 }
 
-/// Where a header's own widgets go beside the caption buttons ZapFast draws
+/// Where a header's own widgets go beside the caption buttons Sapa draws
 /// (see [`caption_room`]).
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub(crate) struct CaptionRoom {
@@ -993,7 +997,7 @@ pub(crate) struct CaptionRoom {
 }
 
 /// The room a header laid out in `rect` leaves for the caption buttons
-/// ZapFast draws over the window's top corners. Only a header that reaches
+/// Sapa draws over the window's top corners. Only a header that reaches
 /// a corner shares it: the buttons' room at that end, less what already
 /// separates the header from the window's edge. A header whose own widgets
 /// need `min_content` beside the buttons and do not get it goes under them
@@ -1032,7 +1036,7 @@ pub(crate) fn caption_room(ctx: &egui::Context, rect: egui::Rect, min_content: f
 }
 
 /// Where a screen that covers `window` puts the controls it would draw in
-/// `row`, at its top: in line with the caption buttons ZapFast draws and
+/// `row`, at its top: in line with the caption buttons Sapa draws and
 /// beside them, or in `row` itself without them. The space down to the row's
 /// bottom drags the window, so call it before drawing the controls.
 pub(crate) fn cover_row(ui: &mut egui::Ui, window: egui::Rect, row: egui::Rect) -> egui::Rect {
@@ -1056,7 +1060,7 @@ pub(crate) fn cover_row(ui: &mut egui::Ui, window: egui::Rect, row: egui::Rect) 
 /// The areas `fastframe_titlebar::controls` draws the caption buttons in.
 const CAPTION_AREAS: [&str; 2] = ["fastframe-titlebar-left", "fastframe-titlebar-right"];
 
-/// The height the caption buttons ZapFast draws are centred at: not the
+/// The height the caption buttons Sapa draws are centred at: not the
 /// middle of their footprint, which counts the margin above them. `None`
 /// before they were first drawn.
 pub(crate) fn caption_middle(ctx: &egui::Context) -> Option<f32> {
@@ -1066,7 +1070,7 @@ pub(crate) fn caption_middle(ctx: &egui::Context) -> Option<f32> {
         .map(|buttons| buttons.center().y)
 }
 
-/// The caption buttons ZapFast draws, over the window's top corners and
+/// The caption buttons Sapa draws, over the window's top corners and
 /// above everything else in it, and the resizable edges, while the custom
 /// title bar is on (Windows and Linux).
 fn window_chrome(app: &App, ui: &mut egui::Ui) {

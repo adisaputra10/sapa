@@ -1,16 +1,16 @@
 ---
 layout: home
-title: ZapFast
+title: Sapa
 markdown_styles: false
 description: A free, open-source WhatsApp client for Linux, Mac and Windows, with no browser engine inside. Chats, calls, voice messages and several numbers.
 seo:
-  title: "ZapFast: native WhatsApp client for Linux, Mac and Windows"
+  title: "Sapa: native WhatsApp client for Linux, Mac and Windows"
   full_title: true
-  share_title: "ZapFast: WhatsApp, native and fast"
+  share_title: "Sapa: WhatsApp, native and fast"
   share_description: A WhatsApp client for Linux, Mac and Windows with no browser engine inside. Free and open source.
   image:
     path: /assets/images/social-card.png
-    alt: "ZapFast: WhatsApp, native and fast. A desktop app with no browser inside, with the ZapFast window below showing a demo group chat."
+    alt: "Sapa: WhatsApp, native and fast. A desktop app with no browser inside, with the Sapa window below showing a demo group chat."
     width: 1200
     height: 630
 permalink: /
@@ -22,5 +22,5 @@ download:
 ---
 
 {::nomarkdown}
-{% include zapfast/home.html %}
+{% include sapa/home.html %}
 {:/nomarkdown}

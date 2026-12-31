@@ -14,3 +14,6 @@
 /packaging/flatpak/flatpak-cargo-generator.py
 /.flatpak-builder/
 /build-dir/
+
+# The builder's own Telegram API keys (see build.rs).
+/telegram.keys

@@ -1,5 +1,5 @@
 ---
-title: Using ZapFast
+title: Using Sapa
 description: Send messages, open chats from links, and use attachments, interactive messages, voice messages, and keyboard shortcuts.
 redirect_from:
   - /using-fastsapp/
@@ -12,13 +12,13 @@ Undo and redo in the message field apply to its current chat and account.
 Switching chats or accounts, closing a chat, or unlinking clears the editor's
 undo history. Saved drafts remain available when you return to their chat.
 
-ZapFast reconnects by itself after a lost connection, within about five
+Sapa reconnects by itself after a lost connection, within about five
 seconds once it notices. Text refused while offline goes back to its chat's
 composer, unless that chat already has other text there.
 
 A new connection error replaces the previous warning for that account.
-When the account reconnects, ZapFast clears the warning unless another
-account still has the same error. ZapFast shows at most three error
+When the account reconnects, Sapa clears the warning unless another
+account still has the same error. Sapa shows at most three error
 notifications at a time, so other errors can push an older warning off
 the screen before the account reconnects.
 
@@ -71,7 +71,7 @@ for any mention. Edits update the visible mentions. Editing an existing `@all`
 mention does not notify everyone again; adding `@all` in an edit requests a new
 notification. Forwarding or quoting an `@all` message does not notify everyone
 again. A forwarded message notifies nobody it mentions: each mention is
-written out as the name that person has in ZapFast (their contact name, the
+written out as the name that person has in Sapa (their contact name, the
 name on their profile, or their number).
 A group where an unread message mentions you, or everyone, shows **@**
 beside its unread count in the chat list, even when muted, and opening it shows
@@ -86,21 +86,21 @@ five seconds ago may show its first frame for a moment when it plays again.
 In a conversation, holding the pointer over a GIF or animated sticker plays it,
 also while another window is in front.
 
-When you write a new text message with a web link and pause, ZapFast fetches
+When you write a new text message with a web link and pause, Sapa fetches
 that page, and its picture from wherever the page says it is, directly, through
 your proxy if one is set, and shows a preview card above the message box for
-the first link. ZapFast ignores title, description and picture tags inside
+the first link. Sapa ignores title, description and picture tags inside
 scripts, styles and HTML comments.
 It downloads only the start of the page, up to the end of its head (`</head>`
 or `<body`), and never more than 2 MiB. Edits and captions get no card.
-The card is sent with the message. ZapFast identifies
-itself to the site as ZapFast, and some sites give no preview to apps they do
-not recognise, in which case the message goes out with a plain link. ZapFast
+The card is sent with the message. Sapa identifies
+itself to the site as Sapa, and some sites give no preview to apps they do
+not recognise, in which case the message goes out with a plain link. Sapa
 never looks up or contacts addresses on this computer or your local network
 itself, and refuses links that name one outright. With a proxy set, the proxy
 looks up the name instead. Click the cross on the card to send the link without
 a preview. If your phone has **Privacy > Advanced > Disable link previews** on,
-ZapFast makes no previews either, and it makes none until it has read that
+Sapa makes no previews either, and it makes none until it has read that
 setting from your phone.
 
 Right-click a message to reply, react with any emoji, edit, forward, delete, or
@@ -125,7 +125,7 @@ a chat you can send to, click an emoji in the summary at the top of that list
 to react with the same emoji (yours is ringed, and clicking it takes your
 reaction back), or click **You** in the list to remove your reaction. Members
 can react in groups where only admins can post, too. A reaction shows at once;
-if WhatsApp does not get it, the one you had before comes back and ZapFast says
+if WhatsApp does not get it, the one you had before comes back and Sapa says
 so. Editing uses the composer, for your own text messages and the captions of
 photos, videos, and documents within 15 minutes of sending (media sent without
 a caption cannot gain one). After that, **Edit** stays in the message's menu,
@@ -144,7 +144,7 @@ WhatsApp; a message labelled as forwarded many times goes to one chat at a
 time. With one chat selected, **Forward** sends it straight away. With
 several, **Review recipients** lists them for you to confirm, and **Back**
 returns to the picker without losing the selection. If a destination becomes
-locked or read-only, ZapFast returns to selection instead of sending a partial
+locked or read-only, Sapa returns to selection instead of sending a partial
 batch. Switching accounts discards the open forwarding selection.
 In a large window the dialog takes more of the window, so more recipients fit
 at once; it still stays inside a narrow or short one, and searching or changing
@@ -184,12 +184,12 @@ would be on its own.
 **Delete chat** and **Clear chat** sync too, as described under
 [Chats](#chats).
 
-ZapFast places a message you send at the time WhatsApp's server acknowledged
+Sapa places a message you send at the time WhatsApp's server acknowledged
 it, so a reply no longer sorts above it when this computer's clock runs ahead.
 Until the server answers, and for a poll, the message keeps this computer's
 time.
 
-ZapFast preserves edited replies and the phone's order for messages sent within
+Sapa preserves edited replies and the phone's order for messages sent within
 the same second when loading history. If an earlier build missed a message or
 put nearby messages in the wrong order, right-click a message just after the
 affected area and choose **Reload earlier messages**. This asks your phone for
@@ -226,7 +226,7 @@ by sender, time, and a short summary.
 To star a message, right-click it and choose **Star**; once WhatsApp confirms
 it, a small star shows beside the message's time. Stars made on your phone or
 another linked device show up here too, and the other way round. Stars made
-before your copy of ZapFast followed them are read from the phone once, the
+before your copy of Sapa followed them are read from the phone once, the
 next time it connects. The star near the foot of the rail on the left of the
 chat list, above **Archived** and **Settings**, opens **Starred**, which lists
 every starred message, newest star first, with its chat's name and when it was
@@ -240,13 +240,13 @@ the rail, or press Escape, to go back to the chats.
 
 You can pin a message for everyone in the chat. Choose **Pin message** in a
 message's menu and pick how long it stays pinned: **24 hours**, **7 days**, or
-**30 days**. A chat holds three pins at a time, and ZapFast refuses a fourth
+**30 days**. A chat holds three pins at a time, and Sapa refuses a fourth
 instead of quietly replacing one. A line under the chat's header shows the
 newest pin, with a small bar at its left marking how many pins there are and
 which one is shown. Click the line to open that message; the line then moves on
 to the next pin, so repeated clicks walk through them all. A pinned message
 carries a pin beside its time, and the chat shows a notice where the pin was
-made, naming who made it when known. ZapFast also restores pins included in the
+made, naming who made it when known. Sapa also restores pins included in the
 history your phone shares when you link. A pin leaves when it expires. Deleting
 a message here or for everyone removes its pin, even if that pin arrives again
 later.
@@ -255,7 +255,7 @@ later.
 
 The sticker tab works like WhatsApp's: a row of tabs holds **Recent**
 (the clock), **Favorites** (the star), each of your packs, and **+** for
-adding more. ZapFast adds **Received** (the speech bubble) after Favorites.
+adding more. Sapa adds **Received** (the speech bubble) after Favorites.
 Click a WebP sticker to send it; the picker stays open for the next one. The
 sticker shows in the chat at once, with a clock until it has gone out.
 Animated stickers play on hover. Lottie (`.was`) stickers received from
@@ -293,7 +293,7 @@ express in their metadata, as WhatsApp's own stickers do.
 Under **+**, paste a `signal.art` link from
 [signalstickers.org](https://signalstickers.org) (or click **Find packs**), or
 open a `.wastickers` file, to import a pack. Signal packs keep each sticker's
-emoji. Open a pack's tab and use its delete button to remove it; ZapFast asks
+emoji. Open a pack's tab and use its delete button to remove it; Sapa asks
 first, since that deletes the pack's files. Packs are stored as WebP files on
 your computer.
 
@@ -357,15 +357,15 @@ With exactly one supported photo (JPEG, PNG, or WebP) or one MP4 video staged,
 select the **View once** icon (a 1 inside a dashed circle) beside the caption.
 It lights up when enabled, and sends the photo or video as a WhatsApp view-once
 message. You can still add a caption. The sent message appears as a view-once
-placeholder in ZapFast; the recipient opens it on their phone. You can reply to
+placeholder in Sapa; the recipient opens it on their phone. You can reply to
 a view-once message like any other. This option is not available for GIFs,
 documents, videos in other formats (which go as documents), or batches of
 attachments. If you add more attachments, or a refused send returns to a draft
 with other attachments, remove the extras or turn off **View once** before
-sending. ZapFast keeps this choice until you switch it off, send, or clear the
+sending. Sapa keeps this choice until you switch it off, send, or clear the
 draft.
 
-Pictures sent this way become photos, which WhatsApp shows inline. ZapFast
+Pictures sent this way become photos, which WhatsApp shows inline. Sapa
 sends a JPEG file as it is, including any metadata in it, such as the place
 where it was taken. It encodes other pictures afresh, which leaves their
 metadata behind: as a PNG when any part is see-through, so the background stays
@@ -376,17 +376,17 @@ bytes, pictures included, and show as files in the review area until you send
 them.
 
 Videos go as playable video messages only when they are MP4. WhatsApp does
-not deliver a video message in another format, and ZapFast does not convert
+not deliver a video message in another format, and Sapa does not convert
 videos, so a QuickTime `.mov`, WebM, MKV, or AVI file goes as a document
 instead and arrives as the original file. Many recorders write an MP4's index
-at its end, which phones refuse to play, so ZapFast moves the index to the
+at its end, which phones refuse to play, so Sapa moves the index to the
 front as it sends the video, without changing its picture or sound.
 Audio works the same way as video: MP3, M4A, AAC, AMR, and OGG go as audio
 messages, other formats as documents.
 
 Staged attachments stay with their chat, along with their caption and reply,
 when you switch chats or accounts, and come back when you return. Unlike text
-drafts, they are kept only while ZapFast runs. A refused attachment send goes
+drafts, they are kept only while Sapa runs. A refused attachment send goes
 back to the chat it was meant for.
 
 Pinned chats stay first. Other chats with unsent text or attachments appear
@@ -406,13 +406,13 @@ tools along the top: **Crop**, **Pen**, **Highlighter**, **Arrow**,
 **Rectangle** and **Pixelate**. The first time the editor opens, the pen is
 picked, so a drag across the picture draws a line. The pen, highlighter, arrow
 and rectangle draw in one of seven colours and three thicknesses, picked under
-the picture. Until ZapFast quits, the editor opens with the tool, colour and
+the picture. Until Sapa quits, the editor opens with the tool, colour and
 thickness you used last. Over the picture, the mouse pointer takes the shape of
 the tool, in the colour it draws in.
 
 **Pixelate** turns the region you drag over into coarse blocks, to hide a name
 or a number. The blocks show in the colours the sent picture will have; a large
-picture shows them in a plain colour for a moment while ZapFast reads it.
+picture shows them in a plain colour for a moment while Sapa reads it.
 
 **Undo** and **Redo** step through the marks, also with Ctrl+Z and Ctrl+Shift+Z
 or Ctrl+Y (Command on macOS).
@@ -427,11 +427,11 @@ between its buttons, and Enter or Space presses the focused one, so Enter on
 the close button cancels. Drawing and the crop region work with the pointer
 only.
 
-Keeping the changes does not change the file you picked. ZapFast draws the
+Keeping the changes does not change the file you picked. Sapa draws the
 marks, writes the result beside its other media and sends that one, keeping any
 see-through parts of it. Until it is written, the picture cannot be sent:
-ZapFast says so and leaves your caption in the composer, so a name you just
-pixelated never goes out readable. If the changes cannot be saved, ZapFast says
+Sapa says so and leaves your caption in the composer, so a name you just
+pixelated never goes out readable. If the changes cannot be saved, Sapa says
 why and opens the editor again with them, so you can try once more without
 redrawing them. If you are in another chat or editing another picture by then,
 the picture stays unsent until you edit it again, and save the changes or
@@ -445,7 +445,7 @@ the round button or press Enter to take the photo, or press Escape or the close
 button to leave without one. The camera shows you as a mirror does, and the
 photo is taken just as shown. The photo goes to the review area and the picture
 editor opens on it, so you can draw on it, crop or turn it, then add a caption
-and send it as any other picture. ZapFast uses the first camera it finds, and
+and send it as any other picture. Sapa uses the first camera it finds, and
 the camera turns off once the photo is taken, the camera is closed, or you
 leave the chat.
 
@@ -480,9 +480,9 @@ click one, or choose **Download** in its right-click menu, and it downloads
 whatever its size. While it downloads, the ring over it fills as the file
 arrives. A download may take longer the larger the file is, at
 least two minutes plus one second for every 128 KiB, before it gives up and
-offers a retry. If an attachment has expired, ZapFast asks your phone to upload
+offers a retry. If an attachment has expired, Sapa asks your phone to upload
 it again. A live-location share shows the position this linked device received;
-WhatsApp sends later positions only to the phone. ZapFast marks when newer
+WhatsApp sends later positions only to the phone. Sapa marks when newer
 positions are available there, but cannot follow the moving location here.
 
 ## Sending a contact
@@ -491,13 +491,13 @@ positions are available there, but cannot follow the moving location here.
 contacts, searchable by name or phone number. Choosing one shows their picture,
 name and number and asks before sending: **Send** or Enter sends a contact card
 to the chat it names, **Cancel** sends nothing, and Escape goes back to the list.
-The card carries the name shown in ZapFast and the phone number, so the receiver
+The card carries the name shown in Sapa and the phone number, so the receiver
 can save the contact or message them. The card does not quote a message, and a
 reply you are writing stays as it is.
 
 The list holds your saved contacts and the people you have an unlocked
 one-to-one chat with, leaving out yourself, the open chat, and anyone whose phone
-number ZapFast does not know. A saved contact stays in the list when its chat is
+number Sapa does not know. A saved contact stays in the list when its chat is
 locked. History sync can record a chat's title as the saved name, so someone you
 did not save may count as saved and stay listed with their chat locked.
 
@@ -510,15 +510,15 @@ Coordinates may be separated by a comma or a space, and written with a dot or a
 comma as the decimal mark. The dialog shows the spot and a link to it before
 anything is sent, and refuses text it cannot read instead of guessing a place.
 
-ZapFast reads the text on this computer and fetches nothing: no map, no place
+Sapa reads the text on this computer and fetches nothing: no map, no place
 name, and no address. Links to other sites are not read, even when they carry
 coordinates. Short links such as `maps.app.goo.gl` only say where they lead when
 opened online, so the dialog asks for the full link or the coordinates instead;
 open the short link in your browser and copy the address it ends up at.
 
 What goes out is a location that stays where it was sent. A position that keeps
-moving is shared from the phone only, so a linked device such as ZapFast sends
-the spot. It has no place name or address, since ZapFast does not look one up.
+moving is shared from the phone only, so a linked device such as Sapa sends
+the spot. It has no place name or address, since Sapa does not look one up.
 If the location cannot be sent, the dialog comes back with the spot in it; if
 you have moved to another chat or opened something else since, the coordinates
 wait in that chat's message field instead.
@@ -538,7 +538,7 @@ labels, and find these messages through search.
 - **Web links** have an external-link icon. Click one to open it in your browser,
   or focus it with the keyboard and press Enter.
 - **Reply buttons** send the selected response immediately, quoting the original
-  message. ZapFast includes the option identifier so the business can recognize
+  message. Sapa includes the option identifier so the business can recognize
   the choice. Legacy buttons, hydrated templates, and native-flow quick replies
   are supported.
 - **Simple lists** open a dialog with section headings and descriptions. Select an
@@ -580,8 +580,8 @@ stay available.
 
 Embedded videos, carousel documents, and templates containing only
 a reference to server-side text still need another client. A **More content in
-WhatsApp Web or on your phone** note marks content ZapFast cannot display.
-Interactive messages cannot yet be forwarded from ZapFast.
+WhatsApp Web or on your phone** note marks content Sapa cannot display.
+Interactive messages cannot yet be forwarded from Sapa.
 
 ### Lists, polls, and carousels
 
@@ -623,7 +623,7 @@ Click a video to download it to the local cache and play it in its message,
 with sound, a seek bar, a speed chip, and a mute switch; round video messages
 play inside their circle. Click the speed chip to cycle 1x, 1.5x, and 2x, as on
 voice messages: voices keep their pitch, stereo sound stays stereo, and the
-speed stays for the next video until ZapFast quits. Already downloaded videos
+speed stays for the next video until Sapa quits. Already downloaded videos
 play from their local file. Playback
 waits for the download to finish; videos over the
 [64 MiB automatic download limit](#attachments) download when you click them.
@@ -639,7 +639,7 @@ player.
 GIFs and animated stickers play inside their message. One larger than 4096
 pixels on a side, or that needs more than 64 MiB to decode, does not play. A
 GIF sent as a video in a codec other than H.264 plays through `ffmpeg` when it
-is installed, and only from an MP4, MOV, 3GP, WebM, or Matroska file; ZapFast
+is installed, and only from an MP4, MOV, 3GP, WebM, or Matroska file; Sapa
 lets `ffmpeg` read that local file and nothing else.
 
 Click a downloaded JPEG, PNG, or WebP photo to open it in the full-window
@@ -668,7 +668,7 @@ Downloads folder, then in the folder you last saved to. A document keeps the
 name it was sent with. Anything else is offered a name with its kind and the
 time it was sent, such as `WhatsApp Audio 2026-08-06 at 20.07.49.ogg`, so saved
 files of one kind sort by date. One whose send time is unknown keeps the name
-ZapFast stored it under. **Show in folder** opens the attachment's folder and
+Sapa stored it under. **Show in folder** opens the attachment's folder and
 selects the file when the file manager supports it.
 
 A motion photo has a play button in its corner. Click it to download the short
@@ -695,12 +695,12 @@ yet.
 Voice messages play in the chat with a seekable waveform; audio files show a
 music icon and a seek bar instead. Click or drag along either to seek. Audio longer than
 an hour (less for a file with more than two channels or above 48 kHz) does not play in
-ZapFast. Pausing releases the sound output so it can
+Sapa. Pausing releases the sound output so it can
 sleep; playing again resumes from the same position. The chip beside the waveform or seek bar
 cycles the playback speed between 1x, 1.5x, and 2x. Right-click the
 message for every speed, including 1.25x and 1.75x. The choice is remembered
 for later messages. A message may start at 1x for a moment, also when you
-replay it, while ZapFast prepares the faster sound. To give one chat its own speed, right-click the chat in the
+replay it, while Sapa prepares the faster sound. To give one chat its own speed, right-click the chat in the
 list and pick **Voice message speed**. That chat then always plays at its own
 speed, and the chip there changes only that chat. Pick **Default** to follow
 the speed of the other chats again. A voice message keeps playing when you
@@ -713,7 +713,7 @@ speed. The first play sends
 a played receipt, so your phone marks the voice message as heard. With read
 receipts off in your account privacy, the receipt goes only to your own
 devices and the sender is not told. With **Send read receipts** off in
-ZapFast's settings, no played receipt is sent. A voice message you have not
+Sapa's settings, no played receipt is sent. A voice message you have not
 heard yet shows a dot beside its length; it goes away once you play it here or
 on another device. A voice message you sent shows a microphone beside its
 length instead: grey until it is played, then blue like the read ticks. In a
@@ -727,7 +727,7 @@ what you have so far, clicking the waveform jumps to a point in it, and the red
 microphone records again. Press Enter or the send
 button to send the recording, paused or not, as one voice message, or Escape or
 the delete button to discard it. Opening another chat pauses the recording, which
-waits in its own chat until you come back. ZapFast raises the volume of quiet recordings.
+waits in its own chat until you come back. Sapa raises the volume of quiet recordings.
 Starting a reply before recording includes the quoted message.
 When someone else records a voice message, a microphone replaces the typing dots.
 Their next message ends the dots right away, even when WhatsApp's own "stopped typing" update is lost, including while history is still syncing; a message that arrives late leaves a newer typing state alone.
@@ -782,8 +782,8 @@ your camera stays off.
 
 Your picture follows the connection. A call starts at a moderate quality and
 rises to 720p at 25 frames a second while the other side reports a clean
-connection; when it reports loss, or receives much less than ZapFast sends, or
-the connection cannot keep up, ZapFast sends a smaller picture rather than one
+connection; when it reports loss, or receives much less than Sapa sends, or
+the connection cannot keep up, Sapa sends a smaller picture rather than one
 that freezes. In a one-to-one call some repair data goes with the picture, so
 the other side can rebuild a lost packet instead of freezing until the next
 full picture; it comes out of the same budget, so the call uses no more of your
@@ -802,7 +802,7 @@ permission for cameras. On Linux, YU12 (I420) cameras, including Iriun Webcam,
 are read natively without an external converter. Start Iriun on the computer
 and connect the phone before selecting its camera in a call.
 Calls use your platform's own audio (PipeWire, PulseAudio or ALSA on Linux, Core Audio on
-macOS, WASAPI on Windows). ZapFast cancels echo itself, with the echo canceller
+macOS, WASAPI on Windows). Sapa cancels echo itself, with the echo canceller
 browsers use (WebRTC's), so you can call with speakers and a microphone and the
 other side does not hear themselves: what the speaker plays is taken back out of
 what the microphone picks up before it is sent, including the room's
@@ -840,7 +840,7 @@ screen still rings, under that number's own names.
 Every call takes its place among the chat's messages, as on the phone: who
 called, voice or video, how long it lasted, or that it was missed, declined, or
 not answered. Calls made here are filed when they end, and so are the phone's:
-the ones it reports as they happen, the calls missed while ZapFast was closed,
+the ones it reports as they happen, the calls missed while Sapa was closed,
 and the call history it sends when the computer is linked. Right-click a call
 in a chat to call back from there.
 
@@ -854,7 +854,7 @@ took part. Its phone or camera button calls back the same way. The search
 field finds calls by name or number. The chips under it show **All** calls or
 only the **Missed** ones (calls
 to you that nobody answered, group calls included); a search looks among the
-calls the chip shows, and ZapFast remembers the chip for each number. The chat
+calls the chip shows, and Sapa remembers the chip for each number. The chat
 you had open stays beside the list; clicking a row opens that
 person's chat there instead, at the call, with the voice and video buttons in
 its header. With no chat open, the pane beside the list offers **Start call**.
@@ -863,7 +863,7 @@ To clear the list, select **Clear call history** (the trash icon) in the Calls
 header and confirm. This clears the list for the current account on this
 computer, including calls outside the current search or filter. It leaves call
 entries in chats and the history on your phone alone. New calls still appear.
-Older versions of ZapFast that don't support clearing the Calls list may still
+Older versions of Sapa that don't support clearing the Calls list may still
 show those archived calls.
 
 The **New call** button in the list's header (or **Start call**) opens a list
@@ -932,7 +932,7 @@ was written with, such as `*bold*` or `- item`, so it keeps its formatting when
 you paste it into another chat.
 
 On Wayland, copied text stays on the clipboard after the window closes to the
-tray, so it can be pasted into other apps while ZapFast keeps running in the
+tray, so it can be pasted into other apps while Sapa keeps running in the
 background. This needs a desktop that supports clipboard data-control
 (Hyprland, wlroots desktops, KDE, sway). Where it is missing, GNOME among them,
 the clipboard is only available while the window is open.
@@ -941,12 +941,12 @@ the clipboard is only available while the window is open.
 
 To delete a contact, open their **Contact info** and choose **Delete contact**.
 They leave your phone's contacts too, and the chat stays. A contact deleted on
-the phone loses its saved name in ZapFast as well, and keeps the name they gave
+the phone loses its saved name in Sapa as well, and keeps the name they gave
 themselves.
 
 Someone without a saved contact or profile name shows as their phone number. In
 a group that hides numbers, WhatsApp sends only a masked one such as
-`+233∙∙∙∙∙∙42`, and ZapFast shows that until WhatsApp reveals the whole number.
+`+233∙∙∙∙∙∙42`, and Sapa shows that until WhatsApp reveals the whole number.
 
 To find a contact in **New chat**, type part of their name or number. Each
 word you type matches the start of a word in the name, in order: `will shak`
@@ -973,7 +973,7 @@ sent, and never replaces a draft you wrote.
 To message someone without saving their number, open **New chat**, choose
 **Add contact**, enter the number with its country code, leave the name blank,
 and choose **Message**. A leading `+`, spaces, hyphens and brackets are fine;
-anything else, such as an extension, is refused rather than dropped. ZapFast
+anything else, such as an extension, is refused rather than dropped. Sapa
 asks WhatsApp whether the number is registered before it opens the chat, and
 a failed check can be retried. Add a name instead to save the contact.
 
@@ -998,7 +998,7 @@ and choose **Create**. In a short window the form scrolls, and **Next**,
 **Create** and **Back** stay in view below it. You are the
 group's admin, and the new group opens straight away. Some people's privacy
 settings only let certain contacts add them to groups: when WhatsApp does not
-add someone, ZapFast names them after the group is created, and you can send
+add someone, Sapa names them after the group is created, and you can send
 them the group's invite link from its details. **Back** steps back, unchecking everyone returns to the
 contact list, and Escape closes the dialog.
 
@@ -1043,7 +1043,7 @@ stays at the top of the transcript, and fades away a moment after you stop.
 
 A shared contact message shows the name from its vCard and, when the card names
 a WhatsApp account, the person's profile picture. **Message** then opens a
-private conversation with them and, if they are not already in ZapFast's
+private conversation with them and, if they are not already in Sapa's
 contacts, **Add contact** saves them, adding them to
 your phone's contacts if you chose that for the last contact you added. Under the
 name the card shows the WhatsApp number those buttons use, which is the one
@@ -1060,7 +1060,7 @@ Pictures are asked for a few at a time, and all of them wait a while when
 WhatsApp asks to slow down.
 
 A chat with an AI bot takes its name from the bot's profile. Muse has no
-profile picture to ask for, and often no name in its profile: ZapFast takes
+profile picture to ask for, and often no name in its profile: Sapa takes
 both from the profile WhatsApp sends for Muse on each connection, as WhatsApp
 Web does, and downloads the picture from the address given there, through your
 proxy if one is set. When that profile has not arrived yet, Muse's chat keeps
@@ -1073,8 +1073,8 @@ it has been turned off. Click the timer to choose **Off**, **24 hours**,
 group lets members edit its info, any member can change the timer; when only
 admins may, only admins can. Members who cannot change it can still see a known
 timer. While a timer change is pending, the row is disabled and shows
-**Saving…** for both direct chats and groups. Messages you send from ZapFast
-follow the timer; messages you receive stay in ZapFast's archive after they
+**Saving…** for both direct chats and groups. Messages you send from Sapa
+follow the timer; messages you receive stay in Sapa's archive after they
 disappear on your other devices.
 
 To block or unblock a person, open their contact info or either chat menu and
@@ -1083,11 +1083,11 @@ the action buttons share centered rows, wrap when they do not fit, and follow
 their visual order when navigating with Tab. Blocking keeps the conversation
 and its history; the composer shows an **Unblock contact** button and keeps
 your unsent draft. Blocked contacts cannot be sent new direct messages or
-called from ZapFast. Shared groups are unaffected. Under
+called from Sapa. Shared groups are unaffected. Under
 **Settings > Privacy > Blocked contacts**, you can also see the account's full
 blocked list and unblock people with no chat on this computer.
 
-Changes apply to your WhatsApp account after the server accepts them. ZapFast
+Changes apply to your WhatsApp account after the server accepts them. Sapa
 refreshes the list when connecting, after blocking or unblocking, and when
 opening the blocked list. Changes made on your phone
 appear at the next refresh, rather than immediately. A failed lookup keeps the
@@ -1101,7 +1101,7 @@ on the left above **Settings**, opens the archived chats in the list, and
 shows how many of them are unread; with no chat open, Escape goes back to
 the chats. A chip with unread chats shows how many it has. Click the active
 chip again, or **All**, to see every chat. The filter applies only to this list: search and the archive still show everything.
-ZapFast remembers the chip or label each account last showed and comes back
+Sapa remembers the chip or label each account last showed and comes back
 to it at the next start.
 As on the phone, the list leaves out people you have never exchanged a
 message or call with, though your phone sends their chats along with the
@@ -1131,14 +1131,14 @@ channels can be left from the same menu, keeping their history here. `Ctrl+E`
 (Command+E on macOS) archives the open chat, or unarchives it from
 **Archived**, as in WhatsApp.
 Archiving and unarchiving need a connection. The chat moves only after
-WhatsApp accepts the change. If syncing fails, ZapFast shows an error and
+WhatsApp accepts the change. If syncing fails, Sapa shows an error and
 keeps the last confirmed archive state so you can try again. Failed changes
 are not queued.
 
-ZapFast follows your phone's **Keep chats archived** (in WhatsApp's chat
+Sapa follows your phone's **Keep chats archived** (in WhatsApp's chat
 settings): with it off, a new message, received or sent, brings an archived
 chat back to the list, as on the phone. Until a phone has sent its setting,
-**Keep chats archived** in ZapFast's Settings decides for that account.
+**Keep chats archived** in Sapa's Settings decides for that account.
 Messages older than the archiving, duplicate deliveries, and history replay
 leave archived chats in place.
 
@@ -1156,7 +1156,7 @@ pencil beside its name and click its photo to view, change or remove it. For a
 person, **Rename** changes the name you see; tick **Also save to your phone's
 contacts** there to change it on your phone as well. Clicking a
 `chat.whatsapp.com` invite link shows the group and joins it without leaving
-ZapFast. A private invitation shows the group name and picture on a card, with
+Sapa. A private invitation shows the group name and picture on a card, with
 the sender’s note below it. Choose **View invite**, then **Join group** to
 accept an incoming invitation. Once an invitation expires, the card says
 **Invite expired** instead and you can still read the note.
@@ -1178,7 +1178,7 @@ as WhatsApp's own apps do:
 - **Add members** opens the same list as **New group**, without the people
   already in it: check the ones to add and choose **Add**. When someone's
   privacy settings do not let you add them, or they left the group recently,
-  ZapFast names them; send them the invite link instead.
+  Sapa names them; send them the invite link instead.
 - **Group permissions** has WhatsApp's switches: whether members (not only
   admins) may edit the group's settings, send messages and add other members,
   and whether admins approve new members before they join. A switch moves
@@ -1189,7 +1189,7 @@ as WhatsApp's own apps do:
   or removed.
 
 Members who are not admins see **Add members** and **Invite via link** only
-when the group lets every member add people or share its link. ZapFast keeps
+when the group lets every member add people or share its link. Sapa keeps
 the link only while the details are open, never on disk.
 
 **Media, links and docs** in the panel lists the photos and videos, the
@@ -1218,29 +1218,29 @@ rest. To change the description, use your phone.
 A phone number in a message is a link: clicking it offers to start a chat
 with that number or to copy the number as it is written.
 
-ZapFast registers the `whatsapp:` and `wa:` schemes, so a link that names a
+Sapa registers the `whatsapp:` and `wa:` schemes, so a link that names a
 chat opens that chat here. This works from a terminal, a script, or anything
 else that hands a link to the desktop. On Windows the `.msi` installer
 registers `whatsapp:` links, unless another program already opens them; a
 copy run from the `.zip` registers nothing.
 
-If another program opens these links, you can hand them to ZapFast. On Linux,
+If another program opens these links, you can hand them to Sapa. On Linux,
 run:
 
 ```sh
-xdg-mime default zapfast.desktop x-scheme-handler/whatsapp x-scheme-handler/wa
+xdg-mime default sapa.desktop x-scheme-handler/whatsapp x-scheme-handler/wa
 ```
 
-For the Flatpak, write `rocks.zapfast.ZapFast.desktop` instead of
-`zapfast.desktop`. On Windows, ZapFast's installer never takes the links from
+For the Flatpak, write `rocks.sapa.Sapa.desktop` instead of
+`sapa.desktop`. On Windows, Sapa's installer never takes the links from
 another program: remove that program first, then run the installer again. On
-macOS, ZapFast does not open these links yet.
+macOS, Sapa does not open these links yet.
 
 ```sh
 xdg-open 'whatsapp://send?phone=20123456789'
-zapfast 'https://wa.me/20123456789?text=Invoice%20%23123%20is%20attached'
-zapfast +20123456789
-zapfast 'https://chat.whatsapp.com/AbCdEf1234567890XyZ'
+sapa 'https://wa.me/20123456789?text=Invoice%20%23123%20is%20attached'
+sapa +20123456789
+sapa 'https://chat.whatsapp.com/AbCdEf1234567890XyZ'
 ```
 
 A number on its own, a `wa.me` or `api.whatsapp.com` link, and the
@@ -1250,20 +1250,20 @@ edit it or add to it before sending. The composer keeps whatever you were
 already typing, and a chat with unsent text of your own keeps it: a template
 never replaces a draft you wrote.
 
-A `chat.whatsapp.com` group invite link given to `zapfast` shows the same
+A `chat.whatsapp.com` group invite link given to `sapa` shows the same
 invite as clicking it in a message: the group is looked up, and you choose
 whether to join.
 
-When ZapFast is already running the link brings its window forward on that
+When Sapa is already running the link brings its window forward on that
 chat rather than starting a second copy, and when it is not it starts and
-opens the chat. A running copy of an older ZapFast that cannot open the link
+opens the chat. A running copy of an older Sapa that cannot open the link
 only brings its window forward, and the command says so: quit it and run the
 command again. While the app lock is up links wait for the unlock rather than
 opening anything the lock hides, and then open in the order they arrived.
 
 A `https://wa.me/...` link opened in a browser still opens WhatsApp Web: the
 desktop decides what a web link means, and a browser cannot be told to hand
-one link to another app. Use the `whatsapp:` form, or `zapfast`, for that.
+one link to another app. Use the `whatsapp:` form, or `sapa`, for that.
 
 An unreadable argument opens nothing and says so, rather than opening a chat
 it guessed at.
@@ -1276,17 +1276,17 @@ notification. The lock syncs with your phone and other linked devices.
 
 Choose **Locked** in the rail on the left, above **Settings**, and type your
 local code to open
-them; the first time, ZapFast offers to set one up. The code is separate from
+them; the first time, Sapa offers to set one up. The code is separate from
 your phone's and adds no encryption beyond the encrypted message archive.
 Leaving the tab, changing the code, or closing the window hides them again.
 
 ## Labels
 
 Labels are yours alone. They stay on this computer, they never reach your phone,
-and nobody else sees them. They are not WhatsApp Business labels, and ZapFast
+and nobody else sees them. They are not WhatsApp Business labels, and Sapa
 does not read or change those. Open **Labels** in any chat's right-click menu
 and choose **Manage labels…** to make one, with a name and one of the offered
-colours. ZapFast keeps up to twenty.
+colours. Sapa keeps up to twenty.
 
 A chat can wear several labels at once. The **Labels** submenu of a chat's
 right-click menu lists them, with a checkmark beside the ones the chat wears;
@@ -1323,7 +1323,7 @@ Missed and unanswered calls show a red missed-call icon and label.
 
 **Communities** in the rail lists the WhatsApp Communities you belong to:
 each community, its **Announcements** group, and the groups of it you were
-active in last, with **View all** for the rest. ZapFast reads your communities
+active in last, with **View all** for the rest. Sapa reads your communities
 and their groups from WhatsApp when it connects and keeps them in the
 account's archive; the refresh button in the list's header reads them again.
 
@@ -1347,23 +1347,23 @@ account's archive; the refresh button in the list's header reads them again.
   badge with the community's name at the end of their name line; hovering a
   shortened badge shows the full name. The community itself is not a chat, so
   it appears only under **Communities**.
-- ZapFast cannot create communities.
+- Sapa cannot create communities.
 
 ## Notifications and the tray
 
-Closing the window keeps ZapFast linked in the tray, unless **Keep running when
+Closing the window keeps Sapa linked in the tray, unless **Keep running when
 the window closes** is off, which also leaves out the tray icon. On macOS,
-closing the window always keeps ZapFast running in the Dock, as other Mac apps
+closing the window always keeps Sapa running in the Dock, as other Mac apps
 do: click the Dock icon to reopen the window, and turn off **Show in the menu
 bar** if you do not want the menu bar icon. With the icon, click it to open its
-menu, then choose **Show or hide ZapFast**. On Linux and Windows, click the tray icon to reopen it, and click it
+menu, then choose **Show or hide Sapa**. On Linux and Windows, click the tray icon to reopen it, and click it
 again to hide a window that is in front. Launching the
 app again reopens the window on every platform. To quit, use **Quit** in the
-tray menu, or **Quit** in the Dock icon's menu on macOS, or on Linux **Quit ZapFast** in the
+tray menu, or **Quit** in the Dock icon's menu on macOS, or on Linux **Quit Sapa** in the
 launcher's right-click menu (KDE Plasma's task manager and application menu,
 GNOME's Dash). `Ctrl+Q` (`Command+Q` on macOS) also quits. Adding Alt does
 not quit, so `Ctrl+Alt+Q` / `AltGr+Q` stays available for typing `@` on
-keyboard layouts that use it. On every platform, `zapfast quit` in a terminal or a script quits
+keyboard layouts that use it. On every platform, `sapa quit` in a terminal or a script quits
 the running copy the same way, and does nothing when none runs. A copy from
 before this command is left running, and the command says so and fails.
 With several numbers linked, a notification's title also names the number it
@@ -1374,13 +1374,13 @@ draws it black or white to match itself. Launchers that support
 the Unity Launcher API
 show the unread count as a badge on the app icon: KDE Plasma's taskbar, with
 **Show badges** enabled in the Task Manager settings, and GNOME's Dash to Dock
-or Dash to Panel. Windows overlays a compact unread-message count on ZapFast's
+or Dash to Panel. Windows overlays a compact unread-message count on Sapa's
 taskbar button while the window is open, using `99+` above 99. Windows must use
 its regular taskbar icon size for overlays to appear. The count
 does not count toasts remaining in Windows notification history. On macOS, the
 Dock icon shows the number of unread chats in a red badge. The icon and
 badge stay with the app when its window is closed and reopened. A macOS
-source build run through Cargo uses ZapFast's icon too. Starting hidden
+source build run through Cargo uses Sapa's icon too. Starting hidden
 lets you open the first window from the menu-bar menu. On Linux and
 Windows, notifications show the chat picture. On Linux, Windows, and macOS, a
 click on a notification opens the chat at the message it announced. This holds for the 32 most recent tracked notifications on all three platforms;
@@ -1393,11 +1393,11 @@ Reading a chat removes its tracked notifications, including Windows toasts.
 New message notifications wait briefly (about one second) for read sync from
 your phone or another linked device so a chat you are already reading elsewhere
 stays quiet.
-On Windows, while every display is off, ZapFast leaves new-message notifications
+On Windows, while every display is off, Sapa leaves new-message notifications
 to the phone instead of queuing desktop banners to appear when the display turns on.
 Fastframe provides the same delivery and cancellation interface on each platform. macOS
 asks once for permission to show notifications. On Linux, a notification that arrives while the
-window is open behind others also highlights ZapFast in the taskbar until you
+window is open behind others also highlights Sapa in the taskbar until you
 switch to it. GNOME and Hyprland get no highlight: GNOME would show a second
 notice, and Hyprland can bring the window to the front instead. Muted chats do not send notifications, and
 archived chats stay quiet while they remain archived, except when someone mentions
@@ -1411,10 +1411,10 @@ Each number keeps its own theme: the one picked in **Settings > Appearance**
 applies to the number on screen, and switching numbers switches the theme. A
 number linked later starts in the theme on screen, and the lock screen shows
 the theme of the number last on screen. A theme written to `settings.json`
-while ZapFast is closed becomes the theme of the number it opens on.
+while Sapa is closed becomes the theme of the number it opens on.
 To keep messages off the screen, turn off **Show message content in
 notifications** in Settings: notifications then say only "New message". A chat
-with a sound of its own keeps it, except while ZapFast is locked.
+with a sound of its own keeps it, except while Sapa is locked.
 Messages that arrive within 5 seconds of a chat's notification make no new
 notification or sound, so a burst of messages announces itself once; in a group,
 a mention of you or a reply to you still makes its own notification, even when
@@ -1429,7 +1429,7 @@ shortcuts.
 
 ## Screen readers
 
-ZapFast announces confirmations, errors, connection changes and history loading
+Sapa announces confirmations, errors, connection changes and history loading
 through the screen reader without moving focus. While the app is locked, only
 connection and history changes are announced.
 
@@ -1444,7 +1444,7 @@ it. The list is a single Tab stop: Alt+2 (Control+2 on macOS) also moves there.
 In the list, Up and Down move one item, Home and End go to the oldest loaded
 and the newest message, and PgUp and PgDn move about a screen; Home on the
 oldest loaded message loads older history. The current message stays put when
-new messages arrive, and follows when ZapFast itself takes you to a message:
+new messages arrive, and follows when Sapa itself takes you to a message:
 the next voice message playing on, a quoted message, or a search result. After
 keyboard navigation it is outlined like any other focused control.
 

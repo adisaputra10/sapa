@@ -70,7 +70,7 @@
                   libxi
                   libxrandr
                 ];
-              ZAPFAST_TEST_RTL_FONT = "${pkgs.dejavu_fonts}/share/fonts/truetype/DejaVuSans.ttf";
+              SAPA_TEST_RTL_FONT = "${pkgs.dejavu_fonts}/share/fonts/truetype/DejaVuSans.ttf";
             }
             // pkgs.lib.optionalAttrs isLinux {
               # The GUI dlopens its Wayland, X11, GL and D-Bus libraries at run
@@ -114,8 +114,8 @@
             # pickers. Without it they fall back to zenity and fail.
             dbus
           ];
-          zapfast = rustPlatform.buildRustPackage rec {
-            pname = "zapfast";
+          sapa = rustPlatform.buildRustPackage rec {
+            pname = "sapa";
             version = (pkgs.lib.importTOML ./Cargo.toml).package.version;
             src = self;
 
@@ -159,7 +159,7 @@
             # client is built, and the build sandbox has none, so the updater's
             # test needs cacert's (its setup hook sets SSL_CERT_FILE).
             nativeCheckInputs = [ pkgs.cacert ];
-            ZAPFAST_TEST_RTL_FONT = "${pkgs.dejavu_fonts}/share/fonts/truetype/DejaVuSans.ttf";
+            SAPA_TEST_RTL_FONT = "${pkgs.dejavu_fonts}/share/fonts/truetype/DejaVuSans.ttf";
 
             # Newer nixpkgs' cargoSetupHook (NixOS/nixpkgs#537108) sets
             # OPENSSL_NO_VENDOR and LIBSQLITE3_SYS_USE_PKG_CONFIG, which would
@@ -179,7 +179,7 @@
               # time.
               pkgs.lib.optionalString isLinux ''
                 find $out/bin -type f -exec remove-references-to -t ${pkgs.stdenv.cc} {} +
-                wrapProgram $out/bin/zapfast \
+                wrapProgram $out/bin/sapa \
                   --prefix LD_LIBRARY_PATH : ${pkgs.lib.makeLibraryPath runtimeLibs}
               ''
               # Sign after the strip hook, which would invalidate the signature.
@@ -187,42 +187,42 @@
               + pkgs.lib.optionalString isDarwin ''
                 rcodesign sign \
                   --entitlements-xml-file packaging/macos/entitlements.plist \
-                  $out/Applications/ZapFast.app
+                  $out/Applications/Sapa.app
               '';
 
             postInstall =
               pkgs.lib.optionalString isLinux ''
-                install -Dm644 packaging/applications/zapfast.desktop \
-                  $out/share/applications/zapfast.desktop
-                install -Dm644 packaging/icons/zapfast.svg \
-                  $out/share/icons/hicolor/scalable/apps/zapfast.svg
-                install -Dm644 contrib/omarchy/zapfast.json.tpl \
-                  $out/share/zapfast/omarchy/zapfast.json.tpl
-                install -Dm755 contrib/omarchy/zapfast-theme \
-                  $out/share/zapfast/omarchy/zapfast-theme
+                install -Dm644 packaging/applications/sapa.desktop \
+                  $out/share/applications/sapa.desktop
+                install -Dm644 packaging/icons/sapa.svg \
+                  $out/share/icons/hicolor/scalable/apps/sapa.svg
+                install -Dm644 contrib/omarchy/sapa.json.tpl \
+                  $out/share/sapa/omarchy/sapa.json.tpl
+                install -Dm755 contrib/omarchy/sapa-theme \
+                  $out/share/sapa/omarchy/sapa-theme
               ''
-              # Mirrors packaging/macos/bundle.sh: ZapFast.app around the built
+              # Mirrors packaging/macos/bundle.sh: Sapa.app around the built
               # binary, with the version stripped of any prerelease suffix.
               + pkgs.lib.optionalString isDarwin ''
-                app=$out/Applications/ZapFast.app
+                app=$out/Applications/Sapa.app
                 mkdir -p $app/Contents/MacOS $app/Contents/Resources
-                mv $out/bin/zapfast $app/Contents/MacOS/zapfast
-                chmod 755 $app/Contents/MacOS/zapfast
+                mv $out/bin/sapa $app/Contents/MacOS/sapa
+                chmod 755 $app/Contents/MacOS/sapa
                 # The command runs the bundled executable, so macOS applies the
                 # bundle's Info.plist and entitlements, and start at login
                 # records the bundled path.
-                makeWrapper $app/Contents/MacOS/zapfast $out/bin/zapfast
+                makeWrapper $app/Contents/MacOS/sapa $out/bin/sapa
                 sed "s/__VERSION__/''${version%%-*}/g" packaging/macos/Info.plist \
                   > $app/Contents/Info.plist
                 icnsify packaging/macos/icon-1024.png \
-                  --output $app/Contents/Resources/zapfast.icns
+                  --output $app/Contents/Resources/sapa.icns
               '';
 
             meta = {
               description = "Fast native WhatsApp client";
               homepage = "https://zapfast.rocks";
               license = with pkgs.lib.licenses; [ mit gpl2Only ];
-              mainProgram = "zapfast";
+              mainProgram = "sapa";
               # The flake publishes only aarch64-darwin. Older nixpkgs, for
               # example through follows, still list x86_64-darwin.
               platforms = pkgs.lib.platforms.linux ++ [ "aarch64-darwin" ];
@@ -230,14 +230,14 @@
           };
         in
         {
-          default = zapfast;
-          inherit zapfast;
+          default = sapa;
+          inherit sapa;
         }
       );
 
       homeManagerModules = {
-        default = self.homeManagerModules.zapfast;
-        zapfast = import ./nix/home-manager.nix self;
+        default = self.homeManagerModules.sapa;
+        sapa = import ./nix/home-manager.nix self;
       };
 
       formatter = forAllSystems (pkgs: pkgs.nixfmt-tree);

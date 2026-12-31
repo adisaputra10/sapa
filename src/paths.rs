@@ -1,4 +1,4 @@
-//! Where ZapFast keeps its files.
+//! Where Sapa keeps its files.
 //!
 //! Configuration, session state, and caches use separate standard platform
 //! directories. Clearing a cache does not remove device keys.
@@ -19,35 +19,35 @@ pub struct AppDirs {
 }
 
 impl AppDirs {
-    /// The platform's folders, or the ones `ZAPFAST_CONFIG_DIR`,
-    /// `ZAPFAST_STATE_DIR` and `ZAPFAST_CACHE_DIR` name (#1147).
+    /// The platform's folders, or the ones `SAPA_CONFIG_DIR`,
+    /// `SAPA_STATE_DIR` and `SAPA_CACHE_DIR` name (#1147).
     pub fn discover() -> Self {
         Self::platform().with_overrides(|key| std::env::var_os(key))
     }
 
     fn platform() -> Self {
-        match Self::of("zapfast") {
+        match Self::of("sapa") {
             Some(dirs) => dirs,
             None => {
                 let fallback = std::env::current_dir().unwrap_or_default();
                 Self {
-                    config: fallback.join("zapfast-config"),
-                    state: fallback.join("zapfast-state"),
-                    cache: fallback.join("zapfast-cache"),
-                    runtime: fallback.join("zapfast-run"),
+                    config: fallback.join("sapa-config"),
+                    state: fallback.join("sapa-state"),
+                    cache: fallback.join("sapa-cache"),
+                    runtime: fallback.join("sapa-run"),
                 }
             }
         }
     }
 
     /// Each variable is the folder itself, as an absolute path: a relative one
-    /// would name another folder with every place ZapFast starts from.
+    /// would name another folder with every place Sapa starts from.
     fn with_overrides(mut self, lookup: impl Fn(&str) -> Option<std::ffi::OsString>) -> Self {
         let mut moved = false;
         for (key, dir) in [
-            ("ZAPFAST_CONFIG_DIR", &mut self.config),
-            ("ZAPFAST_STATE_DIR", &mut self.state),
-            ("ZAPFAST_CACHE_DIR", &mut self.cache),
+            ("SAPA_CONFIG_DIR", &mut self.config),
+            ("SAPA_STATE_DIR", &mut self.state),
+            ("SAPA_CACHE_DIR", &mut self.cache),
         ] {
             if let Some(path) = lookup(key).map(PathBuf::from).filter(|p| p.is_absolute()) {
                 *dir = path;
@@ -81,7 +81,7 @@ impl AppDirs {
     /// Call only after acquiring the instance guard, and never for demo runs.
     pub fn adopt_previous_names(&self) -> std::io::Result<()> {
         // Only the app's own directories move. eframe's `app.ron` stays where
-        // it is: ZapFast keeps its window in the settings and builds no eframe
+        // it is: Sapa keeps its window in the settings and builds no eframe
         // storage to read that file (#874).
         let platform = Self::platform();
         for name in ["fastsapp", "fastwhatsapp"] {
@@ -203,7 +203,7 @@ impl AppDirs {
         if !pending.is_empty() && dest.session_db().exists() && !interrupted {
             log::warn!(
                 "single-account files beside a linked account folder are left alone: an older \
-                 ZapFast may still be installed"
+                 Sapa may still be installed"
             );
             return Ok(());
         }
@@ -245,7 +245,7 @@ impl AppDirs {
             return Err(std::io::Error::new(
                 std::io::ErrorKind::AlreadyExists,
                 format!(
-                    "{} holds a single-account setup, but {} already exists. Nothing was moved; move one of them away and start ZapFast again",
+                    "{} holds a single-account setup, but {} already exists. Nothing was moved; move one of them away and start Sapa again",
                     self.state.display(),
                     blocked[0].display()
                 ),
@@ -283,7 +283,7 @@ impl AppDirs {
 
     /// Current-run log, replaced at startup.
     pub fn log_file(&self) -> PathBuf {
-        self.state.join("zapfast.log")
+        self.state.join("sapa.log")
     }
 
     /// Panic log written before process exit.
@@ -311,7 +311,7 @@ impl AppDirs {
         self.state.join("stickers")
     }
 
-    /// ZapFast's copy of the chosen chat wallpaper image. User data, so it
+    /// Sapa's copy of the chosen chat wallpaper image. User data, so it
     /// sits beside saved stickers rather than in the cache.
     pub fn wallpaper_file(&self, extension: &str) -> PathBuf {
         self.state.join(format!("wallpaper.{extension}"))
@@ -397,7 +397,7 @@ impl AccountDirs {
         self.state.join("stickers")
     }
 
-    /// ZapFast's copy of the chosen chat wallpaper image for this account.
+    /// Sapa's copy of the chosen chat wallpaper image for this account.
     pub fn wallpaper_file(&self, extension: &str) -> PathBuf {
         self.state.join(format!("wallpaper.{extension}"))
     }
@@ -473,8 +473,7 @@ mod tests {
     use super::*;
 
     fn root(name: &str) -> PathBuf {
-        let root =
-            std::env::temp_dir().join(format!("zapfast-paths-{name}-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("sapa-paths-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         std::fs::create_dir_all(&root).unwrap();
         root
@@ -536,7 +535,7 @@ mod tests {
         for name in ["fastsapp", "fastwhatsapp"] {
             let root = root(name);
             let old = AppDirs::under(&root.join(name));
-            let new = AppDirs::under(&root.join("zapfast"));
+            let new = AppDirs::under(&root.join("sapa"));
             old.ensure().unwrap();
             for path in [
                 old.settings_file(),
@@ -573,7 +572,7 @@ mod tests {
     #[test]
     fn newest_data_wins_without_merging_archives() {
         let root = root("precedence");
-        let new = AppDirs::under(&root.join("zapfast"));
+        let new = AppDirs::under(&root.join("sapa"));
         let recent = AppDirs::under(&root.join("fastsapp"));
         let oldest = AppDirs::under(&root.join("fastwhatsapp"));
         recent.ensure().unwrap();
@@ -630,13 +629,9 @@ mod tests {
         let folders = |dirs: &AppDirs| {
             [&dirs.config, &dirs.state, &dirs.cache, &dirs.runtime].map(PathBuf::clone)
         };
-        for (index, key) in [
-            "ZAPFAST_CONFIG_DIR",
-            "ZAPFAST_STATE_DIR",
-            "ZAPFAST_CACHE_DIR",
-        ]
-        .into_iter()
-        .enumerate()
+        for (index, key) in ["SAPA_CONFIG_DIR", "SAPA_STATE_DIR", "SAPA_CACHE_DIR"]
+            .into_iter()
+            .enumerate()
         {
             let with = |value: std::ffi::OsString| {
                 folders(
@@ -659,7 +654,7 @@ mod tests {
         let root = tempfile::tempdir().unwrap();
         let shared = root.path().join("zap");
         let dirs = AppDirs::under(root.path())
-            .with_overrides(|key| (key != "ZAPFAST_CONFIG_DIR").then(|| shared.clone().into()));
+            .with_overrides(|key| (key != "SAPA_CONFIG_DIR").then(|| shared.clone().into()));
         assert_eq!(dirs.state, shared);
         assert_eq!(dirs.cache, shared.join("cache"));
         let account = dirs.account(&AccountId::first());
@@ -670,7 +665,7 @@ mod tests {
     fn a_folder_moved_by_a_variable_never_receives_an_earlier_names_files() {
         let root = tempfile::tempdir().unwrap();
         let old = AppDirs::under(&root.path().join("fastsapp"));
-        let usual = AppDirs::under(&root.path().join("zapfast"));
+        let usual = AppDirs::under(&root.path().join("sapa"));
         old.ensure().unwrap();
         std::fs::write(old.session_db(), b"session").unwrap();
         std::fs::write(old.settings_file(), b"settings").unwrap();
@@ -844,7 +839,7 @@ mod tests {
         }
     }
 
-    /// An older ZapFast's files beside a linked account folder stay, whichever
+    /// An older Sapa's files beside a linked account folder stay, whichever
     /// of its two databases it left there.
     #[test]
     fn a_linked_account_folder_takes_nothing_from_an_older_install() {

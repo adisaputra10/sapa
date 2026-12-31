@@ -3264,6 +3264,98 @@ pub fn apply_flags(app: &mut App, page: Option<&str>) {
                 app.actions
                     .push(crate::model::Action::OpenChat(app.chats[0].id.clone()));
             }
+            "blur" => app.settings.privacy_blur = true,
+            "telegram-chat" => {
+                use crate::telegram::{Chat, Kind, Message, Stage};
+                app.page = Page::Telegram;
+                app.telegram.offline = true;
+                app.telegram.account = "main".to_owned();
+                app.telegram.accounts = vec!["main".to_owned()];
+                app.telegram.stage = Stage::Ready;
+                let now = jiff::Timestamp::now().as_second();
+                let chat = |id, title: &str, group, unread, age: i64, kind, text: &str| Chat {
+                    id,
+                    title: title.to_owned(),
+                    group,
+                    unread,
+                    date: now - age,
+                    outgoing: false,
+                    kind,
+                    text: text.to_owned(),
+                };
+                app.telegram.chats = vec![
+                    chat(
+                        1,
+                        "Rust Jakarta",
+                        true,
+                        0,
+                        60,
+                        Kind::Text,
+                        "See you on Saturday!",
+                    ),
+                    chat(2, "Ada Lovelace", false, 3, 3600, Kind::Photo, ""),
+                    chat(3, "Family ✨", true, 12, 90_000, Kind::Voice, ""),
+                    chat(4, "Grace Hopper", false, 0, 200_000, Kind::Text, "Thanks"),
+                ];
+                let message =
+                    |id, outgoing, sender, from: &str, age: i64, kind, text: &str| Message {
+                        id,
+                        outgoing,
+                        sender,
+                        from: from.to_owned(),
+                        date: now - age,
+                        kind,
+                        text: text.to_owned(),
+                        photo: None,
+                    };
+                app.telegram.open_chat = Some(1);
+                app.telegram.messages = vec![
+                    message(1, false, 7, "Linus", 90_000, Kind::Joined, ""),
+                    message(
+                        2,
+                        false,
+                        8,
+                        "Margaret",
+                        400,
+                        Kind::Text,
+                        "Who is coming this weekend?",
+                    ),
+                    message(
+                        3,
+                        false,
+                        8,
+                        "Margaret",
+                        380,
+                        Kind::Text,
+                        "We have the room from ten until late, and there will be coffee.",
+                    ),
+                    message(4, true, 0, "", 200, Kind::Text, "I am 🙌"),
+                    message(
+                        5,
+                        false,
+                        9,
+                        "Katherine",
+                        120,
+                        Kind::Document("schedule.pdf".to_owned()),
+                        "",
+                    ),
+                    message(
+                        6,
+                        false,
+                        9,
+                        "Katherine",
+                        60,
+                        Kind::Text,
+                        "See you on Saturday!",
+                    ),
+                ];
+            }
+            "telegram" => {
+                app.page = Page::Telegram;
+                app.telegram.offline = true;
+                app.telegram.accounts = vec!["main".to_owned()];
+                app.telegram.stage = crate::telegram::Stage::Phone;
+            }
             "keyring" => {
                 unlink(app);
                 app.link = LinkStatus::KeyLost("The archive is encrypted but its OS keyring key is missing. Restore the original keyring; the archive has not been changed".into());
@@ -3354,7 +3446,7 @@ pub fn apply_flags(app: &mut App, page: Option<&str>) {
                 if let Some(conversation) = app.conversations.get_mut(&chat) {
                     conversation.messages.push(message(
                         &chat,
-                        "zapfast-timer-demo",
+                        "sapa-timer-demo",
                         false,
                         now - 30,
                         Content::DisappearingTimer { seconds: 604_800 },
@@ -3379,7 +3471,7 @@ pub fn apply_flags(app: &mut App, page: Option<&str>) {
                             Content::text("Let's keep new messages for a day."),
                         ),
                         (
-                            "zapfast-timer-demo-group",
+                            "sapa-timer-demo-group",
                             now - 30,
                             Content::DisappearingTimer { seconds: 86_400 },
                         ),
@@ -3922,7 +4014,7 @@ pub fn apply_flags(app: &mut App, page: Option<&str>) {
                 });
                 app.show_update = true;
                 let installation = Installation {
-                    executable: "/demo/zapfast".into(),
+                    executable: "/demo/sapa".into(),
                     kind: Kind::Portable,
                 };
                 app.update_support = Some(Ok(installation.clone()));
@@ -5271,7 +5363,7 @@ pub fn apply_flags(app: &mut App, page: Option<&str>) {
                     {
                         conversation.messages.push(message(
                             &chat,
-                            &format!("zapfast-accents-demo-{index}"),
+                            &format!("sapa-accents-demo-{index}"),
                             from_me,
                             now - 40 + index as i64,
                             Content::text(text),
@@ -5990,7 +6082,7 @@ mod tests {
 
     pub(super) fn app() -> App {
         let root = tempfile::Builder::new()
-            .prefix("zapfast-demo-")
+            .prefix("sapa-demo-")
             .tempdir()
             .unwrap();
         let (mut app, _events) = App::headless(AppDirs::under(root.path()), Settings::default());
@@ -6143,7 +6235,7 @@ mod tests {
         let failed = crate::backend::LinkStatus::Failed("unreadable".into());
         let key_lost = crate::backend::LinkStatus::KeyLost("no key".into());
         for (link, kept, helps) in [
-            (failed.clone(), false, "quit ZapFast"),
+            (failed.clone(), false, "quit Sapa"),
             (key_lost, false, "original keyring"),
             (failed, true, "could not delete the chats"),
         ] {
@@ -7999,7 +8091,7 @@ mod tests {
             .filter_map(|(_, node)| node.label().or_else(|| node.value()))
             .collect();
         assert!(
-            !labels.contains(&"Locked chats are read-only in ZapFast"),
+            !labels.contains(&"Locked chats are read-only in Sapa"),
             "{labels:?}"
         );
         assert!(!labels.contains(&"admins"));
@@ -8199,7 +8291,7 @@ mod tests {
     }
 
     /// Menu rows draw their icons dimmer than their labels, in the
-    /// palette's secondary ink, as ZapFast's menus always have.
+    /// palette's secondary ink, as Sapa's menus always have.
     #[test]
     fn menu_icons_are_dimmer_than_their_labels() {
         fn icons_in(shapes: &[egui::epaint::ClippedShape], color: egui::Color32) -> usize {
@@ -10214,7 +10306,7 @@ mod tests {
 
     fn app_on_attachment(content: Content) -> OnAttachment {
         let root = tempfile::Builder::new()
-            .prefix("zapfast-demo-")
+            .prefix("sapa-demo-")
             .tempdir()
             .unwrap();
         let (mut app, events) = App::headless(AppDirs::under(root.path()), Settings::default());
@@ -11998,7 +12090,7 @@ mod tests {
     }
 
     /// The editor's controls stay inside the window and clear of each other,
-    /// from the smallest window ZapFast allows to a wide one, with the inks
+    /// from the smallest window Sapa allows to a wide one, with the inks
     /// shown and without them.
     #[test]
     fn the_picture_editors_controls_fit_every_window() {
@@ -12222,7 +12314,7 @@ mod tests {
     #[test]
     fn enter_in_the_croppers_first_frame_keeps_the_crop() {
         let root = tempfile::Builder::new()
-            .prefix("zapfast-demo-")
+            .prefix("sapa-demo-")
             .tempdir()
             .unwrap();
         let (mut app, events) = App::headless(AppDirs::under(root.path()), Settings::default());
@@ -12995,7 +13087,7 @@ mod tests {
         }
     }
 
-    /// With the title bar ZapFast draws on Windows and Linux, no header
+    /// With the title bar Sapa draws on Windows and Linux, no header
     /// control lies under the caption buttons, at either end of the top edge
     /// and in each layout: GNOME's buttons at the right or the left, and
     /// Windows' taller row. Headers that reach a corner leave the buttons
@@ -15874,7 +15966,7 @@ mod tests {
         apply_flags(&mut app, Some("disappearing-notice-group"));
         render(&mut app, &ctx);
         let chat = app.open_chat.clone().unwrap();
-        let notice = "zapfast-timer-demo-group";
+        let notice = "sapa-timer-demo-group";
         app.message_cursor.insert(chat.clone(), notice.into());
         app.reveal_cursor = true;
         press_key(&mut app, &ctx, egui::Key::Num2, messages_shortcut());
@@ -19604,7 +19696,7 @@ mod tests {
         std::path::PathBuf,
     ) {
         let root = tempfile::Builder::new()
-            .prefix("zapfast-demo-")
+            .prefix("sapa-demo-")
             .tempdir()
             .unwrap();
         let (mut app, events) = App::headless(AppDirs::under(root.path()), Settings::default());
@@ -26425,7 +26517,7 @@ mod tests {
     #[test]
     fn the_unread_divider_near_the_top_does_not_ask_the_phone_for_the_reader() {
         let root = tempfile::Builder::new()
-            .prefix("zapfast-demo-")
+            .prefix("sapa-demo-")
             .tempdir()
             .unwrap();
         let (mut app, _events) = App::headless(AppDirs::under(root.path()), Settings::default());
@@ -26513,7 +26605,7 @@ mod tests {
     #[test]
     fn older_history_keeps_the_readers_place() {
         let root = tempfile::Builder::new()
-            .prefix("zapfast-demo-")
+            .prefix("sapa-demo-")
             .tempdir()
             .unwrap();
         let (mut app, events) = App::headless(AppDirs::under(root.path()), Settings::default());
@@ -26596,7 +26688,7 @@ mod tests {
         std::sync::mpsc::Sender<crate::backend::Event>,
     ) {
         let root = tempfile::Builder::new()
-            .prefix("zapfast-demo-")
+            .prefix("sapa-demo-")
             .tempdir()
             .unwrap();
         let (mut app, events) = App::headless(AppDirs::under(root.path()), Settings::default());
@@ -28806,7 +28898,7 @@ mod tests {
         }
         let name = "Maria Eduarda dos Santos Oliveira Pereira";
         for locale in crate::i18n::Locale::ALL {
-            // Down to the narrowest window ZapFast allows.
+            // Down to the narrowest window Sapa allows.
             for width in [1180.0, 900.0, 720.0, 400.0] {
                 let mut app = app();
                 app.locale = locale;
@@ -31686,6 +31778,7 @@ mod tests {
                 Stop::Calls,
                 Stop::Updates,
                 Stop::Communities,
+                Stop::Telegram,
                 Stop::Starred,
                 Stop::Archived,
                 Stop::Locked,
@@ -31805,6 +31898,7 @@ mod tests {
                         Stop::Calls,
                         Stop::Updates,
                         Stop::Communities,
+                        Stop::Telegram,
                         Stop::Starred,
                         Stop::Archived,
                         Stop::Locked,
@@ -32116,7 +32210,7 @@ mod tests {
         render(&mut app, &ctx);
         let texture = ctx
             .data_mut(|data| {
-                data.get_temp::<egui::TextureHandle>(egui::Id::unique(("zapfast-mark", 44_usize)))
+                data.get_temp::<egui::TextureHandle>(egui::Id::unique(("sapa-mark", 44_usize)))
             })
             .expect("the mark was drawn at 44 pixels");
         assert_eq!(texture.resolution(), [44, 44]);
@@ -32314,7 +32408,7 @@ mod tests {
 
     impl egui::load::ImageLoader for CountingImages {
         fn id(&self) -> &str {
-            "zapfast::demo::tests::CountingImages"
+            "sapa::demo::tests::CountingImages"
         }
 
         fn load(
@@ -32442,7 +32536,7 @@ mod tests {
         );
     }
 
-    /// A video sent before ZapFast made thumbnails has none. With its file
+    /// A video sent before Sapa made thumbnails has none. With its file
     /// here it still shows as a video; only without either is it a file card.
     #[test]
     fn a_video_without_a_thumbnail_shows_from_its_file() {
@@ -33527,7 +33621,7 @@ mod bubble_detail_tests {
 
     /// The `bubbles` page in both Messages palettes: every message of the
     /// sample is drawn, and only each run's last balloon curls a tail out of
-    /// its side, as far as Apple's reaches at ZapFast's text size; a lone
+    /// its side, as far as Apple's reaches at Sapa's text size; a lone
     /// photo leaves the tail to the balloon after it. All of it fits a 1280
     /// by 800 window.
     #[test]
@@ -35472,6 +35566,7 @@ mod rail_tests {
                         Stop::Chats,
                         Stop::Calls,
                         Stop::Updates,
+                        Stop::Telegram,
                         Stop::Starred,
                         Stop::Archived,
                         Stop::Locked,
@@ -35977,7 +36072,7 @@ mod rail_tests {
 mod rtl_names {
     use std::sync::Arc;
 
-    /// Names in each right-to-left script ZapFast lays out, and controls.
+    /// Names in each right-to-left script Sapa lays out, and controls.
     const NAMES: [&str; 10] = [
         "بابا",
         "إبراهيم حاتم سالم",

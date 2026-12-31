@@ -1,4 +1,4 @@
-# ZapFast's last Fedora COPR build (paolino/zapfast) runs this as its %post
+# Sapa's last Fedora COPR build (paolino/sapa) runs this as its %post
 # scriptlet, so COPR users move to the signed repository at pkgs.plenty.is
 # that https://zapfast.rocks/install adds. It writes the same two files the
 # installer's dnf branch does, from the text below, never the network:
@@ -10,7 +10,7 @@
 # key file is absent or holds this key. Then it turns the COPR repository
 # off (enabled=0) and leaves its file in place.
 #
-# The package does not own these files: the pkgs.plenty.is build of zapfast
+# The package does not own these files: the pkgs.plenty.is build of sapa
 # doesn't either, and rpm would erase a file the outgoing package owned.
 # Running it again changes nothing, and it never fails the transaction.
 
@@ -39,17 +39,17 @@ gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-plenty'
 # beside it, so a file is either whole or absent.
 put() {
   mkdir -p "${1%/*}" &&
-    printf '%s\n' "$2" >"$1.zapfast-new" &&
-    chmod 0644 "$1.zapfast-new" &&
-    mv -f "$1.zapfast-new" "$1" || {
-    rm -f "$1.zapfast-new"
+    printf '%s\n' "$2" >"$1.sapa-new" &&
+    chmod 0644 "$1.sapa-new" &&
+    mv -f "$1.sapa-new" "$1" || {
+    rm -f "$1.sapa-new"
     return 1
   }
   if command -v restorecon >/dev/null 2>&1; then restorecon "$1" >/dev/null 2>&1; fi
   return 0
 }
 
-zapfast_copr_bridge() {
+sapa_copr_bridge() {
   umask 022
   if [ -e "$key" ]; then
     # Another key under this name: adding the repository would fail every
@@ -64,8 +64,8 @@ zapfast_copr_bridge() {
   # dnf's copr plugin names the file after the hub, owner and project; dnf
   # before 4.2 used the short form.
   for copr in \
-    "/etc/yum.repos.d/_copr:copr.fedorainfracloud.org:paolino:zapfast.repo" \
-    "/etc/yum.repos.d/_copr_paolino-zapfast.repo"; do
+    "/etc/yum.repos.d/_copr:copr.fedorainfracloud.org:paolino:sapa.repo" \
+    "/etc/yum.repos.d/_copr_paolino-sapa.repo"; do
     if [ -f "$copr" ] && grep -q '^[[:space:]]*enabled[[:space:]]*=[[:space:]]*\(1\|[Tt]rue\|[Yy]es\)' "$copr"; then
       sed -i 's/^[[:space:]]*enabled[[:space:]]*=.*/enabled=0/' "$copr"
     fi
@@ -73,4 +73,4 @@ zapfast_copr_bridge() {
   return 0
 }
 
-zapfast_copr_bridge || :
+sapa_copr_bridge || :

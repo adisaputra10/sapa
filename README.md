@@ -1,32 +1,31 @@
 <p align="center">
-  <img src="docs/assets/images/logo.svg" alt="ZapFast logo" width="88" height="88">
+  <img src="docs/assets/images/logo.svg" alt="Sapa logo" width="88" height="88">
 </p>
 
-<h1 align="center">ZapFast</h1>
+<h1 align="center">Sapa</h1>
 
 <p align="center"><strong>WhatsApp, native and fast.</strong><br>A lightweight WhatsApp app for Linux, macOS, and Windows.</p>
 
 <p align="center">
-  <a href="https://zapfast.rocks/download/"><strong>Download</strong></a> ·
-  <a href="https://zapfast.rocks/getting-started/">Getting started</a> ·
-  <a href="https://zapfast.rocks/using-zapfast/">User guide</a> ·
+  <a href="docs/_guide/getting-started.md">Getting started</a> ·
+  <a href="docs/_guide/using-sapa.md">User guide</a> ·
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
 <p align="center">
   <a href="Cargo.toml"><img src="https://img.shields.io/badge/Built_with-Rust-00a884" alt="Built with Rust"></a>
-  <a href="https://zapfast.rocks/download/"><img src="https://img.shields.io/badge/Linux_%C2%B7_macOS_%C2%B7_Windows-24292f" alt="Linux, macOS, and Windows"></a>
+  <img src="https://img.shields.io/badge/Linux_%C2%B7_macOS_%C2%B7_Windows-24292f" alt="Linux, macOS, and Windows">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-00a884" alt="MIT license"></a>
 </p>
 
-ZapFast is a WhatsApp client written in Rust with
+Sapa is a WhatsApp client written in Rust with
 [egui](https://www.egui.rs) and [fastframe](https://fastframe.dev), the
 framework behind a family of native desktop apps. It links to your phone as a
 companion device through
 [whatsapp-rust](https://github.com/oxidezap/whatsapp-rust) and has no browser
 engine. In our Linux test it opens in under a second and uses about 200 MB of
 idle RAM, against 1.13 GB for WhatsApp Web.
-[See the measurements](https://zapfast.rocks/benchmarks/).
+[See the measurements](docs/_reference/benchmarks.md).
 
 The interface is available in English, Chinese (Simplified and Traditional),
 Arabic, Czech, Dutch, French, German, Hebrew, Indonesian, Italian, Javanese,
@@ -35,15 +34,8 @@ and Ukrainian.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshot-light.png">
-  <img src="docs/screenshot.png" alt="ZapFast showing a conversation with an attachment, voice messages, reactions, a quoted reply, and a link preview">
+  <img src="docs/screenshot.png" alt="Sapa showing a conversation with an attachment, voice messages, reactions, a quoted reply, and a link preview">
 </picture>
-
-<details>
-<summary><strong>Watch ZapFast in action</strong></summary>
-
-https://github.com/user-attachments/assets/2bf86b54-45fc-4add-8de7-c426c3cdad9b
-
-</details>
 
 [Features](#your-chats-on-your-desktop) · [Install](#install) · [Link your phone](#link-your-phone) · [Help](#guides-and-help)
 
@@ -61,23 +53,22 @@ https://github.com/user-attachments/assets/2bf86b54-45fc-4add-8de7-c426c3cdad9b
 
 ## Install
 
-On Linux and macOS, run:
+Sapa has no published releases yet, so build it from source with a recent
+stable [Rust](https://rustup.rs):
 
 ```sh
-curl -fsSL https://zapfast.rocks/install | sh
+git clone https://github.com/adisaputra10/sapa
+cd sapa
+cargo install --path .
+sapa
 ```
 
-On Linux it adds Plenty's signed package repository and installs ZapFast,
-so it updates with your system; on a Mac it uses Homebrew. On Windows, run
-the installer from the [Download page](https://zapfast.rocks/download/#windows).
-If none of that fits, the Download page has
-[every other way to install](https://zapfast.rocks/download/#if-the-installer-doesnt-work),
-and [Getting started](https://zapfast.rocks/getting-started/) shows how to
-build from source.
+[Getting started](docs/_guide/getting-started.md) lists the libraries and tools
+each platform needs.
 
 ## Link your phone
 
-1. Open ZapFast. It shows a QR code.
+1. Open Sapa. It shows a QR code.
 2. On your phone, open WhatsApp, then **Settings**, **Linked devices**,
    **Link a device**, and scan the code. Or click **Link with phone number**
    and enter the eight-character code on your phone.
@@ -85,25 +76,25 @@ build from source.
    scroll up.
 
 The link survives restarts, and your phone does not need to stay online to
-read what ZapFast has already stored. See
-[Getting started](https://zapfast.rocks/getting-started/) for the full
-walkthrough and [How it links](https://zapfast.rocks/how-it-links/) for the
+read what Sapa has already stored. See
+[Getting started](docs/_guide/getting-started.md) for the full
+walkthrough and [How it links](docs/_reference/how-it-links.md) for the
 details.
 
 ## Guides and help
 
-The complete guide lives at **[zapfast.rocks](https://zapfast.rocks/)**.
+The guides live in [docs/](docs/).
 
 | You want to… | Read |
 |---|---|
-| Know what ZapFast does and does not do yet | [What is ZapFast?](https://zapfast.rocks/what-is-zapfast/) |
-| Link your phone or build from source | [Getting started](https://zapfast.rocks/getting-started/) |
-| Learn messages, stickers, polls, and shortcuts | [Using ZapFast](https://zapfast.rocks/using-zapfast/) |
-| Find settings, stored files, encryption, the app lock, and updates | [Settings and files](https://zapfast.rocks/settings-and-files/) |
-| Make your own theme | [Making a theme](https://zapfast.rocks/themes/) |
-| Understand what stays on this computer | [How it links](https://zapfast.rocks/how-it-links/) |
-| Understand account risk | [Account safety](https://zapfast.rocks/what-is-zapfast/#account-safety) |
-| Report a bug or propose a feature | Read [Contributing](CONTRIBUTING.md), then use the [issue forms](https://github.com/crmne/zapfast/issues/new/choose). |
+| Know what Sapa does and does not do yet | [What is Sapa?](docs/_guide/what-is-sapa.md) |
+| Link your phone or build from source | [Getting started](docs/_guide/getting-started.md) |
+| Learn messages, stickers, polls, and shortcuts | [Using Sapa](docs/_guide/using-sapa.md) |
+| Find settings, stored files, encryption, the app lock, and updates | [Settings and files](docs/_reference/settings-and-files.md) |
+| Make your own theme | [Making a theme](docs/_reference/themes.md) |
+| Understand what stays on this computer | [How it links](docs/_reference/how-it-links.md) |
+| Understand account risk | [Account safety](docs/_guide/what-is-sapa.md#account-safety) |
+| Report a bug or propose a feature | Read [Contributing](CONTRIBUTING.md), then use the [issue forms](https://github.com/adisaputra10/sapa/issues/new/choose). |
 
 ## Contributing
 
@@ -118,7 +109,7 @@ cargo run --features demo -- --demo
 demo pages, screenshots, and recorded tours, and
 [PACKAGING.md](PACKAGING.md) releases and packages.
 
-Native notifications use Fastframe on Linux, macOS and Windows. ZapFast keeps
+Native notifications use Fastframe on Linux, macOS and Windows. Sapa keeps
 its account/chat routing, privacy settings, notification limits and sound
 previews. Clicks open the announced message; reading a chat withdraws its
 tracked notifications. OS permissions and notification presentation still apply.
@@ -127,30 +118,23 @@ tracked notifications. OS permissions and notification presentation still apply.
 ## More native apps
 
 **Want Spotify just as fast and native?** [Spotifast](https://spotifast.rocks)
-is ZapFast's sibling. Both are built on
+is Sapa's sibling. Both are built on
 [fastframe](https://fastframe.dev).
 
 ## Acknowledgements
 
-ZapFast uses [whatsapp-rust](https://github.com/oxidezap/whatsapp-rust),
+Sapa is based on [ZapFast](https://github.com/crmne/zapfast) by crmne.
+
+Sapa uses [whatsapp-rust](https://github.com/oxidezap/whatsapp-rust),
 [egui](https://www.egui.rs), [fastframe](https://fastframe.dev), the
 [Inter](https://rsms.me/inter/) typeface and Noto Color Emoji (OFL), and
 [Lucide](https://lucide.dev) icons (ISC), also used for the chat wallpaper
 doodles. The notification sounds are [Pidgin](https://pidgin.im)'s, under the
 GPL-2.0 (see `assets/sounds/`).
 
-ZapFast is an unofficial client and is not affiliated with WhatsApp or Meta.
+Sapa is an unofficial client and is not affiliated with WhatsApp or Meta.
 Using an unofficial client may be against WhatsApp's terms of service and
 could get an account suspended. Use it at your own risk. WhatsApp is a
 trademark of WhatsApp LLC.
 
 Licensed under the [MIT License](LICENSE).
-
-## Star history
-
-<a href="https://www.star-history.com/?repos=crmne%2Fzapfast&amp;type=date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=crmne/zapfast&amp;type=date&amp;theme=dark">
-    <img alt="ZapFast GitHub stars over time" src="https://api.star-history.com/chart?repos=crmne/zapfast&amp;type=date">
-  </picture>
-</a>

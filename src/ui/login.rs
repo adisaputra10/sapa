@@ -67,12 +67,35 @@ pub(super) fn card(
     tagline: &str,
     body: impl FnOnce(&mut App, &mut egui::Ui),
 ) {
+    let accent = app.palette.accent;
+    let head = move |ui: &mut egui::Ui| {
+        let (logo, _) = ui.allocate_exact_size(Vec2::splat(64.0), egui::Sense::hover());
+        theme::mark(ui, logo.center(), 64.0);
+    };
+    card_with(app, ui, salt, accent, head, "Sapa", tagline, body);
+}
+
+/// [`card`] under a mark and name of the caller's own, tinted with `tint`.
+#[expect(
+    clippy::too_many_arguments,
+    reason = "each is one part of the card, used by two screens"
+)]
+pub(super) fn card_with(
+    app: &mut App,
+    ui: &mut egui::Ui,
+    salt: &str,
+    tint: egui::Color32,
+    head: impl FnOnce(&mut egui::Ui),
+    name: &str,
+    tagline: &str,
+    body: impl FnOnce(&mut App, &mut egui::Ui),
+) {
     let palette = app.palette;
     egui::CentralPanel::default()
         .frame(Frame::new().fill(palette.window))
         .show(ui, |ui| {
             let rect = ui.max_rect();
-            let top = theme::blend(palette.window, palette.accent, 0.10);
+            let top = theme::blend(palette.window, tint, 0.10);
             super::widgets::paint_vertical_gradient(ui, rect, top, palette.window);
             let card_width = (460.0_f32.min(rect.width() - 24.0)).max(0.0);
             // Center the card using its previous height. Its content determines
@@ -104,10 +127,9 @@ pub(super) fn card(
                 .show(&mut card_ui, |ui| {
                     ui.set_width((card_width - 64.0).max(0.0));
                     ui.spacing_mut().item_spacing.y = 8.0;
-                    let (logo, _) = ui.allocate_exact_size(Vec2::splat(64.0), egui::Sense::hover());
-                    theme::mark(ui, logo.center(), 64.0);
+                    head(ui);
                     ui.add_space(4.0);
-                    theme::text(ui, "ZapFast", theme::bold(28.0), palette.text);
+                    theme::text(ui, name, theme::bold(28.0), palette.text);
                     theme::text(ui, tagline, theme::regular(14.5), palette.secondary);
                     ui.add_space(16.0);
                     body(app, ui);

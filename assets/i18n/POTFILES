@@ -42,6 +42,8 @@ src/ui/accounts.rs
 src/ui/info.rs
 src/ui/login.rs
 src/ui/rail.rs
+src/ui/telegram.rs
+src/ui/telegram/view.rs
 src/ui/mod.rs
 src/ui/new_group.rs
 src/group_admin.rs

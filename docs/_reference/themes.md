@@ -1,6 +1,6 @@
 ---
 title: Making a theme
-description: Write a JSON palette to colour ZapFast your way.
+description: Write a JSON palette to colour Sapa your way.
 nav_order: 5
 ---
 
@@ -10,9 +10,9 @@ A theme is a small JSON file in the `themes` folder beside `settings.json`:
 
 | Platform | Themes folder |
 | --- | --- |
-| Linux | `~/.config/zapfast/themes/` |
-| macOS | `~/Library/Application Support/me.paolino.zapfast/themes/` |
-| Windows | `%APPDATA%\paolino\zapfast\config\themes\` |
+| Linux | `~/.config/sapa/themes/` |
+| macOS | `~/Library/Application Support/me.paolino.sapa/themes/` |
+| Windows | `%APPDATA%\paolino\sapa\config\themes\` |
 
 The quickest way there is **Settings → Appearance → Open themes folder**,
 which creates the folder if needed. Each file shows up in the Theme picker
@@ -21,9 +21,9 @@ linked, each keeps its own theme, so a different one for each tells them apart
 at a glance.
 
 The built-in palettes (Catppuccin, Nord, Rose Pine, and the others in the
-picker) are there too, as ordinary files written the first time ZapFast
+picker) are there too, as ordinary files written the first time Sapa
 starts: read them, change them, or start from one. They are yours after that:
-ZapFast never rewrites them, and one you delete stays deleted.
+Sapa never rewrites them, and one you delete stays deleted.
 
 ## A first theme
 
@@ -73,26 +73,26 @@ from that base, so a theme can be as short as one accent colour. Colours are
 | `read` | The ticks of read messages |
 | `focus` | The outline around focused controls and the field you are typing in |
 
-When a theme sets some colours but not the chat ones, ZapFast works them out:
+When a theme sets some colours but not the chat ones, Sapa works them out:
 `chat` follows `window`, `bubble_in` follows `surface`, `bubble_out` is
 `surface` tinted with `accent`, `link`, `read` and `focus` follow `accent`, and
 `overlay` follows `panel`. That is why Spotifast palettes work as they are.
 
 ## Trying it out
 
-On Linux, ZapFast notices a new or changed file by itself. On macOS and
-Windows, run `zapfast reload-themes` after saving; it refreshes the list and
+On Linux, Sapa notices a new or changed file by itself. On macOS and
+Windows, run `sapa reload-themes` after saving; it refreshes the list and
 the selected theme without restarting, and never opens a stopped app.
 
-A file with a mistake is skipped, and its reason is in the log. ZapFast keeps
+A file with a mistake is skipped, and its reason is in the log. Sapa keeps
 the last palette that worked, so a broken or deleted file never resets your
 appearance.
 
 On Omarchy, **Follow system** already uses your current Omarchy colours, and
-ZapFast follows each theme change as it happens.
+Sapa follows each theme change as it happens.
 
 On other Linux desktops, **Follow system** picks up changes to the light or
 dark appearance and accent colour through the desktop settings portal.
-ZapFast adjusts the shade if needed to keep labels readable against the panel.
-If the desktop provides no accent or you clear it, ZapFast uses its usual
+Sapa adjusts the shade if needed to keep labels readable against the panel.
+If the desktop provides no accent or you clear it, Sapa uses its usual
 green. Light, Dark, Messages and custom themes keep their own colours.

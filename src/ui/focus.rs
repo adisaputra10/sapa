@@ -43,6 +43,7 @@ pub enum Stop {
     Calls,
     Updates,
     Communities,
+    Telegram,
     AllUnread,
     Starred,
     Archived,
