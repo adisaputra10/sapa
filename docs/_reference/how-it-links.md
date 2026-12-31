@@ -39,16 +39,16 @@ precedence, including removing a star or pin.
 ## What stays local
 
 The message archive, media, and session keys stay on your computer.
-[Settings & Files](/settings-and-files/) lists their paths. Sapa connects
+[Settings & Files]({{ '/settings-and-files/' | relative_url }}) lists their paths. Sapa connects
 to WhatsApp's servers, GIPHY for the GIF picker and search, and Signal's sticker
 CDN when you import a Signal sticker pack. While you write a link in a new text
 message, it also contacts that link's site, and whichever site the page names
-for its picture, to build a [preview](/using-sapa/#writing). It has no
+for its picture, to build a [preview]({{ '/using-sapa/#writing' | relative_url }}). It has no
 telemetry. It also asks
 `api.github.com` once a day whether a newer release exists; you can turn this
 off in Settings. Downloading an update fetches release files from GitHub.
 
-[Privacy](/privacy/) says the same in one place, with how to delete everything.
+[Privacy]({{ '/privacy/' | relative_url }}) says the same in one place, with how to delete everything.
 
 Unlinking from Settings tells the phone to forget the device and deletes
 the local archive and caches.

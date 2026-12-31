@@ -20,7 +20,7 @@ repositories at `pkgs.plenty.is`, never to the stable channel, the AUR or
 Homebrew.
 
 Native bundle contents, signing and installer settings remain application-specific.
-See the repository's [maintainer packaging guide](https://github.com/crmne/zapfast/blob/main/PACKAGING.md)
+See the repository's [maintainer packaging guide](https://github.com/adisaputra10/sapa/blob/main/PACKAGING.md)
 for commands and the shared tool's [platform coverage](https://github.com/crmne/native-packages/blob/main/docs/platforms.md)
 for the boundaries.
 

@@ -6,13 +6,13 @@ nav_order: 2
 
 ## Install
 
-The [Download page](/download/) has packages and archives for Linux,
+The [Download page]({{ '/download/' | relative_url }}) has packages and archives for Linux,
 macOS, and Windows.
 
 Or build from source with a recent stable [Rust](https://rustup.rs):
 
 ```sh
-git clone https://github.com/crmne/zapfast sapa
+git clone https://github.com/adisaputra10/sapa sapa
 cd sapa
 cargo install --path .
 sapa

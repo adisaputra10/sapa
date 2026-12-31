@@ -4,12 +4,9 @@
   <img class="zf-logo" src="{{ '/assets/images/logo.svg' | relative_url }}" alt="" width="72" height="72">
   <h1><span class="zf-name">Sapa:</span> WhatsApp, native and&nbsp;fast.</h1>
   <p class="zf-sub">WhatsApp makes no app for Linux, and its Windows app is WhatsApp Web in a browser window. Sapa is a desktop app with no browser inside. Link your phone, and your chats are on your computer.</p>
-  <div class="zf-install">{% include hero_download.html download=page.download id="zf-dl-hero" %}</div>
-  <div class="VPHeroSocial">{% include github_star_button.html %}{% include github_sponsor_button.html %}</div>
-  <p class="zf-built">Built with <a href="https://fastframe.dev">fastframe</a></p>  <figure class="zf-hero-media" data-zf-film
-    data-src="{{ '/assets/videos/launch-film.mp4' | relative_url }}"
-    data-poster="{{ '/assets/images/launch-film-poster.jpg' | relative_url }}"
-    data-label="Sapa in under a minute: a film of the app, made with its built-in demo content">
+  <p class="zf-more"><a href="{{ '/getting-started/' | relative_url }}">Build Sapa from source</a></p>
+  <div class="VPHeroSocial">{% include github_star_button.html %}</div>
+  <p class="zf-built">Built with <a href="https://fastframe.dev">fastframe</a></p>  <figure class="zf-hero-media">
     <img class="zf-shot zf-dark-only" src="{{ '/assets/images/home/chat-dark.webp' | relative_url }}" width="1200" height="907" alt="Sapa in dark mode with demo chats: a PDF, two voice messages, a quoted reply and a link preview" fetchpriority="high">
     <img class="zf-shot zf-light-only" src="{{ '/assets/images/home/chat-light.webp' | relative_url }}" width="1200" height="907" alt="The same demo chat in light mode">
   </figure>
@@ -99,12 +96,6 @@
   </figure>
 </section>
 
-<section class="zf-proof">
-  <h2>Built in the open, by the people who use it</h2>
-  <p>Since 29 August 2026: 50 releases, and code from 109 people. Its users translated it into 16 languages, from Javanese to Turkish.</p>
-  <p class="zf-note">Counted on 5 December 2026 from <a href="https://github.com/crmne/zapfast" target="_blank" rel="noreferrer">the repository</a>.</p>
-</section>
-
 <section class="zf-rest">
   <h2>The rest of WhatsApp, on your desk</h2>
   <dl>
@@ -135,12 +126,7 @@
 
 <section class="zf-close">
   <h2>WhatsApp, native and fast.</h2>
-  <div class="zf-install">{% include hero_download.html download=page.download id="zf-dl-close" %}</div>
-  <p class="zf-sibling">Want Spotify the same way? <a href="https://spotifast.rocks" target="_blank" rel="noreferrer">Spotifast</a> is Sapa's sibling. Both are written in Rust on <a href="https://fastframe.dev" target="_blank" rel="noreferrer">fastframe</a>.</p>
+  <p class="zf-more"><a href="{{ '/getting-started/' | relative_url }}">Build Sapa from source</a></p>
 </section>
 
 </div>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sapa","url":"https://zapfast.rocks/","downloadUrl":"https://zapfast.rocks/download/","softwareVersion":"{{ site.sapa_version }}","operatingSystem":"Linux, macOS, Windows","applicationCategory":"CommunicationApplication","license":"https://github.com/crmne/zapfast/blob/main/LICENSE","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://zapfast.rocks/assets/images/social-card.png","screenshot":"https://zapfast.rocks/screenshot.png","featureList":["Chats, replies, reactions, stickers and polls","Voice and video calls","Voice messages","Several WhatsApp numbers in one window","Encrypted local message archive","Custom themes"],"author":{"@type":"Person","name":"Carmine Paolino","url":"https://paolino.me"}}
-</script>
-<script src="{{ '/assets/js/sapa-home.js' | relative_url }}" defer></script>

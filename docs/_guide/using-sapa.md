@@ -566,9 +566,9 @@ files open in your default app, and other files can be shown in their folder.
 
 | Dark theme | Light theme |
 | --- | --- |
-| ![Synthetic business message with an image, three reply buttons, a quoted reply, and a website link in the dark theme](/screenshot-interactive-media.png) | ![The same synthetic interactive messages in the light theme](/screenshot-interactive-light.png) |
+| ![Synthetic business message with an image, three reply buttons, a quoted reply, and a website link in the dark theme]({{ '/screenshot-interactive-media.png' | relative_url }}) | ![The same synthetic interactive messages in the light theme]({{ '/screenshot-interactive-light.png' | relative_url }}) |
 
-![Synthetic reply, list-selection, copy-code, and unavailable-form actions](/screenshot-interactive-actions.png)
+![Synthetic reply, list-selection, copy-code, and unavailable-form actions]({{ '/screenshot-interactive-actions.png' | relative_url }})
 
 All screenshots use offline demo content.
 
@@ -609,13 +609,13 @@ reply actions remain unavailable.
 
 | Carousel cards | Poll result details |
 | --- | --- |
-| ![Synthetic carousel with separate image cards and local actions](/screenshot-carousel.png) | ![Synthetic poll results showing participants and vote times](/screenshot-poll-results.png) |
+| ![Synthetic carousel with separate image cards and local actions]({{ '/screenshot-carousel.png' | relative_url }}) | ![Synthetic poll results showing participants and vote times]({{ '/screenshot-poll-results.png' | relative_url }}) |
 
 | Grouped list dialog | Poll selection and results |
 | --- | --- |
-| ![Synthetic list dialog with section headings, descriptions and option selectors](/screenshot-interactive-list.png) | ![Synthetic poll with vote counts, result tracks and the selected answer](/screenshot-poll-voted.png) |
+| ![Synthetic list dialog with section headings, descriptions and option selectors]({{ '/screenshot-interactive-list.png' | relative_url }}) | ![Synthetic poll with vote counts, result tracks and the selected answer]({{ '/screenshot-poll-voted.png' | relative_url }}) |
 
-![Synthetic carousel cards in the light theme](/screenshot-carousel-light.png)
+![Synthetic carousel cards in the light theme]({{ '/screenshot-carousel-light.png' | relative_url }})
 
 ## Videos and photos
 

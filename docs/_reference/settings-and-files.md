@@ -12,7 +12,7 @@ On Linux:
 
 | What | Where | Notes |
 | --- | --- | --- |
-| Settings | `~/.config/sapa/settings.json` | JSON, safe to edit, or declared with the [Home Manager module](/download/); the app lock password and the locked-chats code are kept only as salted verifiers |
+| Settings | `~/.config/sapa/settings.json` | JSON, safe to edit, or declared with the [Home Manager module]({{ '/download/' | relative_url }}); the app lock password and the locked-chats code are kept only as salted verifiers |
 | Account list | `~/.config/sapa/accounts.json` | Which numbers are linked here and which one is showing |
 | Session keys | `~/.local/state/sapa/accounts/<id>/session.db` | Deleting it unlinks that number |
 | Message archive | `~/.local/state/sapa/accounts/<id>/archive.db` | Encrypted; the only copy of history WhatsApp will not send again |

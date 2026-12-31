@@ -1,15 +1,10 @@
 ---
 title: WhatsApp on Linux
-description: WhatsApp has no Linux app. Sapa is a native WhatsApp client for Linux, with packages for Arch, Fedora, Debian, Ubuntu, Nix, Flatpak and AppImage.
+description: WhatsApp has no Linux app. Sapa is a native WhatsApp client for Linux, built from source.
 permalink: /whatsapp-on-linux/
 nav_order: 4
 seo:
   title: "WhatsApp for Linux: a Native App"
-alternates:
-  - lang: en
-    url: /whatsapp-on-linux/
-  - lang: pt-BR
-    url: /pt-br/
 ---
 
 WhatsApp makes apps for phones, Windows and macOS, and none for Linux. On a
@@ -25,29 +20,25 @@ Linux desktop you have three choices:
 
 Sapa is a single binary written in Rust. In our Linux test it opens in
 under a second and uses about 200 MB of memory, against 1.13 GB for WhatsApp
-Web and its Chromium processes. [See the measurements](/benchmarks/).
+Web and its Chromium processes. [See the measurements]({{ '/benchmarks/' | relative_url }}).
 
 <img class="VPImage dark" src="{{ '/screenshot.png' | relative_url }}" alt="Sapa showing a conversation with an attachment, voice messages, reactions, a quoted reply, and a link preview" width="1800" height="1360">
 <img class="VPImage light" src="{{ '/screenshot-light.png' | relative_url }}" alt="Sapa showing a conversation with an attachment, voice messages, reactions, a quoted reply, and a link preview" width="1800" height="1360">
 
 ## Install it
 
-Run this in a terminal:
+Sapa has no published releases yet, so build it from source with a recent
+stable [Rust](https://rustup.rs):
 
 ```sh
-curl -fsSL https://zapfast.rocks/install | sh
+git clone https://github.com/adisaputra10/sapa
+cd sapa
+cargo install --path .
+sapa
 ```
 
-It adds Plenty's signed package repository to apt, dnf, zypper or pacman and
-installs Sapa, so it updates with the rest of your system. It works on
-Debian, Ubuntu, Linux Mint, Pop!_OS, Fedora, openSUSE, Arch, Manjaro,
-CachyOS and Omarchy. If it doesn't work for you, the download page has
-[every other way to install](/download/#if-the-installer-doesnt-work): the
-AUR, Nix and Home Manager, Flatpak, the AppImage and more.
-
-Then open Sapa and link it from your phone, under **Linked devices**,
-with the QR code or a code sent to your number. [Getting started](/getting-started/)
-walks through it.
+[Getting started]({{ '/getting-started/' | relative_url }}) lists the libraries it needs. Then link Sapa from your
+phone, under **Linked devices**.
 
 ## What it does on Linux
 
@@ -63,7 +54,7 @@ walks through it.
 - **Several numbers.** Link more than one WhatsApp number and switch between
   them in one window.
 
-[Everything Sapa does](/what-is-sapa/), and what it does not do yet.
+[Everything Sapa does]({{ '/what-is-sapa/' | relative_url }}), and what it does not do yet.
 
 ## Questions
 
@@ -75,8 +66,7 @@ the way WhatsApp Web does.
 
 ### How do I use WhatsApp on Ubuntu?
 
-Run `curl -fsSL https://zapfast.rocks/install | sh` in a terminal, open
-Sapa from your apps, and scan the QR code with your phone under **Linked devices**.
+Build Sapa from source as above, run `sapa`, and scan the QR code with your phone under **Linked devices**.
 
 ### Does my phone need to stay on?
 
@@ -88,12 +78,12 @@ online.
 ### Is it free?
 
 Yes. Sapa is open source under the MIT licence, and the code is
-[on GitHub](https://github.com/crmne/zapfast).
+[on GitHub](https://github.com/adisaputra10/sapa).
 
 ### Is it safe for my account?
 
 Sapa is an unofficial client, and using one may be against WhatsApp's
 terms. It links as a normal companion device and never automates or sends
 messages in bulk, but WhatsApp may still restrict accounts that use
-unofficial clients. [Account safety](/what-is-sapa/#account-safety) says
+unofficial clients. [Account safety]({{ '/what-is-sapa/#account-safety' | relative_url }}) says
 more.

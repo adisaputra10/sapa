@@ -22,7 +22,7 @@ Everything Sapa keeps is on your computer:
   audio and video statistics, never message contents, phone numbers, or keys.
   They stay on your computer unless you send them to someone.
 
-[Settings & Files](/settings-and-files/#file-locations) lists where each file
+[Settings & Files]({{ '/settings-and-files/#file-locations' | relative_url }}) lists where each file
 is.
 
 ## What it connects to
@@ -59,7 +59,7 @@ The app does not.
    this computer. Your phone keeps its own.
 2. Quit Sapa and uninstall it.
 3. Delete its settings, state, and cache folders, listed in
-   [Settings & Files](/settings-and-files/#file-locations). They still hold
+   [Settings & Files]({{ '/settings-and-files/#file-locations' | relative_url }}). They still hold
    your settings, logs, and saved stickers.
 4. In your system's keyring, delete the entries named `rocks.sapa.Sapa`.
 

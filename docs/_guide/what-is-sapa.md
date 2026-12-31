@@ -18,7 +18,7 @@ desktop apps. It connects through
 single binary with no browser engine and uses a layout similar to WhatsApp Web.
 In our Linux test, it opens in under a second and uses about 200 MB of idle
 RAM, compared with 1.13 GB for WhatsApp Web and its Chromium processes.
-[See the measurements](/benchmarks/).
+[See the measurements]({{ '/benchmarks/' | relative_url }}).
 
 <img class="VPImage dark" src="{{ '/screenshot.png' | relative_url }}" alt="Sapa showing a conversation with an attachment, voice messages, reactions, a quoted reply, and a link preview" width="1800" height="1360">
 <img class="VPImage light" src="{{ '/screenshot-light.png' | relative_url }}" alt="Sapa showing a conversation with an attachment, voice messages, reactions, a quoted reply, and a link preview" width="1800" height="1360">
@@ -35,15 +35,15 @@ RAM, compared with 1.13 GB for WhatsApp Web and its Chromium processes.
 - **Makes calls.** Place and answer one-to-one voice and video calls, with
   mute, camera and a choice of microphone, speaker and camera, and see every
   call, group calls included, in its chat and on the Calls page.
-  [Calls](/using-sapa/#calls).
+  [Calls]({{ '/using-sapa/#calls' | relative_url }}).
 - **Plays media in the chat.** Voice messages, videos, round video messages,
   GIFs, animated WebP and supported Lottie stickers, and the sound of audio stickers play in place. H.264 videos in MP4 files play
   after downloading to the local cache; other formats open in your system
-  player. [Download limits and playback controls](/using-sapa/#videos-and-photos).
+  player. [Download limits and playback controls]({{ '/using-sapa/#videos-and-photos' | relative_url }}).
 - **Uses interactive messages.** Business templates show their text, images,
   documents, and options. Reply buttons and simple lists send the selected
   response with a quote, web links open in your browser, and copy-code buttons
-  use the clipboard. [See examples and limitations](/using-sapa/#interactive-messages).
+  use the clipboard. [See examples and limitations]({{ '/using-sapa/#interactive-messages' | relative_url }}).
 - **Uses consistent names.** Address-book names take priority over public
   WhatsApp profile names for chats, mentions, replies, and notifications.
 - **Runs in the background.** Closing the window keeps Sapa in the system
@@ -63,7 +63,7 @@ RAM, compared with 1.13 GB for WhatsApp Web and its Chromium processes.
 
 These are current implementation limits, not permanent product exclusions.
 Feature requests can be discussed within the project's
-[product boundaries](https://github.com/crmne/zapfast/blob/main/CONTRIBUTING.md#before-opening-an-issue).
+[product boundaries](https://github.com/adisaputra10/sapa/blob/main/CONTRIBUTING.md#before-opening-an-issue).
 Sapa does not currently support:
 
 - Creating call links and screen sharing; status posts, creating new
@@ -77,7 +77,7 @@ Sapa does not currently support:
   videos, carousel documents, and templates without readable text
   also need another client.
 
-When reporting [an issue](https://github.com/crmne/zapfast/issues), include
+When reporting [an issue](https://github.com/adisaputra10/sapa/issues), include
 what happened, what you expected, and when it happened. This helps match the
 problem to the log in the state directory.
 

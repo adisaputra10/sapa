@@ -10,7 +10,6 @@ on:
     paths:
       - docs/**
       - .github/workflows/docs.yml
-      - .github/scripts/indexnow.rb
   release:
     types: [published]
   workflow_call:
