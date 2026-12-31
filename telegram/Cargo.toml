@@ -1,0 +1,17 @@
+[package]
+name = "sapa-telegram"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+# A workspace of its own: Sapa's build, tests and lockfile never include it.
+[workspace]
+
+[dependencies]
+grammers-client = "0.12.0"
+grammers-mtsender = "0.12.0"
+grammers-session = "0.12.0"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "sync", "io-std", "io-util"] }
+directories = "6"
+rpassword = "7"

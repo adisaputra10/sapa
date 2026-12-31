@@ -1,0 +1,4 @@
+/target
+# A session file signs in to the account: never commit one.
+*.session
+*.session-*
