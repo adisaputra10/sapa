@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+
+
+
+
+  
+  
+    <title>Memory and Startup: Sapa vs WhatsApp Web | Sapa</title>
+    <meta name="description" content="Four paired Linux runs comparing idle RAM, first-window timing, and observed chat display. Includes the method and downloadable results.">
+    
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+    <link rel="canonical" href="https://adisaputra10.github.io/sapa/benchmarks/">
+    <link rel="sitemap" type="application/xml" href="https://adisaputra10.github.io/sapa/sitemap.xml">
+
+    <meta property="og:site_name" content="Sapa">
+    <meta property="og:title" content="Memory and Startup: Sapa vs WhatsApp Web">
+    
+    <meta property="og:description" content="Four paired Linux runs comparing idle RAM, first-window timing, and observed chat display. Includes the method and downloadable results.">
+    <meta property="og:url" content="https://adisaputra10.github.io/sapa/benchmarks/">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    
+    
+      <meta property="og:image" content="https://adisaputra10.github.io/sapa/screenshot.png">
+      <meta property="og:image:secure_url" content="https://adisaputra10.github.io/sapa/screenshot.png">
+      <meta property="og:image:alt" content="Memory and startup measurements">
+      
+      
+    
+    
+      
+      
+      
+      
+    
+    
+    
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Memory and Startup: Sapa vs WhatsApp Web">
+    <meta name="twitter:description" content="Four paired Linux runs comparing idle RAM, first-window timing, and observed chat display. Includes the method and downloadable results.">
+    <meta name="twitter:image" content="https://adisaputra10.github.io/sapa/screenshot.png">
+    <meta name="twitter:image:alt" content="Memory and startup measurements">
+    
+    
+
+    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://adisaputra10.github.io/sapa/#identity","name":"adisaputra10","url":"https://github.com/adisaputra10","logo":{"@type":"ImageObject","url":"https://adisaputra10.github.io/sapa/assets/images/logo.svg"},"sameAs":["https://github.com/adisaputra10/sapa"]},{"@type":"WebSite","@id":"https://adisaputra10.github.io/sapa/#website","url":"https://adisaputra10.github.io/sapa/","name":"Sapa","description":"A fast, lightweight WhatsApp app for Linux, macOS, and Windows.","inLanguage":"en-US","publisher":{"@id":"https://adisaputra10.github.io/sapa/#identity"}},{"@type":"ImageObject","@id":"https://adisaputra10.github.io/sapa/screenshot.png#primaryimage","url":"https://adisaputra10.github.io/sapa/screenshot.png","contentUrl":"https://adisaputra10.github.io/sapa/screenshot.png","caption":"Memory and startup measurements"},{"@type":"BreadcrumbList","@id":"https://adisaputra10.github.io/sapa/benchmarks/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Sapa","item":"https://adisaputra10.github.io/sapa/"},{"@type":"ListItem","position":2,"name":"Memory and startup measurements","item":"https://adisaputra10.github.io/sapa/benchmarks/"}]},{"@type":"WebPage","@id":"https://adisaputra10.github.io/sapa/benchmarks/#webpage","url":"https://adisaputra10.github.io/sapa/benchmarks/","name":"Memory and Startup: Sapa vs WhatsApp Web","description":"Four paired Linux runs comparing idle RAM, first-window timing, and observed chat display. Includes the method and downloadable results.","isPartOf":{"@id":"https://adisaputra10.github.io/sapa/#website"},"inLanguage":"en-US","primaryImageOfPage":{"@id":"https://adisaputra10.github.io/sapa/screenshot.png#primaryimage"},"breadcrumb":{"@id":"https://adisaputra10.github.io/sapa/benchmarks/#breadcrumb"},"mainEntity":{"@id":"https://adisaputra10.github.io/sapa/benchmarks/#article"}},{"@type":"TechArticle","@id":"https://adisaputra10.github.io/sapa/benchmarks/#article","mainEntityOfPage":{"@id":"https://adisaputra10.github.io/sapa/benchmarks/#webpage"},"isPartOf":{"@id":"https://adisaputra10.github.io/sapa/#website"},"headline":"Memory and Startup: Sapa vs WhatsApp Web","description":"Four paired Linux runs comparing idle RAM, first-window timing, and observed chat display. Includes the method and downloadable results.","inLanguage":"en-US","image":{"@id":"https://adisaputra10.github.io/sapa/screenshot.png#primaryimage"},"publisher":{"@id":"https://adisaputra10.github.io/sapa/#identity"}}]}</script>
+  
+
+
+
+  
+  
+  
+  
+  
+  <link rel="icon" href="/sapa/assets/images/logo.svg">
+  
+
+  
+  
+  
+    
+    <link rel="preload" href="/sapa/assets/fonts/inter/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/sapa/assets/css/inter.css">
+  
+
+  <script>
+    (function() {
+      var storageKey = 'vitepress-theme-appearance';
+      var validModes = ['auto', 'dark', 'light'];
+      function normalizeMode(value) {
+        return validModes.indexOf(value) >= 0 ? value : 'auto';
+      }
+      var mode = 'auto';
+      try {
+        var stored = window.localStorage.getItem(storageKey);
+        if (stored) mode = normalizeMode(stored);
+      } catch (e) {}
+
+      var isDark = mode === 'dark' || (mode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', isDark);
+      document.documentElement.classList.toggle('light', !isDark);
+      document.documentElement.setAttribute('data-appearance-mode', mode);
+
+      if (/Mac|iPhone|iPad|iPod/.test(navigator.platform)) {
+        document.documentElement.classList.add('mac');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/sapa/assets/css/vitepress-core.css">
+  <link rel="stylesheet" href="/sapa/assets/css/vitepress-components.css">
+  <link rel="stylesheet" href="/sapa/assets/css/vp-icons.css">
+  <link rel="stylesheet" href="/sapa/assets/css/vitepress-overrides.css">
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+    <style id="vp-rouge-theme">
+.vp-doc .highlighter-rouge .highlight table td { padding: 5px; }
+.vp-doc .highlighter-rouge .highlight table pre { margin: 0; }
+.vp-doc .highlighter-rouge .highlight, .vp-doc .highlighter-rouge .highlight .w {
+  color: #24292f;
+  background-color: #f6f8fa;
+}
+.vp-doc .highlighter-rouge .highlight .k, .vp-doc .highlighter-rouge .highlight .kd, .vp-doc .highlighter-rouge .highlight .kn, .vp-doc .highlighter-rouge .highlight .kp, .vp-doc .highlighter-rouge .highlight .kr, .vp-doc .highlighter-rouge .highlight .kt, .vp-doc .highlighter-rouge .highlight .kv {
+  color: #cf222e;
+}
+.vp-doc .highlighter-rouge .highlight .gr {
+  color: #f6f8fa;
+}
+.vp-doc .highlighter-rouge .highlight .gd {
+  color: #82071e;
+  background-color: #ffebe9;
+}
+.vp-doc .highlighter-rouge .highlight .nb {
+  color: #953800;
+}
+.vp-doc .highlighter-rouge .highlight .nc {
+  color: #953800;
+}
+.vp-doc .highlighter-rouge .highlight .no {
+  color: #953800;
+}
+.vp-doc .highlighter-rouge .highlight .nn {
+  color: #953800;
+}
+.vp-doc .highlighter-rouge .highlight .sr {
+  color: #116329;
+}
+.vp-doc .highlighter-rouge .highlight .na {
+  color: #116329;
+}
+.vp-doc .highlighter-rouge .highlight .nt {
+  color: #116329;
+}
+.vp-doc .highlighter-rouge .highlight .gi {
+  color: #116329;
+  background-color: #dafbe1;
+}
+.vp-doc .highlighter-rouge .highlight .ges {
+  font-weight: bold;
+  font-style: italic;
+}
+.vp-doc .highlighter-rouge .highlight .kc {
+  color: #0550ae;
+}
+.vp-doc .highlighter-rouge .highlight .l, .vp-doc .highlighter-rouge .highlight .ld, .vp-doc .highlighter-rouge .highlight .m, .vp-doc .highlighter-rouge .highlight .mb, .vp-doc .highlighter-rouge .highlight .mf, .vp-doc .highlighter-rouge .highlight .mh, .vp-doc .highlighter-rouge .highlight .mi, .vp-doc .highlighter-rouge .highlight .il, .vp-doc .highlighter-rouge .highlight .mo, .vp-doc .highlighter-rouge .highlight .mx {
+  color: #0550ae;
+}
+.vp-doc .highlighter-rouge .highlight .sb {
+  color: #0550ae;
+}
+.vp-doc .highlighter-rouge .highlight .bp {
+  color: #0550ae;
+}
+.vp-doc .highlighter-rouge .highlight .ne {
+  color: #0550ae;
+}
+.vp-doc .highlighter-rouge .highlight .nl {
+  color: #0550ae;
+}
+.vp-doc .highlighter-rouge .highlight .py {
+  color: #0550ae;
+}
+.vp-doc .highlighter-rouge .highlight .nv, .vp-doc .highlighter-rouge .highlight .vc, .vp-doc .highlighter-rouge .highlight .vg, .vp-doc .highlighter-rouge .highlight .vi, .vp-doc .highlighter-rouge .highlight .vm {
+  color: #0550ae;
+}
+.vp-doc .highlighter-rouge .highlight .o, .vp-doc .highlighter-rouge .highlight .ow {
+  color: #0550ae;
+}
+.vp-doc .highlighter-rouge .highlight .gh {
+  color: #0550ae;
+  font-weight: bold;
+}
+.vp-doc .highlighter-rouge .highlight .gu {
+  color: #0550ae;
+  font-weight: bold;
+}
+.vp-doc .highlighter-rouge .highlight .s, .vp-doc .highlighter-rouge .highlight .sa, .vp-doc .highlighter-rouge .highlight .sc, .vp-doc .highlighter-rouge .highlight .dl, .vp-doc .highlighter-rouge .highlight .sd, .vp-doc .highlighter-rouge .highlight .s2, .vp-doc .highlighter-rouge .highlight .se, .vp-doc .highlighter-rouge .highlight .sh, .vp-doc .highlighter-rouge .highlight .sx, .vp-doc .highlighter-rouge .highlight .s1, .vp-doc .highlighter-rouge .highlight .ss {
+  color: #0a3069;
+}
+.vp-doc .highlighter-rouge .highlight .nd {
+  color: #8250df;
+}
+.vp-doc .highlighter-rouge .highlight .nf, .vp-doc .highlighter-rouge .highlight .fm {
+  color: #8250df;
+}
+.vp-doc .highlighter-rouge .highlight .err {
+  color: #f6f8fa;
+  background-color: #82071e;
+}
+.vp-doc .highlighter-rouge .highlight .c, .vp-doc .highlighter-rouge .highlight .ch, .vp-doc .highlighter-rouge .highlight .cd, .vp-doc .highlighter-rouge .highlight .cm, .vp-doc .highlighter-rouge .highlight .cp, .vp-doc .highlighter-rouge .highlight .cpf, .vp-doc .highlighter-rouge .highlight .c1, .vp-doc .highlighter-rouge .highlight .cs {
+  color: #6e7781;
+}
+.vp-doc .highlighter-rouge .highlight .gl {
+  color: #6e7781;
+}
+.vp-doc .highlighter-rouge .highlight .gt {
+  color: #6e7781;
+}
+.vp-doc .highlighter-rouge .highlight .ni {
+  color: #24292f;
+}
+.vp-doc .highlighter-rouge .highlight .si {
+  color: #24292f;
+}
+.vp-doc .highlighter-rouge .highlight .ge {
+  color: #24292f;
+  font-style: italic;
+}
+.vp-doc .highlighter-rouge .highlight .gs {
+  color: #24292f;
+  font-weight: bold;
+}
+.dark .vp-doc .highlighter-rouge .highlight table td { padding: 5px; }
+.dark .vp-doc .highlighter-rouge .highlight table pre { margin: 0; }
+.dark .vp-doc .highlighter-rouge .highlight, .dark .vp-doc .highlighter-rouge .highlight .w {
+  color: #c9d1d9;
+  background-color: #161b22;
+}
+.dark .vp-doc .highlighter-rouge .highlight .k, .dark .vp-doc .highlighter-rouge .highlight .kd, .dark .vp-doc .highlighter-rouge .highlight .kn, .dark .vp-doc .highlighter-rouge .highlight .kp, .dark .vp-doc .highlighter-rouge .highlight .kr, .dark .vp-doc .highlighter-rouge .highlight .kt, .dark .vp-doc .highlighter-rouge .highlight .kv {
+  color: #ff7b72;
+}
+.dark .vp-doc .highlighter-rouge .highlight .gr {
+  color: #f0f6fc;
+}
+.dark .vp-doc .highlighter-rouge .highlight .gd {
+  color: #ffdcd7;
+  background-color: #67060c;
+}
+.dark .vp-doc .highlighter-rouge .highlight .nb {
+  color: #ffa657;
+}
+.dark .vp-doc .highlighter-rouge .highlight .nc {
+  color: #ffa657;
+}
+.dark .vp-doc .highlighter-rouge .highlight .no {
+  color: #ffa657;
+}
+.dark .vp-doc .highlighter-rouge .highlight .nn {
+  color: #ffa657;
+}
+.dark .vp-doc .highlighter-rouge .highlight .sr {
+  color: #7ee787;
+}
+.dark .vp-doc .highlighter-rouge .highlight .na {
+  color: #7ee787;
+}
+.dark .vp-doc .highlighter-rouge .highlight .nt {
+  color: #7ee787;
+}
+.dark .vp-doc .highlighter-rouge .highlight .gi {
+  color: #aff5b4;
+  background-color: #033a16;
+}
+.dark .vp-doc .highlighter-rouge .highlight .ges {
+  font-weight: bold;
+  font-style: italic;
+}
+.dark .vp-doc .highlighter-rouge .highlight .kc {
+  color: #79c0ff;
+}
+.dark .vp-doc .highlighter-rouge .highlight .l, .dark .vp-doc .highlighter-rouge .highlight .ld, .dark .vp-doc .highlighter-rouge .highlight .m, .dark .vp-doc .highlighter-rouge .highlight .mb, .dark .vp-doc .highlighter-rouge .highlight .mf, .dark .vp-doc .highlighter-rouge .highlight .mh, .dark .vp-doc .highlighter-rouge .highlight .mi, .dark .vp-doc .highlighter-rouge .highlight .il, .dark .vp-doc .highlighter-rouge .highlight .mo, .dark .vp-doc .highlighter-rouge .highlight .mx {
+  color: #79c0ff;
+}
+.dark .vp-doc .highlighter-rouge .highlight .sb {
+  color: #79c0ff;
+}
+.dark .vp-doc .highlighter-rouge .highlight .bp {
+  color: #79c0ff;
+}
+.dark .vp-doc .highlighter-rouge .highlight .ne {
+  color: #79c0ff;
+}
+.dark .vp-doc .highlighter-rouge .highlight .nl {
+  color: #79c0ff;
+}
+.dark .vp-doc .highlighter-rouge .highlight .py {
+  color: #79c0ff;
+}
+.dark .vp-doc .highlighter-rouge .highlight .nv, .dark .vp-doc .highlighter-rouge .highlight .vc, .dark .vp-doc .highlighter-rouge .highlight .vg, .dark .vp-doc .highlighter-rouge .highlight .vi, .dark .vp-doc .highlighter-rouge .highlight .vm {
+  color: #79c0ff;
+}
+.dark .vp-doc .highlighter-rouge .highlight .o, .dark .vp-doc .highlighter-rouge .highlight .ow {
+  color: #79c0ff;
+}
+.dark .vp-doc .highlighter-rouge .highlight .gh {
+  color: #1f6feb;
+  font-weight: bold;
+}
+.dark .vp-doc .highlighter-rouge .highlight .gu {
+  color: #1f6feb;
+  font-weight: bold;
+}
+.dark .vp-doc .highlighter-rouge .highlight .s, .dark .vp-doc .highlighter-rouge .highlight .sa, .dark .vp-doc .highlighter-rouge .highlight .sc, .dark .vp-doc .highlighter-rouge .highlight .dl, .dark .vp-doc .highlighter-rouge .highlight .sd, .dark .vp-doc .highlighter-rouge .highlight .s2, .dark .vp-doc .highlighter-rouge .highlight .se, .dark .vp-doc .highlighter-rouge .highlight .sh, .dark .vp-doc .highlighter-rouge .highlight .sx, .dark .vp-doc .highlighter-rouge .highlight .s1, .dark .vp-doc .highlighter-rouge .highlight .ss {
+  color: #a5d6ff;
+}
+.dark .vp-doc .highlighter-rouge .highlight .nd {
+  color: #d2a8ff;
+}
+.dark .vp-doc .highlighter-rouge .highlight .nf, .dark .vp-doc .highlighter-rouge .highlight .fm {
+  color: #d2a8ff;
+}
+.dark .vp-doc .highlighter-rouge .highlight .err {
+  color: #f0f6fc;
+  background-color: #8e1519;
+}
+.dark .vp-doc .highlighter-rouge .highlight .c, .dark .vp-doc .highlighter-rouge .highlight .ch, .dark .vp-doc .highlighter-rouge .highlight .cd, .dark .vp-doc .highlighter-rouge .highlight .cm, .dark .vp-doc .highlighter-rouge .highlight .cp, .dark .vp-doc .highlighter-rouge .highlight .cpf, .dark .vp-doc .highlighter-rouge .highlight .c1, .dark .vp-doc .highlighter-rouge .highlight .cs {
+  color: #8b949e;
+}
+.dark .vp-doc .highlighter-rouge .highlight .gl {
+  color: #8b949e;
+}
+.dark .vp-doc .highlighter-rouge .highlight .gt {
+  color: #8b949e;
+}
+.dark .vp-doc .highlighter-rouge .highlight .ni {
+  color: #c9d1d9;
+}
+.dark .vp-doc .highlighter-rouge .highlight .si {
+  color: #c9d1d9;
+}
+.dark .vp-doc .highlighter-rouge .highlight .ge {
+  color: #c9d1d9;
+  font-style: italic;
+}
+.dark .vp-doc .highlighter-rouge .highlight .gs {
+  color: #c9d1d9;
+  font-weight: bold;
+}
+    </style>
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+
+  
+
+  <script src="/sapa/assets/vendor/turbo.js" defer></script>
+  <script src="/sapa/assets/js/vitepress-theme.js" defer></script>
+</head>
+
+  
+  
+  
+  
+  <body data-vp-scroll-offset="134" style="--vp-scroll-offset: 134px;">
+    
+    
+
+    
+    
+
+    <div id="app">
+      <div class="Layout">
+        <span tabindex="-1"></span>
+        <a href="#VPContent" class="VPSkipLink visually-hidden">Skip to content</a>
+
+        
+        <div class="VPBackdrop backdrop" id="vp-backdrop"></div>
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<header class="VPNav">
+  <div class="VPNavBar has-sidebar top" id="vp-nav-bar">
+    <div class="wrapper">
+      <div class="container">
+        <div class="title">
+          <div class="VPNavBarTitle has-sidebar">
+            <a class="title" href="/sapa/">
+              
+              
+              
+              
+              
+              
+                <img class="VPImage logo" src="/sapa/assets/images/logo.svg" width="24" height="24" alt="Sapa">
+              
+              
+              
+                <span>Sapa</span>
+              
+            </a>
+          </div>
+        </div>
+
+        <div class="content">
+          <div class="content-body">
+            <div class="VPNavBarSearch search">
+              <button type="button" class="VPNavBarSearchButton" aria-label="Search" aria-keyshortcuts="/ control+k meta+k" aria-controls="vp-search" aria-expanded="false" id="vp-search-button">
+                <span class="vpi-search" aria-hidden="true"></span>
+                <span class="text">Search</span>
+                <span class="keys" aria-hidden="true">
+                  <kbd class="key-cmd">⌘</kbd>
+                  <kbd class="key-ctrl">Ctrl</kbd>
+                  <kbd>K</kbd>
+                </span>
+              </button>
+            </div>
+
+            <nav aria-labelledby="main-nav-aria-label" class="VPNavBarMenu menu">
+              <span id="main-nav-aria-label" class="visually-hidden">Main Navigation</span>
+              
+                
+
+
+<a class="VPLink link VPNavBarMenuLink" href="/sapa/what-is-sapa/" data-vp-nav-link data-collections="guide" data-turbo="true" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+  <span>Guide</span>
+</a>
+
+              
+                
+
+
+<a class="VPLink link VPNavBarMenuLink active" href="/sapa/settings-and-files/" data-vp-nav-link data-collections="reference" data-turbo="true" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+  <span>Reference</span>
+</a>
+
+              
+                
+
+
+<a class="VPLink link VPNavBarMenuLink" href="/sapa/download/" data-vp-nav-link>
+  <span>Download</span>
+</a>
+
+              
+              <a class="VPNavCta VPNavCtaBar" href="/sapa/getting-started/">Get started</a>
+
+              
+                <div class="VPVersionSelector" id="vp-version-selector">
+                  <button type="button" class="button" id="vp-version-button" aria-haspopup="true" aria-expanded="false" aria-controls="vp-version-menu"><span class="text">
+                      <span>v0.23.0</span>
+                      <span class="vpi-chevron-down text-icon"></span>
+                    </span>
+                  </button>
+                  <div class="menu" id="vp-version-menu" hidden>
+                    
+                      
+
+
+
+
+
+  <a class="VPLink link" href="/sapa/download/">
+    <span>v0.23.0</span>
+  </a>
+
+
+                    
+                      
+
+
+
+
+
+  <a class="VPLink link vp-external-link-icon" href="https://github.com/adisaputra10/sapa/releases" target="_blank" rel="noreferrer">
+    <span>Changelog</span>
+  </a>
+
+
+                    
+                  </div>
+                </div>
+              
+            </nav>
+
+            <div class="VPNavBarExtra extra" id="vp-nav-extra">
+              <button type="button" class="button" id="vp-nav-extra-button" aria-haspopup="true" aria-expanded="false" aria-controls="vp-nav-extra-menu" aria-label="extra navigation">
+                <span class="vpi-more-horizontal icon" aria-hidden="true"></span>
+              </button>
+              <div class="menu vp-menu-transition" id="vp-nav-extra-menu" aria-hidden="true">
+                <div class="VPMenu">
+                  <div class="group">
+                    <div class="item appearance">
+                      <p class="label">Appearance</p>
+                      <div class="action appearance-action">
+                        <button class="VPSwitch VPSwitchAppearance theme-toggle" type="button" role="switch" aria-checked="false" title="Switch to dark theme">
+                          <span class="check">
+                            <span class="icon">
+                              <span class="vpi-sun sun"></span>
+                              <span class="vpi-moon moon"></span>
+                            </span>
+                          </span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="group">
+                    <div class="item social-links">
+                      
+
+
+
+<div class="VPSocialLinks VPNavBarExtraSocialLinks social-links-list">
+  
+    <div class="VPNavBarStar">
+      <a class="VPLink link no-icon VPNavBarStarLink" href="https://github.com/adisaputra10/sapa" aria-label="Star adisaputra10/sapa on GitHub" target="_blank" rel="noreferrer noopener" data-github-star-repo="adisaputra10/sapa" data-github-star-show-count="true">
+        <span class="VPNavBarStarIcon vpi-social-github" aria-hidden="true"></span>
+        <span class="VPNavBarStarText">Star</span>
+        <span class="VPNavBarStarCount" aria-hidden="true">0</span>
+      </a>
+    </div>
+  
+  
+  
+</div>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="VPNavBarAppearance appearance">
+              <button class="VPSwitch VPSwitchAppearance theme-toggle" type="button" role="switch" aria-checked="false" title="Switch to dark theme">
+                <span class="check">
+                  <span class="icon">
+                    <span class="vpi-sun sun"></span>
+                    <span class="vpi-moon moon"></span>
+                  </span>
+                </span>
+              </button>
+            </div>
+
+            
+
+
+
+<div class="VPSocialLinks VPNavBarSocialLinks social-links">
+  
+    <div class="VPNavBarStar" id="vp-nav-star">
+      <a class="VPLink link no-icon VPNavBarStarLink" href="https://github.com/adisaputra10/sapa" aria-label="Star adisaputra10/sapa on GitHub" target="_blank" rel="noreferrer noopener" data-github-star-repo="adisaputra10/sapa" data-github-star-show-count="true">
+        <span class="VPNavBarStarIcon vpi-social-github" aria-hidden="true"></span>
+        <span class="VPNavBarStarText">Star</span>
+        <span class="VPNavBarStarCount" aria-hidden="true">0</span>
+      </a>
+    </div>
+  
+  
+  
+</div>
+
+
+            <button type="button" class="VPNavBarHamburger hamburger" id="vp-nav-hamburger" aria-label="mobile navigation" aria-expanded="false" aria-controls="VPNavScreen">
+              <span class="container">
+                <span class="top"></span>
+                <span class="middle"></span>
+                <span class="bottom"></span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+    </div>
+  </div>
+
+  <div class="VPNavScreen" id="VPNavScreen" hidden>
+    <div class="container">
+      <nav class="VPNavScreenMenu">
+        
+          
+
+
+<a class="VPLink link VPNavScreenMenuLink" href="/sapa/what-is-sapa/" data-vp-nav-link data-collections="guide" data-turbo="true" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+  <span>Guide</span>
+</a>
+
+        
+          
+
+
+<a class="VPLink link VPNavScreenMenuLink active" href="/sapa/settings-and-files/" data-vp-nav-link data-collections="reference" data-turbo="true" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+  <span>Reference</span>
+</a>
+
+        
+          
+
+
+<a class="VPLink link VPNavScreenMenuLink" href="/sapa/download/" data-vp-nav-link>
+  <span>Download</span>
+</a>
+
+        
+        <a class="VPNavCta VPNavCtaScreen" href="/sapa/getting-started/">Get started</a>
+      </nav>
+
+      
+        <div class="VPNavScreenVersion VPNavScreenMenuGroup version" id="vp-nav-screen-version-group">
+          <button type="button" class="button" id="vp-nav-screen-version-button" aria-controls="vp-nav-screen-version-items" aria-expanded="false">
+            <span class="button-text">v0.23.0</span>
+            <span class="vpi-plus button-icon" aria-hidden="true"></span>
+          </button>
+          <div class="items" id="vp-nav-screen-version-items" aria-hidden="true">
+            
+              
+
+
+
+
+
+  
+  
+  
+  <div class="item">
+    <a class="VPLink link VPNavScreenVersionLink active" href="/sapa/download/">
+      <span>v0.23.0</span>
+    </a>
+  </div>
+
+
+            
+              
+
+
+
+
+
+  
+  
+  
+  <div class="item">
+    <a class="VPLink link VPNavScreenVersionLink vp-external-link-icon" href="https://github.com/adisaputra10/sapa/releases" target="_blank" rel="noreferrer">
+      <span>Changelog</span>
+    </a>
+  </div>
+
+
+            
+          </div>
+        </div>
+      
+
+      <div class="VPNavScreenAppearance appearance">
+        <p class="text">Appearance</p>
+        <button class="VPSwitch VPSwitchAppearance theme-toggle" type="button" role="switch" aria-checked="false" title="Switch to dark theme">
+          <span class="check">
+            <span class="icon">
+              <span class="vpi-sun sun"></span>
+              <span class="vpi-moon moon"></span>
+            </span>
+          </span>
+        </button>
+      </div>
+
+      
+
+
+
+<div class="VPSocialLinks VPNavScreenSocialLinks social-links">
+  
+    <div class="VPNavBarStar VPNavScreenStar">
+      <a class="VPLink link no-icon VPNavBarStarLink VPNavScreenStarLink" href="https://github.com/adisaputra10/sapa" aria-label="Star adisaputra10/sapa on GitHub" target="_blank" rel="noreferrer noopener" data-github-star-repo="adisaputra10/sapa" data-github-star-show-count="true">
+        <span class="VPNavBarStarIcon vpi-social-github" aria-hidden="true"></span>
+        <span class="VPNavBarStarText">Star</span>
+        <span class="VPNavBarStarCount" aria-hidden="true">0</span>
+      </a>
+    </div>
+  
+  
+  
+</div>
+
+    </div>
+  </div>
+</header>
+
+        <div class="VPSearch" id="vp-search" data-search-index-url="/sapa/search.json" data-search-frame-target="vp-content-frame" hidden>
+  <div class="VPSearchBackdrop" id="vp-search-backdrop"></div>
+
+  <div class="VPSearchDialog" role="dialog" aria-modal="true" aria-labelledby="vp-search-label">
+    <div class="VPSearchBar">
+      <span class="vpi-search" aria-hidden="true"></span>
+      <label class="visually-hidden" for="vp-search-input" id="vp-search-label">Search documentation</label>
+      <input id="vp-search-input" type="search" autocomplete="off" placeholder="Search docs" />
+      <kbd>Esc</kbd>
+    </div>
+
+    <div class="VPSearchResults" id="vp-search-results" role="listbox" aria-label="Search results"></div>
+  </div>
+</div>
+
+        
+          
+<div class="VPLocalNav has-sidebar" id="vp-local-nav">
+  <div class="container">
+    <button class="menu" aria-expanded="false" aria-controls="VPSidebarNav" id="vp-local-menu-button">
+      <span class="vpi-align-left menu-icon"></span>
+      <span class="menu-text">Menu</span>
+    </button>
+
+    <div class="VPLocalNavOutlineDropdown" id="vp-local-outline-dropdown">
+      <button type="button" id="vp-local-outline-button" aria-expanded="false" aria-controls="vp-local-outline-items">
+        <span class="menu-text">On this page</span>
+        <span class="vpi-chevron-right icon"></span>
+      </button>
+      <div class="items" id="vp-local-outline-items" hidden>
+        <div class="header">
+          <a class="top-link" href="#top" id="vp-local-top-link">Return to top</a>
+        </div>
+        <div class="outline">
+          <ul class="VPDocOutlineItem"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+          <aside class="VPSidebar" id="vp-sidebar">
+  <div class="curtain"></div>
+  <nav class="nav" id="VPSidebarNav" aria-labelledby="sidebar-aria-label" tabindex="-1">
+    <span class="visually-hidden" id="sidebar-aria-label">Sidebar Navigation</span>
+
+    
+    
+    
+      
+      
+        
+        
+        
+        
+
+        <div class="group no-transition">
+          <section class="VPSidebarItem level-0 collapsible" data-vp-sidebar-group data-collection="guide">
+            <div class="item" role="button" tabindex="0" aria-expanded="true">
+              <div class="indicator"></div>
+              <h2 class="text">Guide</h2>
+              <div class="caret" role="button" aria-label="toggle section" tabindex="0" aria-expanded="true">
+                <span class="vpi-chevron-right caret-icon"></span>
+              </div>
+            </div>
+
+            <div class="items">
+              
+                
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <div class="VPSidebarItem level-1 is-link">
+    <div class="item">
+      <div class="indicator"></div>
+      <a class="VPLink link link" href="/sapa/what-is-sapa/" data-vp-sidebar-link data-turbo="true" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+        <p class="text">What is Sapa?</p>
+      </a>
+      
+    </div>
+
+    
+  </div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <div class="VPSidebarItem level-1 is-link">
+    <div class="item">
+      <div class="indicator"></div>
+      <a class="VPLink link link" href="/sapa/download/" data-vp-sidebar-link data-turbo="true" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+        <p class="text">Download</p>
+      </a>
+      
+    </div>
+
+    
+  </div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <div class="VPSidebarItem level-1 is-link">
+    <div class="item">
+      <div class="indicator"></div>
+      <a class="VPLink link link" href="/sapa/getting-started/" data-vp-sidebar-link data-turbo="true" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+        <p class="text">Getting Started</p>
+      </a>
+      
+    </div>
+
+    
+  </div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <div class="VPSidebarItem level-1 is-link">
+    <div class="item">
+      <div class="indicator"></div>
+      <a class="VPLink link link" href="/sapa/using-sapa/" data-vp-sidebar-link data-turbo="true" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+        <p class="text">Using Sapa</p>
+      </a>
+      
+    </div>
+
+    
+  </div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <div class="VPSidebarItem level-1 is-link">
+    <div class="item">
+      <div class="indicator"></div>
+      <a class="VPLink link link" href="/sapa/whatsapp-on-linux/" data-vp-sidebar-link data-turbo="true" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+        <p class="text">WhatsApp on Linux</p>
+      </a>
+      
+    </div>
+
+    
+  </div>
+
+
+              
+            </div>
+          </section>
+        </div>
+      
+    
+      
+      
+        
+        
+        
+        
+
+        <div class="group no-transition">
+          <section class="VPSidebarItem level-0 collapsible has-active" data-vp-sidebar-group data-collection="reference">
+            <div class="item" role="button" tabindex="0" aria-expanded="true">
+              <div class="indicator"></div>
+              <h2 class="text">Reference</h2>
+              <div class="caret" role="button" aria-label="toggle section" tabindex="0" aria-expanded="true">
+                <span class="vpi-chevron-right caret-icon"></span>
+              </div>
+            </div>
+
+            <div class="items">
+              
+                
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <div class="VPSidebarItem level-1 is-link">
+    <div class="item">
+      <div class="indicator"></div>
+      <a class="VPLink link link" href="/sapa/settings-and-files/" data-vp-sidebar-link data-turbo="true" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+        <p class="text">Settings & Files</p>
+      </a>
+      
+    </div>
+
+    
+  </div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <div class="VPSidebarItem level-1 is-link">
+    <div class="item">
+      <div class="indicator"></div>
+      <a class="VPLink link link" href="/sapa/how-it-links/" data-vp-sidebar-link data-turbo="true" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+        <p class="text">How it links</p>
+      </a>
+      
+    </div>
+
+    
+  </div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <div class="VPSidebarItem level-1 is-link">
+    <div class="item">
+      <div class="indicator"></div>
+      <a class="VPLink link link" href="/sapa/privacy/" data-vp-sidebar-link data-turbo="true" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+        <p class="text">Privacy</p>
+      </a>
+      
+    </div>
+
+    
+  </div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <div class="VPSidebarItem level-1 is-link is-active has-active">
+    <div class="item">
+      <div class="indicator"></div>
+      <a class="VPLink link link" href="/sapa/benchmarks/" data-vp-sidebar-link data-turbo="true" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+        <p class="text">Memory and startup measurements</p>
+      </a>
+      
+    </div>
+
+    
+  </div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <div class="VPSidebarItem level-1 is-link">
+    <div class="item">
+      <div class="indicator"></div>
+      <a class="VPLink link link" href="/sapa/themes/" data-vp-sidebar-link data-turbo="true" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+        <p class="text">Making a theme</p>
+      </a>
+      
+    </div>
+
+    
+  </div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <div class="VPSidebarItem level-1 is-link">
+    <div class="item">
+      <div class="indicator"></div>
+      <a class="VPLink link link" href="/sapa/packaging/" data-vp-sidebar-link data-turbo="true" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+        <p class="text">Release packaging</p>
+      </a>
+      
+    </div>
+
+    
+  </div>
+
+
+              
+            </div>
+          </section>
+        </div>
+      
+    
+  </nav>
+</aside>
+
+        
+
+        <div class="VPContent has-sidebar" id="VPContent">
+          
+            
+            
+            <turbo-frame id="vp-content-frame" target="_top">
+              <div id="vp-page-state" hidden data-title="Memory and Startup: Sapa vs WhatsApp Web | Sapa" data-url="/sapa/benchmarks/" data-collection="reference"></div>
+              <div class="VPDoc has-sidebar has-aside">
+                <div class="container">
+                  <div class="aside">
+                    <div class="aside-curtain"></div>
+                    <div class="aside-container">
+                      <div class="aside-content">
+                        <div class="VPDocAside">
+                          <nav aria-labelledby="doc-outline-aria-label" class="VPDocAsideOutline has-outline" id="vp-doc-outline">
+                            <div class="content">
+                              <div class="outline-marker" id="vp-outline-marker"></div>
+                              <div aria-level="2" class="outline-title" id="doc-outline-aria-label" role="heading">On this page</div>
+                              <ul class="VPDocOutlineItem root"></ul>
+                            </div>
+                          </nav>
+                          <div class="spacer"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="content">
+                    <div class="content-container">
+                      
+<main class="main">
+  <div class="vp-doc external-link-icon-enabled _benchmarks_">
+    
+    
+    <div class="vp-doc-header">
+      
+        <h1>Memory and startup measurements</h1>
+      
+      
+        
+
+<div class="copy-md-group">
+  <button class="copy-md-btn" type="button" title="Copy page as Markdown">
+    <span class="vpi-copy copy-md-icon" aria-hidden="true"></span>
+    <span class="copy-md-label" aria-live="polite">Copy page</span>
+  </button>
+  <button class="copy-md-toggle" type="button" aria-label="More options" aria-expanded="false">
+    <span class="vpi-chevron-down copy-md-chevron"></span>
+  </button>
+  <div class="copy-md-dropdown vp-menu-transition" aria-hidden="true">
+    <button class="copy-md-dropdown-item" type="button" data-action="copy">
+      <span class="vpi-copy copy-md-dropdown-icon"></span>
+      <div class="copy-md-dropdown-text">
+        <span class="copy-md-dropdown-title">Copy page</span>
+        <span class="copy-md-dropdown-desc">Copy page as Markdown for LLMs</span>
+      </div>
+    </button>
+    <button class="copy-md-dropdown-item" type="button" data-action="view-markdown" data-url="/sapa/benchmarks.md">
+      <span class="vpi-file-text copy-md-dropdown-icon"></span>
+      <div class="copy-md-dropdown-text">
+        <span class="copy-md-dropdown-title">View as Markdown</span>
+        <span class="copy-md-dropdown-desc">View this page as plain text</span>
+      </div>
+    </button>
+  </div>
+</div>
+
+      
+    </div>
+    
+      <textarea class="vp-raw-markdown" style="display:none" aria-hidden="true"># Memory and startup measurements
+
+## Results
+
+Sapa used **150 MB of idle RAM**, compared with **1.13 GB for WhatsApp Web
+and its Chromium processes**. Both clients were linked to the same account.
+These are medians from four paired runs on one Linux desktop, measured on
+15 September 2026.
+
+Sapa 0.16, with in-app video and image previews, animated stickers, and
+more of the interface, uses about **200 MB** idle on the same desktop. The
+table below is the measured 0.13.1 run.
+
+| Measurement | Sapa 0.13.1 | WhatsApp Web + Chromium |
+| --- | ---: | ---: |
+| Idle RAM, PSS | **150.0 MB** / 143.1 MiB | **1,127.6 MB** / 1,075.4 MiB |
+| Process start to first window | **152 ms** | **528 ms** |
+| Chat UI observed, approximate* | **0.69 s** | **4.13 s** |
+
+**The chat display took longer on the web.** The distinction between the two
+timings matters: a browser window can appear while WhatsApp is still loading.
+The first-window measurement uses the same compositor event for both apps.
+
+*The chat-UI observations use different detectors: Sapa&apos;s generic “Chats”
+header in a cropped screen capture, and WhatsApp Web&apos;s chat pane with at least
+one row in the page. Both include detection and window-placement overhead.
+They illustrate what we observed; they do not establish a precise multiplier
+for time to a fully usable or synchronized conversation.*
+
+[Download the memory chart](/sapa/assets/benchmarks/2026-09-15/memory.png) ·
+[Download the startup chart](/sapa/assets/benchmarks/2026-09-15/startup.png)
+
+## The four runs
+
+Each RAM figure is the median of five idle samples. The headline figures are
+the medians of these four runs. MB and GB use decimal units; MiB uses binary
+units.
+
+| Run | Sapa RAM, MiB PSS | Web + Chromium RAM, MiB PSS | Sapa first window | Chromium first window |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 147.9 | 1,093.1 | 156.0 ms | 526.2 ms |
+| 2 | 143.1 | 1,071.8 | 154.1 ms | 516.9 ms |
+| 3 | 143.1 | 1,057.3 | 150.3 ms | 548.6 ms |
+| 4 | 129.4 | 1,078.9 | 150.8 ms | 529.6 ms |
+
+[Download every sample as CSV](/sapa/assets/benchmarks/2026-09-15/measurements.csv)
+or [JSON](/sapa/assets/benchmarks/2026-09-15/measurements.json).
+All completed pairs are included. A fifth pair was interrupted before its
+first memory sample and is excluded.
+
+## How we measured
+
+**Machine and software.** AMD Ryzen 5 7500F, 62.4 GiB usable RAM, Arch Linux
+7.2.3, and Hyprland. Sapa was the installed 0.13.1 release, using real
+linked chats. Chromium was version 152.0.7977.82, with a dedicated profile,
+one WhatsApp Web page, and no installed extensions. The regular browser
+profile remained open in the background.
+
+**Launches.** Each tested application was fully stopped before launch. The
+linked account, local data, and caches were retained. These were fresh
+processes with warm OS caches, rather than starts after a reboot or reopening
+from the tray. Application order alternated between pairs. A monotonic timer
+started immediately before process creation; a Hyprland IPC listener recorded
+the new window&apos;s `openwindow` event and checked its process ID.
+
+**Idle state.** Each app showed its chat list in a foreground window sized
+1280 × 800 logical pixels. After detecting the chat UI and waiting ten
+seconds, we took five memory samples separated by a one-second sleep.
+
+**RAM accounting.** We summed `Pss` from `/proc/PID/smaps_rollup` for the
+application&apos;s processes. PSS assigns each process its proportional share of
+shared pages, so summing it avoids counting those pages repeatedly.
+The [Linux kernel documentation](https://www.kernel.org/doc/html/latest/filesystems/proc.html)
+defines the metric. Chromium&apos;s total includes its browser, renderers, GPU,
+utility, zygote, and crash-handler processes: 14 processes in these runs,
+compared with one for Sapa. Neither app had swapped memory in the samples.
+
+## What the comparison covers
+
+- **One Linux machine and one account.** Local history and caches differ
+  between clients. Memory use changes with workload and session length.
+  These measurements do not cover macOS or Windows.
+- **WhatsApp Web together with its dedicated browser.** We did not measure
+  an empty-browser baseline. The numbers do not establish the incremental
+  cost of adding a WhatsApp tab to an already-open browser. Shared pages with
+  the existing browser profile affect PSS attribution.
+- **Resident system RAM.** GPU VRAM and all operating-system or compositor
+  overhead are not separately measured.
+- **Window appearance and observed chat display.** These are distinct from
+  completing message synchronization, connecting to WhatsApp, or sending a
+  message. The two chat-UI detectors are not equivalent readiness tests.
+
+The exported data contains only counts, timings, and memory measurements.
+It contains no messages, contact names, credentials, QR codes, or screenshots
+of private chats.
+
+## Try it
+
+Sapa is a native WhatsApp client written in Rust for Linux, macOS, and
+Windows. On Arch Linux:
+
+```sh
+yay -S sapa-bin
+```
+
+[Download Sapa](/sapa/download/).
+</textarea>
+    
+    <h2 id="results">Results</h2>
+
+<p>Sapa used <strong>150 MB of idle RAM</strong>, compared with <strong>1.13 GB for WhatsApp Web
+and its Chromium processes</strong>. Both clients were linked to the same account.
+These are medians from four paired runs on one Linux desktop, measured on
+15 September 2026.</p>
+
+<p>Sapa 0.16, with in-app video and image previews, animated stickers, and
+more of the interface, uses about <strong>200 MB</strong> idle on the same desktop. The
+table below is the measured 0.13.1 run.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Measurement</th>
+      <th style="text-align: right">Sapa 0.13.1</th>
+      <th style="text-align: right">WhatsApp Web + Chromium</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Idle RAM, PSS</td>
+      <td style="text-align: right"><strong>150.0 MB</strong> / 143.1 MiB</td>
+      <td style="text-align: right"><strong>1,127.6 MB</strong> / 1,075.4 MiB</td>
+    </tr>
+    <tr>
+      <td>Process start to first window</td>
+      <td style="text-align: right"><strong>152 ms</strong></td>
+      <td style="text-align: right"><strong>528 ms</strong></td>
+    </tr>
+    <tr>
+      <td>Chat UI observed, approximate*</td>
+      <td style="text-align: right"><strong>0.69 s</strong></td>
+      <td style="text-align: right"><strong>4.13 s</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>The chat display took longer on the web.</strong> The distinction between the two
+timings matters: a browser window can appear while WhatsApp is still loading.
+The first-window measurement uses the same compositor event for both apps.</p>
+
+<p><em>The chat-UI observations use different detectors: Sapa’s generic “Chats”
+header in a cropped screen capture, and WhatsApp Web’s chat pane with at least
+one row in the page. Both include detection and window-placement overhead.
+They illustrate what we observed; they do not establish a precise multiplier
+for time to a fully usable or synchronized conversation.</em></p>
+
+<p><a href="/sapa/assets/benchmarks/2026-09-15/memory.png">Download the memory chart</a> ·
+<a href="/sapa/assets/benchmarks/2026-09-15/startup.png">Download the startup chart</a></p>
+
+<h2 id="the-four-runs">The four runs</h2>
+
+<p>Each RAM figure is the median of five idle samples. The headline figures are
+the medians of these four runs. MB and GB use decimal units; MiB uses binary
+units.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Run</th>
+      <th style="text-align: right">Sapa RAM, MiB PSS</th>
+      <th style="text-align: right">Web + Chromium RAM, MiB PSS</th>
+      <th style="text-align: right">Sapa first window</th>
+      <th style="text-align: right">Chromium first window</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td style="text-align: right">147.9</td>
+      <td style="text-align: right">1,093.1</td>
+      <td style="text-align: right">156.0 ms</td>
+      <td style="text-align: right">526.2 ms</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td style="text-align: right">143.1</td>
+      <td style="text-align: right">1,071.8</td>
+      <td style="text-align: right">154.1 ms</td>
+      <td style="text-align: right">516.9 ms</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td style="text-align: right">143.1</td>
+      <td style="text-align: right">1,057.3</td>
+      <td style="text-align: right">150.3 ms</td>
+      <td style="text-align: right">548.6 ms</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td style="text-align: right">129.4</td>
+      <td style="text-align: right">1,078.9</td>
+      <td style="text-align: right">150.8 ms</td>
+      <td style="text-align: right">529.6 ms</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><a href="/sapa/assets/benchmarks/2026-09-15/measurements.csv">Download every sample as CSV</a>
+or <a href="/sapa/assets/benchmarks/2026-09-15/measurements.json">JSON</a>.
+All completed pairs are included. A fifth pair was interrupted before its
+first memory sample and is excluded.</p>
+
+<h2 id="how-we-measured">How we measured</h2>
+
+<p><strong>Machine and software.</strong> AMD Ryzen 5 7500F, 62.4 GiB usable RAM, Arch Linux
+7.2.3, and Hyprland. Sapa was the installed 0.13.1 release, using real
+linked chats. Chromium was version 152.0.7977.82, with a dedicated profile,
+one WhatsApp Web page, and no installed extensions. The regular browser
+profile remained open in the background.</p>
+
+<p><strong>Launches.</strong> Each tested application was fully stopped before launch. The
+linked account, local data, and caches were retained. These were fresh
+processes with warm OS caches, rather than starts after a reboot or reopening
+from the tray. Application order alternated between pairs. A monotonic timer
+started immediately before process creation; a Hyprland IPC listener recorded
+the new window’s <code class="language-plaintext highlighter-rouge">openwindow</code> event and checked its process ID.</p>
+
+<p><strong>Idle state.</strong> Each app showed its chat list in a foreground window sized
+1280 × 800 logical pixels. After detecting the chat UI and waiting ten
+seconds, we took five memory samples separated by a one-second sleep.</p>
+
+<p><strong>RAM accounting.</strong> We summed <code class="language-plaintext highlighter-rouge">Pss</code> from <code class="language-plaintext highlighter-rouge">/proc/PID/smaps_rollup</code> for the
+application’s processes. PSS assigns each process its proportional share of
+shared pages, so summing it avoids counting those pages repeatedly.
+The <a href="https://www.kernel.org/doc/html/latest/filesystems/proc.html">Linux kernel documentation</a>
+defines the metric. Chromium’s total includes its browser, renderers, GPU,
+utility, zygote, and crash-handler processes: 14 processes in these runs,
+compared with one for Sapa. Neither app had swapped memory in the samples.</p>
+
+<h2 id="what-the-comparison-covers">What the comparison covers</h2>
+
+<ul>
+  <li><strong>One Linux machine and one account.</strong> Local history and caches differ
+between clients. Memory use changes with workload and session length.
+These measurements do not cover macOS or Windows.</li>
+  <li><strong>WhatsApp Web together with its dedicated browser.</strong> We did not measure
+an empty-browser baseline. The numbers do not establish the incremental
+cost of adding a WhatsApp tab to an already-open browser. Shared pages with
+the existing browser profile affect PSS attribution.</li>
+  <li><strong>Resident system RAM.</strong> GPU VRAM and all operating-system or compositor
+overhead are not separately measured.</li>
+  <li><strong>Window appearance and observed chat display.</strong> These are distinct from
+completing message synchronization, connecting to WhatsApp, or sending a
+message. The two chat-UI detectors are not equivalent readiness tests.</li>
+</ul>
+
+<p>The exported data contains only counts, timings, and memory measurements.
+It contains no messages, contact names, credentials, QR codes, or screenshots
+of private chats.</p>
+
+<h2 id="try-it">Try it</h2>
+
+<p>Sapa is a native WhatsApp client written in Rust for Linux, macOS, and
+Windows. On Arch Linux:</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>yay <span class="nt">-S</span> sapa-bin
+</code></pre></div></div>
+
+<p><a href="/sapa/download/">Download Sapa</a>.</p>
+
+  </div>
+</main>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <footer class="VPDocFooter">
+    
+      <div class="edit-info">
+        
+          <div class="edit-link">
+            <a class="VPLink link vp-external-link-icon no-icon edit-link-button" href="https://github.com/adisaputra10/sapa/edit/main/docs/_reference/benchmarks.md" target="_blank" rel="noreferrer">
+              <span class="vpi-square-pen edit-link-icon"></span>
+              Edit this page on GitHub
+            </a>
+          </div>
+        
+        
+          <div class="last-updated">
+            <p class="VPLastUpdated">Last updated: <time datetime="2027-01-01T00:55:13+01:00" lang="en-US">2026-12-31 23:55</time></p>
+          </div>
+        
+      </div>
+    
+
+    
+      <nav class="prev-next" aria-labelledby="doc-footer-aria-label">
+        <span class="visually-hidden" id="doc-footer-aria-label">Pager</span>
+
+        <div class="pager">
+          
+            <a class="VPLink link pager-link prev" href="/sapa/privacy/" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+              <span class="desc">Previous page</span>
+              <span class="title">Privacy</span>
+            </a>
+          
+        </div>
+
+        <div class="pager">
+          
+            <a class="VPLink link pager-link next" href="/sapa/themes/" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+              <span class="desc">Next page</span>
+              <span class="title">Making a theme</span>
+            </a>
+          
+        </div>
+      </nav>
+    
+
+    
+  </footer>
+
+
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </turbo-frame>
+          
+        </div>
+
+        
+        
+        
+
+        
+        
+
+        
+
+        
+      </div>
+    </div>
+  </body>
+</html>

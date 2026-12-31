@@ -1,0 +1,143 @@
+[
+
+
+
+  
+  {
+    "title": "Sapa",
+    "url": "/sapa/",
+    "content": "Sapa: WhatsApp, native and&nbsp;fast. WhatsApp makes no app for Linux, and its Windows app is WhatsApp Web in a browser window. Sapa is a desktop app with no browser inside. Link your phone, and your chats are on your computer. Build Sapa from source       Star  0  Built with fastframe         Chat without a browser running underneath  On Linux, WhatsApp means a browser tab or an app that wraps one. On Windows, WhatsApp's own app now loads WhatsApp Web in Microsoft's WebView2. Sapa speaks WhatsApp's linked-device protocol itself, so there is no web page to load.  In our Linux test, Sapa used 150 MB of memory. WhatsApp Web in Chromium used 1.13 GB.    Memory in use, idle (PSS, lower is better)     Sapa      150 MB       WhatsApp Web in Chromium      1,128 MB    Sapa 0.13.1 and Chromium 152 on one Linux desktop, same account, median of four paired runs, 15 September 2026. How we measured.    Calls ring on your computer  Answer and place voice and video calls, and pick the microphone, speaker and camera for each one. Group calls work too, as an experiment.  Calls in the guide        Every number in one window  Link your work and personal numbers and switch with a click on your picture. A dot tells you when another one has unread chats.  Link another number        Your history stays on your computer  Chats live in an encrypted archive, its key in your system's keyring. Scroll up and older messages come from your phone. Export any chat as text, with its attachments. Lock a chat behind a code, or the whole window behind a password.      Close the window, stay reachable   Sapa keeps running in the tray. A notification opens the chat at the message it announced, and the unread count sits on the taskbar or the Dock.  Notifications and the tray    It looks like your desktop  Light, dark or your system's choice. On Omarchy it follows your theme. Or write your own colours in a few lines:{ \"base\": \"dark\", \"colors\": {  \"window\": \"#282828\",  \"panel\": \"#1d2021\",  \"surface\": \"#32302f\",  \"text\": \"#ebdbb2\",  \"accent\": \"#b8bb26\" }}  Make a theme        The rest of WhatsApp, on your desk   Write as on your phoneFormatting, replies, edits, reactions, forwards, stickers, GIFs, polls, and view-once photos and videos.  Media plays where it landsVoice messages, videos, round videos, GIFs and animated stickers.  Answer by voiceRecord from the message field; unheard messages play one a"
+  }
+  
+
+
+
+
+  
+  
+    
+      ,
+      
+      {
+        "title": "What is Sapa?",
+        "url": "/sapa/what-is-sapa/",
+        "content": "Why SapaWhatsApp has no official Linux app. Sapa is a native WhatsApp clientwritten in Rust with egui andfastframe, the framework behind a family of nativedesktop apps. It connects throughwhatsapp-rust. Sapa is asingle binary with no browser engine and uses a layout similar to WhatsApp Web.In our Linux test, it opens in under a second and uses about 200 MB of idleRAM, compared with 1.13 GB for WhatsApp Web and its Chromium processes.See the measurements.What it does Stores your chats. Sapa links as a companion device and storesmessages in an encrypted SQLite file per account. History remains afterrestart, and older messages are fetched from your phone as you scroll. Sends common message types. Send formatted text, replies, edits,reactions, forwards, pictures, files, stickers, GIFs, and recorded voicemessages. You can add captions to attachments and send one photo orvideo as a WhatsApp view-once message. Makes calls. Place and answer one-to-one voice and video calls, withmute, camera and a choice of microphone, speaker and camera, and see everycall, group calls included, in its chat and on the Calls page.Calls. Plays media in the chat. Voice messages, videos, round video messages,GIFs, animated WebP and supported Lottie stickers, and the sound of audio stickers play in place. H.264 videos in MP4 files playafter downloading to the local cache; other formats open in your systemplayer. Download limits and playback controls. Uses interactive messages. Business templates show their text, images,documents, and options. Reply buttons and simple lists send the selectedresponse with a quote, web links open in your browser, and copy-code buttonsuse the clipboard. See examples and limitations. Uses consistent names. Address-book names take priority over publicWhatsApp profile names for chats, mentions, replies, and notifications. Runs in the background. Closing the window keeps Sapa in the systemtray. Notifications can show the chat picture and open the chat at themessage they announced. Supported desktops show the unread count on the appicon in the taskbar or the macOS Dock; on Windows, the count appears while the windowhas a taskbar button. Muting a chat also mutes it on your phone. Keeps several numbers. Link more than one WhatsApp number and switchbetween them in one window. Keeps chats private on this computer. The archive is encrypted with akey in your OS keyring,"
+      }
+      
+    
+  
+    
+      ,
+      
+      {
+        "title": "Download",
+        "url": "/sapa/download/",
+        "content": "Sapa has no published releases yet, so build it from source with a recentstable Rust:git clone https://github.com/adisaputra10/sapacd sapacargo install --path .sapaGetting started lists what each platform needs."
+      }
+      
+    
+  
+    
+      ,
+      
+      {
+        "title": "Getting Started",
+        "url": "/sapa/getting-started/",
+        "content": "InstallThe Download page has packages and archives for Linux,macOS, and Windows.Or build from source with a recent stable Rust:git clone https://github.com/adisaputra10/sapa sapacd sapacargo install --path .sapaOn Linux, cargo install puts the binary on your PATH but does not add alauncher entry. To get one (Sapa under your application launcher, with itsown icon and no terminal), install a release build instead:cargo build --release --lockedpackaging/install-user.shThis installs the binary, the icon, and a desktop file under ~/.local (or$PREFIX) and writes that desktop file’s Exec= as the quoted full path to thebinary it just installed, so the entry works even when ~/.local/bin is not onthe session’s PATH. install-user.sh is Linux-only; on macOS and Windows asource build has no launcher integration.The build needs a C/C++ toolchain, CMake, and Perl (for the bundledOpenSSL); rust-toolchain.toml pins the Rust version. On Linux it also needsegui’s development libraries, ALSA, and PipeWire with clang (the PipeWireoutput’s bindings are generated at build time). libopus and the H.264 decoderbuild from source. On Arch Linux:sudo pacman -S --needed alsa-lib pipewire clang libxkbcommon wayland cmake perlOn Debian 13, Ubuntu 24.04 or newer:sudo apt install build-essential cmake perl clang libclang-dev libasound2-dev libpipewire-0.3-dev libxkbcommon-dev libwayland-dev libgl1-mesa-devWith Nix, nix develop provides the toolchain and every native dependency,and nix run .#sapa builds and runs it.The packaged desktop entry is packaging/applications/sapa.desktop;packaging/install-user.sh derives the user copy above from it.Link with your phoneOn first launch, Sapa follows your system appearance. Choose another themein Settings &gt; Appearance; Sapa remembers your choice.Sapa links as a companion device, like WhatsApp Web. Start it and either: scan the QR code with your phone (WhatsApp, Settings, Linkeddevices, Link a device). The phone’s camera app also reads the codeand opens Linked devices in WhatsApp, or click Link with phone number and enter the eight-character code on yourphone.If your network blocks WhatsApp, no code appears. Click the gear in the cornerof the linking screen (or press Ctrl+,) and set a proxy under Settings &gt;System &gt; Proxy first.The link survives restarts. Your phone does not need to stay on the samenetwork or be online to read messages already st"
+      }
+      
+    
+  
+    
+      ,
+      
+      {
+        "title": "Using Sapa",
+        "url": "/sapa/using-sapa/",
+        "content": "WritingUndo and redo in the message field apply to its current chat and account.Switching chats or accounts, closing a chat, or unlinking clears the editor’sundo history. Saved drafts remain available when you return to their chat.Sapa reconnects by itself after a lost connection, within about fiveseconds once it notices. Text refused while offline goes back to its chat’scomposer, unless that chat already has other text there.A new connection error replaces the previous warning for that account.When the account reconnects, Sapa clears the warning unless anotheraccount still has the same error. Sapa shows at most three errornotifications at a time, so other errors can push an older warning offthe screen before the account reconnects.Enter sends and Shift+Enter adds a line. Turn off Enter sends in Settingsto make Enter add a line and send with Ctrl+Enter (Command+Enter on macOS).The text cursor blinks at the rate your system sets (Keyboard settings onWindows, the desktop’s own settings on GNOME and KDE), or stays steady if youturned blinking off there. After five seconds without input, it stays visiblewithout blinking; it starts blinking again when you use the window.The emoji picker stays open while you choose emoji and closes when you sendthe text. Its search field finds emoji by name, by shortcode, and byEnglish keyword. Press Ctrl+. or Ctrl+; in the message field (Control onmacOS too) to open it with its search focused, as in GTK apps; Escape returns tothe message. Typing : and at least two letters of a name (:smi) suggestsemoji: arrow keys choose, Enter or Tab inserts, and Escape or a space leavesthe text as typed. A single letter after the colon suggests nothing, soemoticons such as :D and :P send as typed.*bold*, _italic_, ~strike~, and ```monospace ```` formatlike WhatsApp, and a message of nothing but emoji shows large. The composershows the formatting as you type, with the markers dimmed. Right-click in thecomposer (or press Shift+F10 while it is focused) for Cut, Copy,Select all and Paste. Cut and Copy need a selection; Select all andPaste are always available, and Paste here stages copied files and pictures thesame way Ctrl+V (Command+V on macOS) does. Below them are the formatting items:select text for Bold (Ctrl+B, Command+B on macOS), Italic (Ctrl+I,Command+I on macOS), Strikethrough, or Monospace. Choose one again totake it off. Without a selec"
+      }
+      
+    
+  
+    
+      ,
+      
+      {
+        "title": "WhatsApp on Linux",
+        "url": "/sapa/whatsapp-on-linux/",
+        "content": "WhatsApp makes apps for phones, Windows and macOS, and none for Linux. On aLinux desktop you have three choices: WhatsApp Web in a browser tab. It works everywhere, but it is a tab:it closes with the browser, and the page with its browser processes takesabout a gigabyte of memory. An app that wraps WhatsApp Web. It gives WhatsApp a window and a trayicon, but inside it is still the web page and a browser engine. A native client such as Sapa. It speaks WhatsApp’s linked-deviceprotocol itself, with no web page and no browser engine.Sapa is a single binary written in Rust. In our Linux test it opens inunder a second and uses about 200 MB of memory, against 1.13 GB for WhatsAppWeb and its Chromium processes. See the measurements.Install itSapa has no published releases yet, so build it from source with a recentstable Rust:git clone https://github.com/adisaputra10/sapacd sapacargo install --path .sapaGetting started lists the libraries it needs. Then link Sapa from yourphone, under Linked devices.What it does on Linux Your chats, stored on your computer. Messages are kept in an encryptedfile, with the key in your desktop’s keyring, and older messages come fromyour phone as you scroll. Voice and video calls. Place and answer one-to-one calls, with yourchoice of microphone, speaker and camera. It stays running. Closing the window keeps Sapa in the tray, andnotifications open the chat at the message they announced. Your desktop’s look. Light, dark or the system’s, your own colourthemes, and on Omarchy your desktop theme. Several numbers. Link more than one WhatsApp number and switch betweenthem in one window.Everything Sapa does, and what it does not do yet.QuestionsCan you install WhatsApp on Linux?Not WhatsApp’s own app: there isn’t one. You can use WhatsApp Web in abrowser, or install a client such as Sapa, which links to your accountthe way WhatsApp Web does.How do I use WhatsApp on Ubuntu?Build Sapa from source as above, run sapa, and scan the QR code with your phone under Linked devices.Does my phone need to stay on?No. Sapa is a linked device, like WhatsApp Web, so it sends and receivesmessages while your phone is off. Older history comes from your phone, soscrolling further back than Sapa has stored waits for the phone to beonline.Is it free?Yes. Sapa is open source under the MIT licence, and the code ison GitHub.Is it safe for my account?Sapa is an unofficia"
+      }
+      
+    
+  
+
+  
+  
+    
+      ,
+      
+      {
+        "title": "Settings & Files",
+        "url": "/sapa/settings-and-files/",
+        "content": "File locationsSapa follows each platform’s conventions. Each linked number has its ownfolder, &lt;id&gt; below, so files, caches, and keys never mix between numbers.On Linux:      What   Where   Notes         Settings   ~/.config/sapa/settings.json   JSON, safe to edit, or declared with the Home Manager module; the app lock password and the locked-chats code are kept only as salted verifiers       Account list   ~/.config/sapa/accounts.json   Which numbers are linked here and which one is showing       Session keys   ~/.local/state/sapa/accounts/&lt;id&gt;/session.db   Deleting it unlinks that number       Message archive   ~/.local/state/sapa/accounts/&lt;id&gt;/archive.db   Encrypted; the only copy of history WhatsApp will not send again       Per-number settings   ~/.local/state/sapa/accounts/&lt;id&gt;/settings.json   Notifications, receipts, typing, automatic downloads, background history, the last open chat, the chat-list chip or label, the theme, and the wallpaper       Stickers and packs   ~/.local/state/sapa/accounts/&lt;id&gt;/stickers/   Plain WebP files; each pack is a folder       Wallpaper image   ~/.local/state/sapa/accounts/&lt;id&gt;/wallpaper.jpg   Copy of the chosen picture (or .png, .webp, .gif)       Notification sounds   ~/.local/state/sapa/sounds/   Copies of the chosen message and mention sounds       Chat notification sounds   ~/.local/state/sapa/accounts/&lt;id&gt;/chat-sounds/   Copies of the sounds chosen for each chat       Attachments, avatars   ~/.cache/sapa/accounts/&lt;id&gt;/   Safe to delete; available files download again when viewed       Last run’s log   ~/.local/state/sapa/sapa.log   --verbose for more       The run before’s log   ~/.local/state/sapa/sapa.previous.log   Kept for one more start       Crash log   ~/.local/state/sapa/panic.log   Safe to delete   Three environment variables put these folders somewhere else, each an absolutepath to the folder itself: SAPA_CONFIG_DIR for the settings and theaccount list, SAPA_STATE_DIR for the numbers’ folders and the logs, andSAPA_CACHE_DIR for the cache. An empty or relative path is ignored. Setthem before you link: Sapa does not move existing files, and an archive movedby hand cannot be opened, because its key in the keyring belongs to the folderit was made in. For a second set of numbers, change all three. Only one Saparuns at a time, whatever its folders.Back up the arch"
+      }
+      
+    
+  
+    
+      ,
+      
+      {
+        "title": "How it links",
+        "url": "/sapa/how-it-links/",
+        "content": "A companion deviceSapa registers as a linked device throughwhatsapp-rust. Messages areend-to-end encrypted for each device. Pair with a QR code or phone-numbercode. New links list Sapa under Linked devices; an existing link mayretain the earlier name FastsApp until you link again. There you can unlinkit at any time.WhatsApp answers a limited number of QR codes on one connection and then endsit. Sapa opens a fresh connection for a new set, so the linking screen keepsshowing a current code until you scan it.Each linked device can have one connection. Two clients using the same devicekeys will disconnect each other. A second Sapa launch reopens the existingwindow instead of starting another instance.When WhatsApp identifies a contact previously known by a private id, Sapamerges that chat into the contact’s phone-number chat. Messages keep theirstars, pins, and motion-photo clips. Newer star and pin changes takeprecedence, including removing a star or pin.What the phone is for History. WhatsApp replays only recent history to a fresh device.Sapa archives new messages and asks the phone for older messages whenyou scroll past the archive, or in the background when Fetch olderhistory is on in Settings &gt; Chats. The phone must be online for theserequests and to re-upload expired attachments. Other features. Sending, receiving, receipts, and presence go throughWhatsApp’s servers directly; the phone can be offline for all of it.What stays localThe message archive, media, and session keys stay on your computer.Settings &amp; Files lists their paths. Sapa connectsto WhatsApp’s servers, GIPHY for the GIF picker and search, and Signal’s stickerCDN when you import a Signal sticker pack. While you write a link in a new textmessage, it also contacts that link’s site, and whichever site the page namesfor its picture, to build a preview. It has notelemetry. It also asksapi.github.com once a day whether a newer release exists; you can turn thisoff in Settings. Downloading an update fetches release files from GitHub.Privacy says the same in one place, with how to delete everything.Unlinking from Settings tells the phone to forget the device and deletesthe local archive and caches."
+      }
+      
+    
+  
+    
+      ,
+      
+      {
+        "title": "Privacy",
+        "url": "/sapa/privacy/",
+        "content": "Sapa has no telemetry, no analytics, no crash reports, no advertising, andno server or account of its own. Its makers receive nothing about you, yourchats, or how you use it.What is storedEverything Sapa keeps is on your computer: Messages, chats, and contacts are in an encrypted database. Its key is arandom one kept in your system’s keyring: Secret Service on Linux, Keychainon macOS, or Credential Manager on Windows. Session keys, attachments, profile pictures, stickers, and settings areordinary files, not encrypted by Sapa. Use full-disk encryption to protectthem. Logs record warnings, errors, and technical details such as a call’saudio and video statistics, never message contents, phone numbers, or keys.They stay on your computer unless you send them to someone.Settings &amp; Files lists where each fileis.What it connects to WhatsApp, whenever Sapa runs: messages, media, profile pictures, andcalls. Chats and calls are end-to-end encrypted, channels are not, andWhatsApp handles your account underits own privacy policy. GitHub, when Sapa starts and then once a day, to ask for the newestversion, and to download an update. Turn off Check for updates inSettings to stop the asking. A website whose link you write in a new message, and the site that hostsits picture, to make the preview. This happens when you pause typing, beforeyou send. Sapa makes no previews while Disable link previews is on inWhatsApp on your phone. Links you receive are not contacted until you openthem. GIPHY, only when you open the GIF tab: your search words, the picturesyou see, and an API key. Signal’s sticker server, only when you import a Signal sticker pack.Each of them sees your IP address, or your proxy’s if you set one. Call audioand video always go straight to WhatsApp’s relays, without the proxy. Openinga link or a file hands it to your browser or another app, which follows its ownrules.This website counts visits with Plausible, on a server run by Sapa’s author.The app does not.Deleting everything In Settings &gt; Account, choose Unlink this computer, or Remove thisaccount for each number while several are linked. This deletes itsmessages, contacts, session keys, attachments, and profile pictures fromthis computer. Your phone keeps its own. Quit Sapa and uninstall it. Delete its settings, state, and cache folders, listed inSettings &amp; Files. They still holdyour settings, logs, "
+      }
+      
+    
+  
+    
+      ,
+      
+      {
+        "title": "Memory and startup measurements",
+        "url": "/sapa/benchmarks/",
+        "content": "ResultsSapa used 150 MB of idle RAM, compared with 1.13 GB for WhatsApp Weband its Chromium processes. Both clients were linked to the same account.These are medians from four paired runs on one Linux desktop, measured on15 September 2026.Sapa 0.16, with in-app video and image previews, animated stickers, andmore of the interface, uses about 200 MB idle on the same desktop. Thetable below is the measured 0.13.1 run.      Measurement   Sapa 0.13.1   WhatsApp Web + Chromium         Idle RAM, PSS   150.0 MB / 143.1 MiB   1,127.6 MB / 1,075.4 MiB       Process start to first window   152 ms   528 ms       Chat UI observed, approximate*   0.69 s   4.13 s   The chat display took longer on the web. The distinction between the twotimings matters: a browser window can appear while WhatsApp is still loading.The first-window measurement uses the same compositor event for both apps.The chat-UI observations use different detectors: Sapa’s generic “Chats”header in a cropped screen capture, and WhatsApp Web’s chat pane with at leastone row in the page. Both include detection and window-placement overhead.They illustrate what we observed; they do not establish a precise multiplierfor time to a fully usable or synchronized conversation.Download the memory chart ·Download the startup chartThe four runsEach RAM figure is the median of five idle samples. The headline figures arethe medians of these four runs. MB and GB use decimal units; MiB uses binaryunits.      Run   Sapa RAM, MiB PSS   Web + Chromium RAM, MiB PSS   Sapa first window   Chromium first window         1   147.9   1,093.1   156.0 ms   526.2 ms       2   143.1   1,071.8   154.1 ms   516.9 ms       3   143.1   1,057.3   150.3 ms   548.6 ms       4   129.4   1,078.9   150.8 ms   529.6 ms   Download every sample as CSVor JSON.All completed pairs are included. A fifth pair was interrupted before itsfirst memory sample and is excluded.How we measuredMachine and software. AMD Ryzen 5 7500F, 62.4 GiB usable RAM, Arch Linux7.2.3, and Hyprland. Sapa was the installed 0.13.1 release, using reallinked chats. Chromium was version 152.0.7977.82, with a dedicated profile,one WhatsApp Web page, and no installed extensions. The regular browserprofile remained open in the background.Launches. Each tested application was fully stopped before launch. Thelinked account, local data, and caches were retained. These were freshprocesses"
+      }
+      
+    
+  
+    
+      ,
+      
+      {
+        "title": "Making a theme",
+        "url": "/sapa/themes/",
+        "content": "Where themes liveA theme is a small JSON file in the themes folder beside settings.json:      Platform   Themes folder         Linux   ~/.config/sapa/themes/       macOS   ~/Library/Application Support/me.paolino.sapa/themes/       Windows   %APPDATA%\\paolino\\sapa\\config\\themes\\   The quickest way there is Settings → Appearance → Open themes folder,which creates the folder if needed. Each file shows up in the Theme pickerunder its name: gruvbox.json becomes Gruvbox. With several numberslinked, each keeps its own theme, so a different one for each tells them apartat a glance.The built-in palettes (Catppuccin, Nord, Rose Pine, and the others in thepicker) are there too, as ordinary files written the first time Sapastarts: read them, change them, or start from one. They are yours after that:Sapa never rewrites them, and one you delete stays deleted.A first themeSave this as themes/gruvbox.json:{ \"base\": \"dark\", \"colors\": {  \"window\": \"#282828\",  \"panel\": \"#1d2021\",  \"surface\": \"#32302f\",  \"text\": \"#ebdbb2\",  \"accent\": \"#b8bb26\" }}base is dark (the default) or light. Every colour you leave out comesfrom that base, so a theme can be as short as one accent colour. Colours are#RRGGBB, or #RRGGBBAA with transparency.Colours      Name   What it colours         window   The window’s background       panel   The chat list and Settings       surface   Fields, cards, and menus       surface_hover   A surface under the pointer       surface_active   The selected chat       outline   Borders and dividers       text   Main text       secondary   Less important text, such as previews and times       dim   Hints and placeholders       accent   Buttons, selection, and highlights       accent_hover   An accent control under the pointer       on_accent   Text and icons on the accent colour       danger   Destructive actions and errors       warning   Warnings       overlay   Dialogs and floating cards       shadow   Shadows       chat   The conversation background, and the Theme wallpaper       bubble_in   Messages from others       bubble_out   Your messages       link   Links in messages       read   The ticks of read messages       focus   The outline around focused controls and the field you are typing in   When a theme sets some colours but not the chat ones, Sapa works them out:chat follows window, bubble_in follows surface, bubble_out issurface tinted with accent, link, r"
+      }
+      
+    
+  
+    
+      ,
+      
+      {
+        "title": "Release packaging",
+        "url": "/sapa/packaging/",
+        "content": "Sapa keeps release asset definitions, nFPM configuration and native AURtemplates in native-packages.yaml and packaging/. Common automation comes from the pinnednative-packages gem, installed with gem install native-packages --version 0.17.0.Stable releases build the existing Linux, macOS and Windows artifacts first.The shared packaging workflow then verifies published checksums and attachesLinux DEB/RPM packages and a recipe archive. Automatic AUR publication requiresits configured repository variable and secrets. PRs only validate recipes.Prereleases (tags such as v1.2.3-beta.1) build from the same configuration.Their DEB, RPM and Arch packages and AppImages are attached to the GitHubprerelease, and the first three go to the beta channel of the packagerepositories at pkgs.plenty.is, never to the stable channel, the AUR orHomebrew.Native bundle contents, signing and installer settings remain application-specific.See the repository’s maintainer packaging guidefor commands and the shared tool’s platform coveragefor the boundaries.macOS release builds use native-packages.macos.yaml. Complete Apple CI secretsenable shared signing, notarization and ticket validation automatically beforechecksums are written. Earlier downloads retain their original signing status."
+      }
+      
+    
+  
+
+]

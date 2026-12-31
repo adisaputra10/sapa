@@ -1,0 +1,2345 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+
+
+
+
+  
+  
+    <title>Settings &amp; Files | Sapa</title>
+    <meta name="description" content="Settings and paths for the archive, configuration, caches, and logs.">
+    
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+    <link rel="canonical" href="https://adisaputra10.github.io/sapa/settings-and-files/">
+    <link rel="sitemap" type="application/xml" href="https://adisaputra10.github.io/sapa/sitemap.xml">
+
+    <meta property="og:site_name" content="Sapa">
+    <meta property="og:title" content="Settings &amp; Files">
+    
+    <meta property="og:description" content="Settings and paths for the archive, configuration, caches, and logs.">
+    <meta property="og:url" content="https://adisaputra10.github.io/sapa/settings-and-files/">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    
+    
+      <meta property="og:image" content="https://adisaputra10.github.io/sapa/screenshot.png">
+      <meta property="og:image:secure_url" content="https://adisaputra10.github.io/sapa/screenshot.png">
+      <meta property="og:image:alt" content="Settings &amp; Files">
+      
+      
+    
+    
+      
+      
+      
+      
+    
+    
+    
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Settings &amp; Files">
+    <meta name="twitter:description" content="Settings and paths for the archive, configuration, caches, and logs.">
+    <meta name="twitter:image" content="https://adisaputra10.github.io/sapa/screenshot.png">
+    <meta name="twitter:image:alt" content="Settings &amp; Files">
+    
+    
+
+    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://adisaputra10.github.io/sapa/#identity","name":"adisaputra10","url":"https://github.com/adisaputra10","logo":{"@type":"ImageObject","url":"https://adisaputra10.github.io/sapa/assets/images/logo.svg"},"sameAs":["https://github.com/adisaputra10/sapa"]},{"@type":"WebSite","@id":"https://adisaputra10.github.io/sapa/#website","url":"https://adisaputra10.github.io/sapa/","name":"Sapa","description":"A fast, lightweight WhatsApp app for Linux, macOS, and Windows.","inLanguage":"en-US","publisher":{"@id":"https://adisaputra10.github.io/sapa/#identity"}},{"@type":"ImageObject","@id":"https://adisaputra10.github.io/sapa/screenshot.png#primaryimage","url":"https://adisaputra10.github.io/sapa/screenshot.png","contentUrl":"https://adisaputra10.github.io/sapa/screenshot.png","caption":"Settings \u0026 Files"},{"@type":"BreadcrumbList","@id":"https://adisaputra10.github.io/sapa/settings-and-files/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Sapa","item":"https://adisaputra10.github.io/sapa/"},{"@type":"ListItem","position":2,"name":"Settings \u0026 Files","item":"https://adisaputra10.github.io/sapa/settings-and-files/"}]},{"@type":"WebPage","@id":"https://adisaputra10.github.io/sapa/settings-and-files/#webpage","url":"https://adisaputra10.github.io/sapa/settings-and-files/","name":"Settings \u0026 Files","description":"Settings and paths for the archive, configuration, caches, and logs.","isPartOf":{"@id":"https://adisaputra10.github.io/sapa/#website"},"inLanguage":"en-US","primaryImageOfPage":{"@id":"https://adisaputra10.github.io/sapa/screenshot.png#primaryimage"},"breadcrumb":{"@id":"https://adisaputra10.github.io/sapa/settings-and-files/#breadcrumb"},"mainEntity":{"@id":"https://adisaputra10.github.io/sapa/settings-and-files/#article"}},{"@type":"TechArticle","@id":"https://adisaputra10.github.io/sapa/settings-and-files/#article","mainEntityOfPage":{"@id":"https://adisaputra10.github.io/sapa/settings-and-files/#webpage"},"isPartOf":{"@id":"https://adisaputra10.github.io/sapa/#website"},"headline":"Settings \u0026 Files","description":"Settings and paths for the archive, configuration, caches, and logs.","inLanguage":"en-US","image":{"@id":"https://adisaputra10.github.io/sapa/screenshot.png#primaryimage"},"publisher":{"@id":"https://adisaputra10.github.io/sapa/#identity"}}]}</script>
+  
+
+
+
+  
+  
+  
+  
+  
+  <link rel="icon" href="/sapa/assets/images/logo.svg">
+  
+
+  
+  
+  
+    
+    <link rel="preload" href="/sapa/assets/fonts/inter/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/sapa/assets/css/inter.css">
+  
+
+  <script>
+    (function() {
+      var storageKey = 'vitepress-theme-appearance';
+      var validModes = ['auto', 'dark', 'light'];
+      function normalizeMode(value) {
+        return validModes.indexOf(value) >= 0 ? value : 'auto';
+      }
+      var mode = 'auto';
+      try {
+        var stored = window.localStorage.getItem(storageKey);
+        if (stored) mode = normalizeMode(stored);
+      } catch (e) {}
+
+      var isDark = mode === 'dark' || (mode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', isDark);
+      document.documentElement.classList.toggle('light', !isDark);
+      document.documentElement.setAttribute('data-appearance-mode', mode);
+
+      if (/Mac|iPhone|iPad|iPod/.test(navigator.platform)) {
+        document.documentElement.classList.add('mac');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/sapa/assets/css/vitepress-core.css">
+  <link rel="stylesheet" href="/sapa/assets/css/vitepress-components.css">
+  <link rel="stylesheet" href="/sapa/assets/css/vp-icons.css">
+  <link rel="stylesheet" href="/sapa/assets/css/vitepress-overrides.css">
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+    <style id="vp-rouge-theme">
+.vp-doc .highlighter-rouge .highlight table td { padding: 5px; }
+.vp-doc .highlighter-rouge .highlight table pre { margin: 0; }
+.vp-doc .highlighter-rouge .highlight, .vp-doc .highlighter-rouge .highlight .w {
+  color: #24292f;
+  background-color: #f6f8fa;
+}
+.vp-doc .highlighter-rouge .highlight .k, .vp-doc .highlighter-rouge .highlight .kd, .vp-doc .highlighter-rouge .highlight .kn, .vp-doc .highlighter-rouge .highlight .kp, .vp-doc .highlighter-rouge .highlight .kr, .vp-doc .highlighter-rouge .highlight .kt, .vp-doc .highlighter-rouge .highlight .kv {
+  color: #cf222e;
+}
+.vp-doc .highlighter-rouge .highlight .gr {
+  color: #f6f8fa;
+}
+.vp-doc .highlighter-rouge .highlight .gd {
+  color: #82071e;
+  background-color: #ffebe9;
+}
+.vp-doc .highlighter-rouge .highlight .nb {
+  color: #953800;
+}
+.vp-doc .highlighter-rouge .highlight .nc {
+  color: #953800;
+}
+.vp-doc .highlighter-rouge .highlight .no {
+  color: #953800;
+}
+.vp-doc .highlighter-rouge .highlight .nn {
+  color: #953800;
+}
+.vp-doc .highlighter-rouge .highlight .sr {
+  color: #116329;
+}
+.vp-doc .highlighter-rouge .highlight .na {
+  color: #116329;
+}
+.vp-doc .highlighter-rouge .highlight .nt {
+  color: #116329;
+}
+.vp-doc .highlighter-rouge .highlight .gi {
+  color: #116329;
+  background-color: #dafbe1;
+}
+.vp-doc .highlighter-rouge .highlight .ges {
+  font-weight: bold;
+  font-style: italic;
+}
+.vp-doc .highlighter-rouge .highlight .kc {
+  color: #0550ae;
+}
+.vp-doc .highlighter-rouge .highlight .l, .vp-doc .highlighter-rouge .highlight .ld, .vp-doc .highlighter-rouge .highlight .m, .vp-doc .highlighter-rouge .highlight .mb, .vp-doc .highlighter-rouge .highlight .mf, .vp-doc .highlighter-rouge .highlight .mh, .vp-doc .highlighter-rouge .highlight .mi, .vp-doc .highlighter-rouge .highlight .il, .vp-doc .highlighter-rouge .highlight .mo, .vp-doc .highlighter-rouge .highlight .mx {
+  color: #0550ae;
+}
+.vp-doc .highlighter-rouge .highlight .sb {
+  color: #0550ae;
+}
+.vp-doc .highlighter-rouge .highlight .bp {
+  color: #0550ae;
+}
+.vp-doc .highlighter-rouge .highlight .ne {
+  color: #0550ae;
+}
+.vp-doc .highlighter-rouge .highlight .nl {
+  color: #0550ae;
+}
+.vp-doc .highlighter-rouge .highlight .py {
+  color: #0550ae;
+}
+.vp-doc .highlighter-rouge .highlight .nv, .vp-doc .highlighter-rouge .highlight .vc, .vp-doc .highlighter-rouge .highlight .vg, .vp-doc .highlighter-rouge .highlight .vi, .vp-doc .highlighter-rouge .highlight .vm {
+  color: #0550ae;
+}
+.vp-doc .highlighter-rouge .highlight .o, .vp-doc .highlighter-rouge .highlight .ow {
+  color: #0550ae;
+}
+.vp-doc .highlighter-rouge .highlight .gh {
+  color: #0550ae;
+  font-weight: bold;
+}
+.vp-doc .highlighter-rouge .highlight .gu {
+  color: #0550ae;
+  font-weight: bold;
+}
+.vp-doc .highlighter-rouge .highlight .s, .vp-doc .highlighter-rouge .highlight .sa, .vp-doc .highlighter-rouge .highlight .sc, .vp-doc .highlighter-rouge .highlight .dl, .vp-doc .highlighter-rouge .highlight .sd, .vp-doc .highlighter-rouge .highlight .s2, .vp-doc .highlighter-rouge .highlight .se, .vp-doc .highlighter-rouge .highlight .sh, .vp-doc .highlighter-rouge .highlight .sx, .vp-doc .highlighter-rouge .highlight .s1, .vp-doc .highlighter-rouge .highlight .ss {
+  color: #0a3069;
+}
+.vp-doc .highlighter-rouge .highlight .nd {
+  color: #8250df;
+}
+.vp-doc .highlighter-rouge .highlight .nf, .vp-doc .highlighter-rouge .highlight .fm {
+  color: #8250df;
+}
+.vp-doc .highlighter-rouge .highlight .err {
+  color: #f6f8fa;
+  background-color: #82071e;
+}
+.vp-doc .highlighter-rouge .highlight .c, .vp-doc .highlighter-rouge .highlight .ch, .vp-doc .highlighter-rouge .highlight .cd, .vp-doc .highlighter-rouge .highlight .cm, .vp-doc .highlighter-rouge .highlight .cp, .vp-doc .highlighter-rouge .highlight .cpf, .vp-doc .highlighter-rouge .highlight .c1, .vp-doc .highlighter-rouge .highlight .cs {
+  color: #6e7781;
+}
+.vp-doc .highlighter-rouge .highlight .gl {
+  color: #6e7781;
+}
+.vp-doc .highlighter-rouge .highlight .gt {
+  color: #6e7781;
+}
+.vp-doc .highlighter-rouge .highlight .ni {
+  color: #24292f;
+}
+.vp-doc .highlighter-rouge .highlight .si {
+  color: #24292f;
+}
+.vp-doc .highlighter-rouge .highlight .ge {
+  color: #24292f;
+  font-style: italic;
+}
+.vp-doc .highlighter-rouge .highlight .gs {
+  color: #24292f;
+  font-weight: bold;
+}
+.dark .vp-doc .highlighter-rouge .highlight table td { padding: 5px; }
+.dark .vp-doc .highlighter-rouge .highlight table pre { margin: 0; }
+.dark .vp-doc .highlighter-rouge .highlight, .dark .vp-doc .highlighter-rouge .highlight .w {
+  color: #c9d1d9;
+  background-color: #161b22;
+}
+.dark .vp-doc .highlighter-rouge .highlight .k, .dark .vp-doc .highlighter-rouge .highlight .kd, .dark .vp-doc .highlighter-rouge .highlight .kn, .dark .vp-doc .highlighter-rouge .highlight .kp, .dark .vp-doc .highlighter-rouge .highlight .kr, .dark .vp-doc .highlighter-rouge .highlight .kt, .dark .vp-doc .highlighter-rouge .highlight .kv {
+  color: #ff7b72;
+}
+.dark .vp-doc .highlighter-rouge .highlight .gr {
+  color: #f0f6fc;
+}
+.dark .vp-doc .highlighter-rouge .highlight .gd {
+  color: #ffdcd7;
+  background-color: #67060c;
+}
+.dark .vp-doc .highlighter-rouge .highlight .nb {
+  color: #ffa657;
+}
+.dark .vp-doc .highlighter-rouge .highlight .nc {
+  color: #ffa657;
+}
+.dark .vp-doc .highlighter-rouge .highlight .no {
+  color: #ffa657;
+}
+.dark .vp-doc .highlighter-rouge .highlight .nn {
+  color: #ffa657;
+}
+.dark .vp-doc .highlighter-rouge .highlight .sr {
+  color: #7ee787;
+}
+.dark .vp-doc .highlighter-rouge .highlight .na {
+  color: #7ee787;
+}
+.dark .vp-doc .highlighter-rouge .highlight .nt {
+  color: #7ee787;
+}
+.dark .vp-doc .highlighter-rouge .highlight .gi {
+  color: #aff5b4;
+  background-color: #033a16;
+}
+.dark .vp-doc .highlighter-rouge .highlight .ges {
+  font-weight: bold;
+  font-style: italic;
+}
+.dark .vp-doc .highlighter-rouge .highlight .kc {
+  color: #79c0ff;
+}
+.dark .vp-doc .highlighter-rouge .highlight .l, .dark .vp-doc .highlighter-rouge .highlight .ld, .dark .vp-doc .highlighter-rouge .highlight .m, .dark .vp-doc .highlighter-rouge .highlight .mb, .dark .vp-doc .highlighter-rouge .highlight .mf, .dark .vp-doc .highlighter-rouge .highlight .mh, .dark .vp-doc .highlighter-rouge .highlight .mi, .dark .vp-doc .highlighter-rouge .highlight .il, .dark .vp-doc .highlighter-rouge .highlight .mo, .dark .vp-doc .highlighter-rouge .highlight .mx {
+  color: #79c0ff;
+}
+.dark .vp-doc .highlighter-rouge .highlight .sb {
+  color: #79c0ff;
+}
+.dark .vp-doc .highlighter-rouge .highlight .bp {
+  color: #79c0ff;
+}
+.dark .vp-doc .highlighter-rouge .highlight .ne {
+  color: #79c0ff;
+}
+.dark .vp-doc .highlighter-rouge .highlight .nl {
+  color: #79c0ff;
+}
+.dark .vp-doc .highlighter-rouge .highlight .py {
+  color: #79c0ff;
+}
+.dark .vp-doc .highlighter-rouge .highlight .nv, .dark .vp-doc .highlighter-rouge .highlight .vc, .dark .vp-doc .highlighter-rouge .highlight .vg, .dark .vp-doc .highlighter-rouge .highlight .vi, .dark .vp-doc .highlighter-rouge .highlight .vm {
+  color: #79c0ff;
+}
+.dark .vp-doc .highlighter-rouge .highlight .o, .dark .vp-doc .highlighter-rouge .highlight .ow {
+  color: #79c0ff;
+}
+.dark .vp-doc .highlighter-rouge .highlight .gh {
+  color: #1f6feb;
+  font-weight: bold;
+}
+.dark .vp-doc .highlighter-rouge .highlight .gu {
+  color: #1f6feb;
+  font-weight: bold;
+}
+.dark .vp-doc .highlighter-rouge .highlight .s, .dark .vp-doc .highlighter-rouge .highlight .sa, .dark .vp-doc .highlighter-rouge .highlight .sc, .dark .vp-doc .highlighter-rouge .highlight .dl, .dark .vp-doc .highlighter-rouge .highlight .sd, .dark .vp-doc .highlighter-rouge .highlight .s2, .dark .vp-doc .highlighter-rouge .highlight .se, .dark .vp-doc .highlighter-rouge .highlight .sh, .dark .vp-doc .highlighter-rouge .highlight .sx, .dark .vp-doc .highlighter-rouge .highlight .s1, .dark .vp-doc .highlighter-rouge .highlight .ss {
+  color: #a5d6ff;
+}
+.dark .vp-doc .highlighter-rouge .highlight .nd {
+  color: #d2a8ff;
+}
+.dark .vp-doc .highlighter-rouge .highlight .nf, .dark .vp-doc .highlighter-rouge .highlight .fm {
+  color: #d2a8ff;
+}
+.dark .vp-doc .highlighter-rouge .highlight .err {
+  color: #f0f6fc;
+  background-color: #8e1519;
+}
+.dark .vp-doc .highlighter-rouge .highlight .c, .dark .vp-doc .highlighter-rouge .highlight .ch, .dark .vp-doc .highlighter-rouge .highlight .cd, .dark .vp-doc .highlighter-rouge .highlight .cm, .dark .vp-doc .highlighter-rouge .highlight .cp, .dark .vp-doc .highlighter-rouge .highlight .cpf, .dark .vp-doc .highlighter-rouge .highlight .c1, .dark .vp-doc .highlighter-rouge .highlight .cs {
+  color: #8b949e;
+}
+.dark .vp-doc .highlighter-rouge .highlight .gl {
+  color: #8b949e;
+}
+.dark .vp-doc .highlighter-rouge .highlight .gt {
+  color: #8b949e;
+}
+.dark .vp-doc .highlighter-rouge .highlight .ni {
+  color: #c9d1d9;
+}
+.dark .vp-doc .highlighter-rouge .highlight .si {
+  color: #c9d1d9;
+}
+.dark .vp-doc .highlighter-rouge .highlight .ge {
+  color: #c9d1d9;
+  font-style: italic;
+}
+.dark .vp-doc .highlighter-rouge .highlight .gs {
+  color: #c9d1d9;
+  font-weight: bold;
+}
+    </style>
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+
+  
+
+  <script src="/sapa/assets/vendor/turbo.js" defer></script>
+  <script src="/sapa/assets/js/vitepress-theme.js" defer></script>
+</head>
+
+  
+  
+  
+  
+  <body data-vp-scroll-offset="134" style="--vp-scroll-offset: 134px;">
+    
+    
+
+    
+    
+
+    <div id="app">
+      <div class="Layout">
+        <span tabindex="-1"></span>
+        <a href="#VPContent" class="VPSkipLink visually-hidden">Skip to content</a>
+
+        
+        <div class="VPBackdrop backdrop" id="vp-backdrop"></div>
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<header class="VPNav">
+  <div class="VPNavBar has-sidebar top" id="vp-nav-bar">
+    <div class="wrapper">
+      <div class="container">
+        <div class="title">
+          <div class="VPNavBarTitle has-sidebar">
+            <a class="title" href="/sapa/">
+              
+              
+              
+              
+              
+              
+                <img class="VPImage logo" src="/sapa/assets/images/logo.svg" width="24" height="24" alt="Sapa">
+              
+              
+              
+                <span>Sapa</span>
+              
+            </a>
+          </div>
+        </div>
+
+        <div class="content">
+          <div class="content-body">
+            <div class="VPNavBarSearch search">
+              <button type="button" class="VPNavBarSearchButton" aria-label="Search" aria-keyshortcuts="/ control+k meta+k" aria-controls="vp-search" aria-expanded="false" id="vp-search-button">
+                <span class="vpi-search" aria-hidden="true"></span>
+                <span class="text">Search</span>
+                <span class="keys" aria-hidden="true">
+                  <kbd class="key-cmd">⌘</kbd>
+                  <kbd class="key-ctrl">Ctrl</kbd>
+                  <kbd>K</kbd>
+                </span>
+              </button>
+            </div>
+
+            <nav aria-labelledby="main-nav-aria-label" class="VPNavBarMenu menu">
+              <span id="main-nav-aria-label" class="visually-hidden">Main Navigation</span>
+              
+                
+
+
+<a class="VPLink link VPNavBarMenuLink" href="/sapa/what-is-sapa/" data-vp-nav-link data-collections="guide" data-turbo="true" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+  <span>Guide</span>
+</a>
+
+              
+                
+
+
+<a class="VPLink link VPNavBarMenuLink active" href="/sapa/settings-and-files/" data-vp-nav-link data-collections="reference" data-turbo="true" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+  <span>Reference</span>
+</a>
+
+              
+                
+
+
+<a class="VPLink link VPNavBarMenuLink" href="/sapa/download/" data-vp-nav-link>
+  <span>Download</span>
+</a>
+
+              
+              <a class="VPNavCta VPNavCtaBar" href="/sapa/getting-started/">Get started</a>
+
+              
+                <div class="VPVersionSelector" id="vp-version-selector">
+                  <button type="button" class="button" id="vp-version-button" aria-haspopup="true" aria-expanded="false" aria-controls="vp-version-menu"><span class="text">
+                      <span>v0.23.0</span>
+                      <span class="vpi-chevron-down text-icon"></span>
+                    </span>
+                  </button>
+                  <div class="menu" id="vp-version-menu" hidden>
+                    
+                      
+
+
+
+
+
+  <a class="VPLink link" href="/sapa/download/">
+    <span>v0.23.0</span>
+  </a>
+
+
+                    
+                      
+
+
+
+
+
+  <a class="VPLink link vp-external-link-icon" href="https://github.com/adisaputra10/sapa/releases" target="_blank" rel="noreferrer">
+    <span>Changelog</span>
+  </a>
+
+
+                    
+                  </div>
+                </div>
+              
+            </nav>
+
+            <div class="VPNavBarExtra extra" id="vp-nav-extra">
+              <button type="button" class="button" id="vp-nav-extra-button" aria-haspopup="true" aria-expanded="false" aria-controls="vp-nav-extra-menu" aria-label="extra navigation">
+                <span class="vpi-more-horizontal icon" aria-hidden="true"></span>
+              </button>
+              <div class="menu vp-menu-transition" id="vp-nav-extra-menu" aria-hidden="true">
+                <div class="VPMenu">
+                  <div class="group">
+                    <div class="item appearance">
+                      <p class="label">Appearance</p>
+                      <div class="action appearance-action">
+                        <button class="VPSwitch VPSwitchAppearance theme-toggle" type="button" role="switch" aria-checked="false" title="Switch to dark theme">
+                          <span class="check">
+                            <span class="icon">
+                              <span class="vpi-sun sun"></span>
+                              <span class="vpi-moon moon"></span>
+                            </span>
+                          </span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="group">
+                    <div class="item social-links">
+                      
+
+
+
+<div class="VPSocialLinks VPNavBarExtraSocialLinks social-links-list">
+  
+    <div class="VPNavBarStar">
+      <a class="VPLink link no-icon VPNavBarStarLink" href="https://github.com/adisaputra10/sapa" aria-label="Star adisaputra10/sapa on GitHub" target="_blank" rel="noreferrer noopener" data-github-star-repo="adisaputra10/sapa" data-github-star-show-count="true">
+        <span class="VPNavBarStarIcon vpi-social-github" aria-hidden="true"></span>
+        <span class="VPNavBarStarText">Star</span>
+        <span class="VPNavBarStarCount" aria-hidden="true">0</span>
+      </a>
+    </div>
+  
+  
+  
+</div>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="VPNavBarAppearance appearance">
+              <button class="VPSwitch VPSwitchAppearance theme-toggle" type="button" role="switch" aria-checked="false" title="Switch to dark theme">
+                <span class="check">
+                  <span class="icon">
+                    <span class="vpi-sun sun"></span>
+                    <span class="vpi-moon moon"></span>
+                  </span>
+                </span>
+              </button>
+            </div>
+
+            
+
+
+
+<div class="VPSocialLinks VPNavBarSocialLinks social-links">
+  
+    <div class="VPNavBarStar" id="vp-nav-star">
+      <a class="VPLink link no-icon VPNavBarStarLink" href="https://github.com/adisaputra10/sapa" aria-label="Star adisaputra10/sapa on GitHub" target="_blank" rel="noreferrer noopener" data-github-star-repo="adisaputra10/sapa" data-github-star-show-count="true">
+        <span class="VPNavBarStarIcon vpi-social-github" aria-hidden="true"></span>
+        <span class="VPNavBarStarText">Star</span>
+        <span class="VPNavBarStarCount" aria-hidden="true">0</span>
+      </a>
+    </div>
+  
+  
+  
+</div>
+
+
+            <button type="button" class="VPNavBarHamburger hamburger" id="vp-nav-hamburger" aria-label="mobile navigation" aria-expanded="false" aria-controls="VPNavScreen">
+              <span class="container">
+                <span class="top"></span>
+                <span class="middle"></span>
+                <span class="bottom"></span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+    </div>
+  </div>
+
+  <div class="VPNavScreen" id="VPNavScreen" hidden>
+    <div class="container">
+      <nav class="VPNavScreenMenu">
+        
+          
+
+
+<a class="VPLink link VPNavScreenMenuLink" href="/sapa/what-is-sapa/" data-vp-nav-link data-collections="guide" data-turbo="true" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+  <span>Guide</span>
+</a>
+
+        
+          
+
+
+<a class="VPLink link VPNavScreenMenuLink active" href="/sapa/settings-and-files/" data-vp-nav-link data-collections="reference" data-turbo="true" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+  <span>Reference</span>
+</a>
+
+        
+          
+
+
+<a class="VPLink link VPNavScreenMenuLink" href="/sapa/download/" data-vp-nav-link>
+  <span>Download</span>
+</a>
+
+        
+        <a class="VPNavCta VPNavCtaScreen" href="/sapa/getting-started/">Get started</a>
+      </nav>
+
+      
+        <div class="VPNavScreenVersion VPNavScreenMenuGroup version" id="vp-nav-screen-version-group">
+          <button type="button" class="button" id="vp-nav-screen-version-button" aria-controls="vp-nav-screen-version-items" aria-expanded="false">
+            <span class="button-text">v0.23.0</span>
+            <span class="vpi-plus button-icon" aria-hidden="true"></span>
+          </button>
+          <div class="items" id="vp-nav-screen-version-items" aria-hidden="true">
+            
+              
+
+
+
+
+
+  
+  
+  
+  <div class="item">
+    <a class="VPLink link VPNavScreenVersionLink active" href="/sapa/download/">
+      <span>v0.23.0</span>
+    </a>
+  </div>
+
+
+            
+              
+
+
+
+
+
+  
+  
+  
+  <div class="item">
+    <a class="VPLink link VPNavScreenVersionLink vp-external-link-icon" href="https://github.com/adisaputra10/sapa/releases" target="_blank" rel="noreferrer">
+      <span>Changelog</span>
+    </a>
+  </div>
+
+
+            
+          </div>
+        </div>
+      
+
+      <div class="VPNavScreenAppearance appearance">
+        <p class="text">Appearance</p>
+        <button class="VPSwitch VPSwitchAppearance theme-toggle" type="button" role="switch" aria-checked="false" title="Switch to dark theme">
+          <span class="check">
+            <span class="icon">
+              <span class="vpi-sun sun"></span>
+              <span class="vpi-moon moon"></span>
+            </span>
+          </span>
+        </button>
+      </div>
+
+      
+
+
+
+<div class="VPSocialLinks VPNavScreenSocialLinks social-links">
+  
+    <div class="VPNavBarStar VPNavScreenStar">
+      <a class="VPLink link no-icon VPNavBarStarLink VPNavScreenStarLink" href="https://github.com/adisaputra10/sapa" aria-label="Star adisaputra10/sapa on GitHub" target="_blank" rel="noreferrer noopener" data-github-star-repo="adisaputra10/sapa" data-github-star-show-count="true">
+        <span class="VPNavBarStarIcon vpi-social-github" aria-hidden="true"></span>
+        <span class="VPNavBarStarText">Star</span>
+        <span class="VPNavBarStarCount" aria-hidden="true">0</span>
+      </a>
+    </div>
+  
+  
+  
+</div>
+
+    </div>
+  </div>
+</header>
+
+        <div class="VPSearch" id="vp-search" data-search-index-url="/sapa/search.json" data-search-frame-target="vp-content-frame" hidden>
+  <div class="VPSearchBackdrop" id="vp-search-backdrop"></div>
+
+  <div class="VPSearchDialog" role="dialog" aria-modal="true" aria-labelledby="vp-search-label">
+    <div class="VPSearchBar">
+      <span class="vpi-search" aria-hidden="true"></span>
+      <label class="visually-hidden" for="vp-search-input" id="vp-search-label">Search documentation</label>
+      <input id="vp-search-input" type="search" autocomplete="off" placeholder="Search docs" />
+      <kbd>Esc</kbd>
+    </div>
+
+    <div class="VPSearchResults" id="vp-search-results" role="listbox" aria-label="Search results"></div>
+  </div>
+</div>
+
+        
+          
+<div class="VPLocalNav has-sidebar" id="vp-local-nav">
+  <div class="container">
+    <button class="menu" aria-expanded="false" aria-controls="VPSidebarNav" id="vp-local-menu-button">
+      <span class="vpi-align-left menu-icon"></span>
+      <span class="menu-text">Menu</span>
+    </button>
+
+    <div class="VPLocalNavOutlineDropdown" id="vp-local-outline-dropdown">
+      <button type="button" id="vp-local-outline-button" aria-expanded="false" aria-controls="vp-local-outline-items">
+        <span class="menu-text">On this page</span>
+        <span class="vpi-chevron-right icon"></span>
+      </button>
+      <div class="items" id="vp-local-outline-items" hidden>
+        <div class="header">
+          <a class="top-link" href="#top" id="vp-local-top-link">Return to top</a>
+        </div>
+        <div class="outline">
+          <ul class="VPDocOutlineItem"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+          <aside class="VPSidebar" id="vp-sidebar">
+  <div class="curtain"></div>
+  <nav class="nav" id="VPSidebarNav" aria-labelledby="sidebar-aria-label" tabindex="-1">
+    <span class="visually-hidden" id="sidebar-aria-label">Sidebar Navigation</span>
+
+    
+    
+    
+      
+      
+        
+        
+        
+        
+
+        <div class="group no-transition">
+          <section class="VPSidebarItem level-0 collapsible" data-vp-sidebar-group data-collection="guide">
+            <div class="item" role="button" tabindex="0" aria-expanded="true">
+              <div class="indicator"></div>
+              <h2 class="text">Guide</h2>
+              <div class="caret" role="button" aria-label="toggle section" tabindex="0" aria-expanded="true">
+                <span class="vpi-chevron-right caret-icon"></span>
+              </div>
+            </div>
+
+            <div class="items">
+              
+                
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <div class="VPSidebarItem level-1 is-link">
+    <div class="item">
+      <div class="indicator"></div>
+      <a class="VPLink link link" href="/sapa/what-is-sapa/" data-vp-sidebar-link data-turbo="true" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+        <p class="text">What is Sapa?</p>
+      </a>
+      
+    </div>
+
+    
+  </div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <div class="VPSidebarItem level-1 is-link">
+    <div class="item">
+      <div class="indicator"></div>
+      <a class="VPLink link link" href="/sapa/download/" data-vp-sidebar-link data-turbo="true" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+        <p class="text">Download</p>
+      </a>
+      
+    </div>
+
+    
+  </div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <div class="VPSidebarItem level-1 is-link">
+    <div class="item">
+      <div class="indicator"></div>
+      <a class="VPLink link link" href="/sapa/getting-started/" data-vp-sidebar-link data-turbo="true" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+        <p class="text">Getting Started</p>
+      </a>
+      
+    </div>
+
+    
+  </div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <div class="VPSidebarItem level-1 is-link">
+    <div class="item">
+      <div class="indicator"></div>
+      <a class="VPLink link link" href="/sapa/using-sapa/" data-vp-sidebar-link data-turbo="true" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+        <p class="text">Using Sapa</p>
+      </a>
+      
+    </div>
+
+    
+  </div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <div class="VPSidebarItem level-1 is-link">
+    <div class="item">
+      <div class="indicator"></div>
+      <a class="VPLink link link" href="/sapa/whatsapp-on-linux/" data-vp-sidebar-link data-turbo="true" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+        <p class="text">WhatsApp on Linux</p>
+      </a>
+      
+    </div>
+
+    
+  </div>
+
+
+              
+            </div>
+          </section>
+        </div>
+      
+    
+      
+      
+        
+        
+        
+        
+
+        <div class="group no-transition">
+          <section class="VPSidebarItem level-0 collapsible has-active" data-vp-sidebar-group data-collection="reference">
+            <div class="item" role="button" tabindex="0" aria-expanded="true">
+              <div class="indicator"></div>
+              <h2 class="text">Reference</h2>
+              <div class="caret" role="button" aria-label="toggle section" tabindex="0" aria-expanded="true">
+                <span class="vpi-chevron-right caret-icon"></span>
+              </div>
+            </div>
+
+            <div class="items">
+              
+                
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <div class="VPSidebarItem level-1 is-link is-active has-active">
+    <div class="item">
+      <div class="indicator"></div>
+      <a class="VPLink link link" href="/sapa/settings-and-files/" data-vp-sidebar-link data-turbo="true" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+        <p class="text">Settings & Files</p>
+      </a>
+      
+    </div>
+
+    
+  </div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <div class="VPSidebarItem level-1 is-link">
+    <div class="item">
+      <div class="indicator"></div>
+      <a class="VPLink link link" href="/sapa/how-it-links/" data-vp-sidebar-link data-turbo="true" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+        <p class="text">How it links</p>
+      </a>
+      
+    </div>
+
+    
+  </div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <div class="VPSidebarItem level-1 is-link">
+    <div class="item">
+      <div class="indicator"></div>
+      <a class="VPLink link link" href="/sapa/privacy/" data-vp-sidebar-link data-turbo="true" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+        <p class="text">Privacy</p>
+      </a>
+      
+    </div>
+
+    
+  </div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <div class="VPSidebarItem level-1 is-link">
+    <div class="item">
+      <div class="indicator"></div>
+      <a class="VPLink link link" href="/sapa/benchmarks/" data-vp-sidebar-link data-turbo="true" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+        <p class="text">Memory and startup measurements</p>
+      </a>
+      
+    </div>
+
+    
+  </div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <div class="VPSidebarItem level-1 is-link">
+    <div class="item">
+      <div class="indicator"></div>
+      <a class="VPLink link link" href="/sapa/themes/" data-vp-sidebar-link data-turbo="true" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+        <p class="text">Making a theme</p>
+      </a>
+      
+    </div>
+
+    
+  </div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <div class="VPSidebarItem level-1 is-link">
+    <div class="item">
+      <div class="indicator"></div>
+      <a class="VPLink link link" href="/sapa/packaging/" data-vp-sidebar-link data-turbo="true" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+        <p class="text">Release packaging</p>
+      </a>
+      
+    </div>
+
+    
+  </div>
+
+
+              
+            </div>
+          </section>
+        </div>
+      
+    
+  </nav>
+</aside>
+
+        
+
+        <div class="VPContent has-sidebar" id="VPContent">
+          
+            
+            
+            <turbo-frame id="vp-content-frame" target="_top">
+              <div id="vp-page-state" hidden data-title="Settings &amp; Files | Sapa" data-url="/sapa/settings-and-files/" data-collection="reference"></div>
+              <div class="VPDoc has-sidebar has-aside">
+                <div class="container">
+                  <div class="aside">
+                    <div class="aside-curtain"></div>
+                    <div class="aside-container">
+                      <div class="aside-content">
+                        <div class="VPDocAside">
+                          <nav aria-labelledby="doc-outline-aria-label" class="VPDocAsideOutline has-outline" id="vp-doc-outline">
+                            <div class="content">
+                              <div class="outline-marker" id="vp-outline-marker"></div>
+                              <div aria-level="2" class="outline-title" id="doc-outline-aria-label" role="heading">On this page</div>
+                              <ul class="VPDocOutlineItem root"></ul>
+                            </div>
+                          </nav>
+                          <div class="spacer"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="content">
+                    <div class="content-container">
+                      
+<main class="main">
+  <div class="vp-doc external-link-icon-enabled _settings-and-files_">
+    
+    
+    <div class="vp-doc-header">
+      
+        <h1>Settings & Files</h1>
+      
+      
+        
+
+<div class="copy-md-group">
+  <button class="copy-md-btn" type="button" title="Copy page as Markdown">
+    <span class="vpi-copy copy-md-icon" aria-hidden="true"></span>
+    <span class="copy-md-label" aria-live="polite">Copy page</span>
+  </button>
+  <button class="copy-md-toggle" type="button" aria-label="More options" aria-expanded="false">
+    <span class="vpi-chevron-down copy-md-chevron"></span>
+  </button>
+  <div class="copy-md-dropdown vp-menu-transition" aria-hidden="true">
+    <button class="copy-md-dropdown-item" type="button" data-action="copy">
+      <span class="vpi-copy copy-md-dropdown-icon"></span>
+      <div class="copy-md-dropdown-text">
+        <span class="copy-md-dropdown-title">Copy page</span>
+        <span class="copy-md-dropdown-desc">Copy page as Markdown for LLMs</span>
+      </div>
+    </button>
+    <button class="copy-md-dropdown-item" type="button" data-action="view-markdown" data-url="/sapa/settings-and-files.md">
+      <span class="vpi-file-text copy-md-dropdown-icon"></span>
+      <div class="copy-md-dropdown-text">
+        <span class="copy-md-dropdown-title">View as Markdown</span>
+        <span class="copy-md-dropdown-desc">View this page as plain text</span>
+      </div>
+    </button>
+  </div>
+</div>
+
+      
+    </div>
+    
+      <textarea class="vp-raw-markdown" style="display:none" aria-hidden="true"># Settings &amp; Files
+
+## File locations
+
+Sapa follows each platform&apos;s conventions. Each linked number has its own
+folder, `&lt;id&gt;` below, so files, caches, and keys never mix between numbers.
+On Linux:
+
+| What | Where | Notes |
+| --- | --- | --- |
+| Settings | `~/.config/sapa/settings.json` | JSON, safe to edit, or declared with the [Home Manager module](/sapa/download/); the app lock password and the locked-chats code are kept only as salted verifiers |
+| Account list | `~/.config/sapa/accounts.json` | Which numbers are linked here and which one is showing |
+| Session keys | `~/.local/state/sapa/accounts/&lt;id&gt;/session.db` | Deleting it unlinks that number |
+| Message archive | `~/.local/state/sapa/accounts/&lt;id&gt;/archive.db` | Encrypted; the only copy of history WhatsApp will not send again |
+| Per-number settings | `~/.local/state/sapa/accounts/&lt;id&gt;/settings.json` | Notifications, receipts, typing, automatic downloads, background history, the last open chat, the chat-list chip or label, the theme, and the wallpaper |
+| Stickers and packs | `~/.local/state/sapa/accounts/&lt;id&gt;/stickers/` | Plain WebP files; each pack is a folder |
+| Wallpaper image | `~/.local/state/sapa/accounts/&lt;id&gt;/wallpaper.jpg` | Copy of the chosen picture (or `.png`, `.webp`, `.gif`) |
+| Notification sounds | `~/.local/state/sapa/sounds/` | Copies of the chosen message and mention sounds |
+| Chat notification sounds | `~/.local/state/sapa/accounts/&lt;id&gt;/chat-sounds/` | Copies of the sounds chosen for each chat |
+| Attachments, avatars | `~/.cache/sapa/accounts/&lt;id&gt;/` | Safe to delete; available files download again when viewed |
+| Last run&apos;s log | `~/.local/state/sapa/sapa.log` | `--verbose` for more |
+| The run before&apos;s log | `~/.local/state/sapa/sapa.previous.log` | Kept for one more start |
+| Crash log | `~/.local/state/sapa/panic.log` | Safe to delete |
+
+Three environment variables put these folders somewhere else, each an absolute
+path to the folder itself: `SAPA_CONFIG_DIR` for the settings and the
+account list, `SAPA_STATE_DIR` for the numbers&apos; folders and the logs, and
+`SAPA_CACHE_DIR` for the cache. An empty or relative path is ignored. Set
+them before you link: Sapa does not move existing files, and an archive moved
+by hand cannot be opened, because its key in the keyring belongs to the folder
+it was made in. For a second set of numbers, change all three. Only one Sapa
+runs at a time, whatever its folders.
+
+Back up the archive if you need its history. WhatsApp sends only recent
+history to a new device, although Sapa can request some older messages from
+the phone. Clearing the media cache makes Sapa download attachments again.
+Each cached file&apos;s name starts with a digest of its chat and message, so one
+message&apos;s download never replaces another&apos;s; a document&apos;s own name follows it.
+A message deleted for everyone, or deleted for you, takes its downloaded file
+out of the media cache, unless another message uses the same file; a deleted
+for everyone message also keeps no copy of its original in the archive. Files
+in a download folder you chose stay.
+Expired attachments may still be available through the phone.
+If a downloaded file has gone when you try to open it, Sapa says so and its
+message offers the download again, without a restart.
+A download is reported as complete only after its local path is recorded in
+the archive. If that write fails, the attachment shows a failure instead;
+the downloaded file is kept in its destination.
+**Settings &gt; Files &gt; Storage used** shows how much space the account on screen
+has in its media cache, split into images, videos and GIFs, stickers, and other
+files. **Clear…** there deletes that account&apos;s cached attachments after asking:
+its messages, its other caches, and the other accounts&apos; files stay, and so do
+files in a download folder you chose.
+**Settings &gt; Files &gt; Change…** sends new downloads to another folder, leaving
+earlier ones in place. New downloads use one fixed layout inside that folder:
+`&lt;account&gt;/&lt;chat name&gt;/file`, where the account folder is the account&apos;s phone
+number, such as `+15550001111` (`Account 1` until the number is known). Chat
+names stay readable, with filesystem-unsafe characters replaced and long names
+shortened. When two chats of one account would share a folder, the first keeps
+it and the others become `Name (2)`, `Name (3)`, and so on; each chat keeps its
+folder. New downloads use the current name; existing files are not moved.
+The downloaded file itself goes there, without a second copy in the cache.
+If the destination is unavailable, downloads fall back to the account&apos;s normal
+cache as before. This also applies when the folder cannot accept new files or
+publishing the downloaded file fails. Restarting removes unfinished downloads
+from that account&apos;s chat folders, without following linked folders.
+If an account or chat folder is a symbolic link, new downloads use the cache
+instead.
+Documents keep the name they were sent with; a
+file already in the folder is never replaced, and the download becomes
+`name (1).pdf`, `name (2).pdf`, and so on. Characters a file system refuses
+become `_`.
+
+Files you save from a chat, and downloads into a folder you chose, are marked
+as downloaded from the internet, as a browser&apos;s are: with the quarantine
+attribute on macOS and the Mark of the Web on Windows. The system can then warn
+before it opens a risky one, and Office opens a document in Protected View.
+The mark never names the chat, a number, or an address. Files in the cache are
+not marked, and Linux has no such mark.
+
+On macOS, settings, state, and the logs are in
+`~/Library/Application Support/me.paolino.sapa` and the caches in
+`~/Library/Caches/me.paolino.sapa`. On Windows, settings are in
+`%APPDATA%\paolino\sapa\config`, state and the logs in
+`%LOCALAPPDATA%\paolino\sapa\data`, and the caches in
+`%LOCALAPPDATA%\paolino\sapa\cache`.
+
+On first start, Sapa moves the corresponding `fastsapp` directories (or
+`fastwhatsapp` from earlier versions), including the session, archive, saved
+stickers, and the remembered window size and position. Existing Sapa
+directories are never overwritten.
+Quit FastsApp first; launching Sapa while it is running brings the existing
+window forward. A single-number setup from before 0.19 moves into
+`accounts/1/` on first start, keyring key included; if that cannot finish (a
+locked keyring, or a folder already in the way), Sapa stops without moving
+anything and says why in its log. If `accounts/1/` already holds a linked
+session, Sapa uses it and leaves any older files beside it alone; an older
+Sapa still installed can leave such files.
+
+On Linux and macOS, Sapa restricts its configuration, state, and cache
+directories to your user (`0700`) and stops at startup if it cannot. Windows
+uses the permissions inherited from your user profile.
+
+## Archive encryption
+
+The message archive is a SQLCipher database. Its key is a random 256-bit
+secret in the OS credential store: Secret Service on Linux (GNOME Keyring, or
+KeePassXC with Secret Service enabled), Keychain on macOS, or Windows
+Credential Manager. Back up both the archive and its keyring entry: copying
+only `archive.db` to another computer is not enough.
+
+If the keyring is locked or unavailable, unlock it and click **Retry**;
+Sapa keeps the archive intact and waits before connecting. It never saves
+a replacement plaintext archive.
+
+A missing key is different from a locked keyring. Restore the original
+credential store or profile location if you can. Deleting the archive or
+creating new credentials will not help: neither can decrypt the existing
+archive. If the key cannot come back, **Start over…** renames the unreadable
+archive to `archive-unreadable-&lt;date&gt;.db`, forgets the linked session, and
+shows the linking screen; linking again brings recent history back from your
+phone. Remove the old Sapa entry under **Linked devices** on the phone
+afterwards.
+
+Only the archive and its SQLite journal are encrypted. Session keys,
+downloaded media, profile pictures, stickers, and settings are ordinary files;
+use full-disk encryption for those, and for swap and backups. Keyring
+unlocking does not protect against software running as you while you are
+logged in.
+
+When asking for help, report the OS, the app version, whether the profile was
+moved or restored, and the error text with personal paths removed. Never
+attach the archive, keys, or full logs from older releases.
+
+## Settings
+
+Changes on the Settings page are saved to `settings.json` immediately. The
+search field at the top (`Ctrl+F`, Command+F on macOS) finds a setting by its
+name or description, in the interface language or in English.
+
+**Appearance**
+
+- **Theme**: dark, light, follow the system, Messages, or a local JSON
+  palette from the themes folder. See [Making a theme](/sapa/themes/).
+  **Messages** follows the system&apos;s light or dark appearance in macOS&apos;s
+  greys, with bubbles shaped, spaced and coloured as Messages on the Mac
+  draws them (yours in iMessage blue, shading deeper down the window), the
+  Mac&apos;s system blue for buttons and highlights, a frosted header that
+  messages scroll under, and photos without a bubble. Its sidebar and
+  conversation show the desktop through the window where the platform
+  offers a material: AppKit&apos;s on macOS, Mica on Windows 11 22H2 and later,
+  and Hyprland&apos;s blur on Linux. Elsewhere, including other Linux desktops,
+  where an unblurred desktop behind the sidebar would cost its text
+  contrast, and in a window opened before choosing it on Windows or Linux,
+  the window is opaque in the theme&apos;s colours; it turns translucent from
+  the next window. On macOS, changing between an opaque and translucent
+  theme replaces the window while keeping the current chat and connection.
+- **Wallpaper**: WhatsApp&apos;s light and dark chat wallpaper colours, with or
+  without doodles. With a picture of your own, a reopened window shows the
+  colour until the picture loads, and keeps it if the file cannot be read.
+- **Zoom**: interface scale, also `Ctrl+Plus`, `Ctrl+Minus` and `Ctrl+0`.
+- **Language**: the interface language, or **Auto** to follow the system.
+  Brazilian Portuguese, European Portuguese, German, Spanish, Italian, French,
+  Russian, Ukrainian, Simplified Chinese, Traditional Chinese, Turkish,
+  Indonesian, Javanese, Sundanese, Dutch, Polish, Czech, Arabic, and Hebrew are
+  available; otherwise English. Auto picks Brazilian Portuguese for a Brazilian
+  system and European Portuguese for any other Portuguese one.
+  Message contents, names, and logs are never translated. In Arabic and
+  Hebrew the interface is mirrored to read from the right: the chat list sits
+  on the right, rows start with their picture on the right, and back arrows
+  point right. Your messages sit on the left. The window&apos;s own buttons stay in
+  their corner.
+- **Custom title bar** (Windows and Linux, off by default): Sapa draws
+  its own title bar instead of the desktop&apos;s. The window buttons sit in the
+  top corner of whichever pane is there (the open chat&apos;s header, the info
+  panel, Settings, the Calls page, the call screen), on the left or the
+  right as GNOME&apos;s button layout says, or Windows&apos; three square buttons;
+  the headers drag the window and a double-click maximizes or restores it,
+  and the window&apos;s edges resize it. Turning it on or off replaces the
+  window at once, keeping the open chat and any call. It is off by default
+  because some Intel graphics drivers draw a frameless window with a black
+  band at the top, with clicks landing below where they are drawn. macOS
+  always keeps its own traffic lights.
+
+**Chats**
+
+- **Enter sends**: when off, Enter adds a line and `Ctrl+Enter` (Command+Enter
+  on macOS) sends.
+- **Download files automatically**: attachments up to 64 MiB download as they
+  come into view. When off, click one to download it. Visible stickers still
+  download automatically. Larger attachments download only when clicked.
+- **Fetch older history**: off by default, and set for
+  each number. When on, Sapa asks the phone for older messages without you
+  scrolling: the open chat first, then pinned chats and the ten most recently
+  active ones (never channels). It sends at most one request every five
+  minutes, since each one wakes the phone, and only while no other history request is waiting. Each chat is
+  asked for at most five pages each time Sapa runs, and a chat the phone
+  does not answer goes to the back of the queue. Unanswered requests back off
+  for that chat only; other chats keep the normal twenty-second gap. After
+  three unanswered requests in a row, that chat&apos;s background recovery pauses
+  until one of those requests gets a late reply, or Sapa reconnects or
+  restarts. This does not mark history complete or prevent manual requests.
+  A short chat you open asks the phone once; if nothing comes, a link at its
+  top asks again.
+  A matched background reply resets that chat&apos;s timeout count, even if late.
+  Requests that cannot be sent still back off the whole account. Pages fetched
+  this way go into the archive without moving the view. A chat the phone says
+  has nothing older is not asked again. When off, Sapa does not ask the
+  phone for older messages on its own: opening a chat stays quiet (an iPhone
+  shows a &quot;Finished syncing&quot; notification for each request). It still asks
+  when you scroll to the top of a chat, click **Load older messages from your
+  phone** above an empty or short one, or choose **Reload earlier messages**.
+  A poll you can see whose earlier votes are missing also asks for history
+  with this off, but only once each time Sapa runs.
+- **Keep chats archived**: on by default. When off, a new message, received or
+  sent, brings an archived chat back to the list. Applies to all accounts here
+  whose phone has not sent its own **Keep chats archived**; once a phone has,
+  Sapa follows the phone for that account. It does not change the phone&apos;s
+  setting.
+- **Pause other media while recording or playing**: pause music and videos in
+  other apps while you record, or while a voice message, audio, or video plays
+  with sound, and resume them afterwards. Linux and Windows only.
+- **Locked chats code**: the local code that opens the **Locked** tab. It hides
+  chats and adds no encryption beyond the encrypted message archive.
+
+**Notifications**
+
+- **Desktop notifications**: for chats you are not looking at. New messages wait
+  briefly (about one second) for read sync so chats you are actively reading on
+  your phone do not ring here. Muted chats stay quiet. The bell beside each
+  number in the account switcher turns the same setting off and on for that
+  number without switching to it.
+- **Show message content in notifications**: on by default. When off, every
+  notification says only &quot;New message&quot; from Sapa, without the chat, the
+  sender, the text, or a picture, as behind the app lock. A chat with a sound
+  of its own still plays it, so people nearby who know the sound can tell who
+  wrote; every other notification plays the message sound. Clicking one still
+  opens the message. Applies to every account.
+- **Message sound** and **Mention sound**: Pidgin&apos;s sounds, the system sound,
+  none, or an audio file. On macOS, Pidgin&apos;s sounds and the system sound play
+  with the notification, so Do Not Disturb, Focus, and the notification
+  settings for Sapa silence them; an audio file of your own plays
+  regardless. Sapa keeps its own copy of a chosen audio file (WAV, MP3 or
+  Ogg Vorbis, up to 10 MB), so moving or deleting the original keeps the
+  sound; a chat&apos;s own sound is copied the same way. Copies no setting uses any
+  more are deleted the next time Sapa starts.
+- **Play sounds for group messages**: when off, only mentions and replies to
+  you make a sound in groups.
+- **Limit repeat notifications**: off by default. Choose **Direct messages**,
+  **Groups**, or **Direct messages and groups**. A limited chat sends one
+  notification (and its sound), then stays quiet for 10 minutes. Reading the
+  chat, here or on another device, starts over. In groups, a mention of you or a reply to you always
+  notifies. Settings for this account. Even when it is off, messages that
+  arrive within 5 seconds of a notification in the same chat make no new
+  notification or sound.
+
+**Audio and video**
+
+- **Microphone**: what voice messages record from and calls send. **System
+  default** follows the system&apos;s own default microphone as it changes.
+  From an audio interface with more than two input channels, the first two
+  are recorded: connect the microphone to input 1 or 2.
+- **Speaker**: what voice messages, videos, calls, their ringing, and the
+  notification sounds Sapa plays itself play through (the system sound,
+  and on macOS every sound that plays with a notification, follow the
+  system). The change waits until nothing plays: a sound already playing,
+  or a video left paused, keeps the previous speaker until it ends or is
+  closed, and the sounds after it use the new one. The next call starts on it.
+- **Camera**: what video calls send. **First camera** is the first camera the
+  machine reports, since cameras have no system default.
+
+Each is kept in `settings.json` by the system&apos;s own id for the device, which
+is what finds it again, so a renamed device keeps its place, together with the
+name it was listed under. One that is unplugged stays picked and is shown by
+that name as not connected (a choice saved by an older version shows its id
+until the device is seen again, and a device seen under a new name takes it);
+until it comes back the default stands in for it, and a call says so, by name.
+The menus on the arrows of the call screen&apos;s mute, camera and speaker buttons
+change only the call that is running, and the speaker button silences that
+call here without changing anything saved. The lists are read again each time
+Settings opens.
+
+**Privacy**
+
+- **Send read receipts**: the blue ticks others see, subject to the account
+  setting below. When account read receipts are off, read ticks are also hidden
+  on outgoing direct messages in the conversation, chat list, and Message info,
+  as on the phone. Group receipts and voice-message played receipts are
+  unaffected. With account read receipts off, reading a direct message still
+  tells your own devices, so your phone stops counting it as unread; the sender
+  is not told.
+  The chat Sapa reopens when it starts stays unread until you press a key,
+  click, or scroll in the window, so starting Sapa never sends receipts by
+  itself. Unlocking the app lock does not count.
+- **Show when you are typing**: send typing and recording state.
+- **Last seen**, **Online**, **Profile photo**, **About**, **Groups**, **Read
+  receipts**, **Calls**: your WhatsApp account privacy, stored on WhatsApp&apos;s
+  servers and shared with your phone. They can be changed while connected.
+- **Blocked contacts**: view your WhatsApp account’s blocked contacts and unblock
+  them, including people without a local chat. Changes require a connection.
+- **App lock**: hide Sapa behind a password. See [App lock](#app-lock).
+
+**System**
+
+- **Keep running when the window closes** (Linux and Windows): keep Sapa
+  linked in the tray. With this off Sapa has no tray icon; an icon already
+  there leaves at the next start.
+- **Tray icon** (Linux and Windows): **Colour**, the default, or **White** or
+  **Black** to match your panel or taskbar. The macOS menu bar draws its icon
+  black or white to match itself, so there is nothing to choose there.
+- **Show in the menu bar** (macOS): the menu bar icon. Closing the window
+  always keeps Sapa running in the Dock, which reopens it; **Quit**
+  (Command+Q) quits. With this off Sapa has no menu bar icon; an icon
+  already there leaves at the next start, and **Start at login** opens the
+  window, since the Dock cannot bring back a window that was never made.
+- **Start at login**: start in the tray without a window, where the platform
+  supports it. If the desktop&apos;s tray is not up yet, Sapa waits up to 30
+  seconds for it, then opens the window, since a desktop without a tray could
+  not bring it back. On macOS this is a login item under System Settings &gt;
+  General &gt; Login Items, which macOS may ask you to allow there; inside a
+  Flatpak the desktop&apos;s background portal asks first.
+- **Check for updates**: ask GitHub once a day whether a newer release exists.
+- **Check for updates now**: **Check now** asks at once, even with automatic
+  checks off, and the line beside it shows the result.
+- **Download updates automatically**: download and verify a new release in the
+  background; restarting stays your choice. Package managers and Flatpak update
+  Sapa themselves.
+- **Proxy**: for the WhatsApp connection, media, profile pictures, GIF search,
+  Signal sticker imports, link previews for the messages you write, and update
+  checks. It accepts `socks5h://host:port` (the proxy resolves names, as Tor
+  expects), `socks5://host:port`, and `http://host:port`, each with an optional
+  `user:password@`; a bare `host:port` is an HTTP proxy. Changing it reconnects
+  at once. Empty uses `ALL_PROXY` or `HTTPS_PROXY` from the environment and
+  honors `NO_PROXY`. Downloads are refused, never sent directly, through an
+  address they cannot use, such as one whose password is not valid text. A
+  saved value that is not a proxy address at all is ignored. A call&apos;s
+  signaling goes through the proxy, but its audio and video do not: they
+  travel over UDP straight to WhatsApp&apos;s call relays, which see this
+  computer&apos;s address. Sapa remembers approval for the
+  current proxy&apos;s protocol, host, and port. Changing any of those makes
+  Sapa ask again. Changing only the username or password keeps approval.
+  On a ringing call, **Accept** opens the warning when the proxy still needs
+  approval. Choose **Answer anyway** to answer or **Decline** to reject the
+  call. If the proxy is already approved, **Accept** answers immediately.
+  For a call link, the join confirmation includes the warning when the
+  proxy needs approval.
+- **Company certificate authorities**: Sapa trusts the certificate roots built
+  into it, not the system&apos;s. On a network that re-signs TLS with its own
+  authority, the connection fails with &quot;TLS failure&quot;. Start Sapa with
+  `SAPA_CA_BUNDLE` set to a PEM file, such as
+  `/etc/ssl/certs/ca-certificates.crt` on Debian and Ubuntu, and its
+  certificates replace the built-in roots for the WhatsApp connection, linking,
+  media, profile pictures and GIFs, with or without a proxy. A file that cannot
+  be read or holds no usable certificate leaves the built-in roots in use.
+  Signal sticker imports keep their pinned authority, and link previews and
+  update checks do not use `SAPA_CA_BUNDLE`.
+- **GIPHY API key**: for GIF search, unless the build includes one. Set
+  `SAPA_GIPHY_KEY` at compile time to include a default key. The earlier
+  `FASTSAPP_GIPHY_KEY` remains a fallback for existing builds.
+
+**Account** edits your WhatsApp name, About, and picture, and unlinks this
+computer. **Files** shows the archive, the downloads folder (which you can
+change; earlier downloads stay where they are), and this run&apos;s log.
+
+Some choices are made where they are used and remembered in `settings.json`:
+the shortcut hints bar under the composer (its × hides it, and **Show shortcut
+hints under the message box** in the Keyboard shortcuts dialog brings it back),
+**Also save to your phone&apos;s contacts** where you add or rename a contact, voice
+playback speed, and the chat list and search pane widths.
+
+Sapa also remembers the window&apos;s size, position, and maximized state in
+`settings.json`, including when reopening from the tray or a notification. The
+window opens at the same size whatever the interface&apos;s zoom. On Wayland the
+compositor controls placement, so Sapa keeps the size without choosing the
+position.
+
+Labels always get a chip each, in a row under the filter chips, once a label
+exists. They are kept in the message archive, next to your chats, and never
+leave this computer. Sender pictures appear in groups only, and names from your
+address book come before public profile names. Hiding the chat list (`Ctrl+B`)
+collapses it to a column of avatars with unread badges.
+
+Settings from earlier versions that no longer exist are ignored and dropped
+the next time settings are saved. The two earlier media pause switches become
+the one above: it stays on only if both were on.
+
+## App lock
+
+Like WhatsApp Web&apos;s screen lock, **Settings &gt; Privacy &gt; App lock** hides
+Sapa behind a password of at least six characters. Sapa then starts
+locked and locks again after 1 minute, 15 minutes (the default), or 1 hour
+without input, a choice under **Lock after**; time hidden in the tray counts.
+**Lock Sapa** in the tray menu and `Ctrl+Shift+L` lock it at once.
+
+While locked, the window shows only the lock screen. Messages keep arriving
+but stay unread, and notifications say only &quot;New message&quot;, without the chat,
+sender, text, or picture, and play only the message sound, never a chat&apos;s own.
+Clicking one opens the message after you unlock.
+Voice messages and videos stop, and a recording in progress is discarded.
+
+Wrong passwords make the next try wait, up to half a minute. **Forgot
+password? Unlink this computer** is the only way back in without it: it
+unlinks this computer and deletes the chats stored here. The app lock turns
+off once no account is left here, also when you unlink from your phone. If the
+message archive of an account does not open, Sapa cannot delete its chats:
+the app lock stays on and the lock screen says so. Unlock the keyring if it is
+locked, or restore the original one if the archive&apos;s key is missing, as described
+under [Archive encryption](#archive-encryption). Then quit Sapa, start it
+again, and unlink. Closing the window can leave it running, and **Start over…**
+is there only while Sapa is unlocked.
+
+The app lock keeps people using this computer out of your chats; it encrypts
+nothing beyond the archive, and someone who can edit your files can remove it
+from `settings.json`, which keeps only a salted PBKDF2 verifier of the
+password. It is independent of the locked-chats code: unlocking one never
+opens the other.
+
+## Updates
+
+With **Check for updates** on, Sapa asks GitHub once a day for a newer
+release. **Update** in the banner downloads and verifies it, and **Restart to
+update** installs it when convenient. Downloads are checked against the
+release&apos;s SHA-256 checksums, whose manifest must carry a valid Ed25519
+publisher signature; a missing or invalid signature stops the update. The
+updater keeps a backup and restores it if the new version cannot start.
+When an update fails, the dialog shows the error in at most four lines; a
+server that answers with an error page instead of a release shows as &quot;The
+update server answered with an error page. Try again later.&quot;
+Release builds also carry GitHub provenance attestations
+(`gh attestation verify FILE -R crmne/zapfast`).
+
+The in-app updater handles portable downloads (keep `sapa-portable.txt`
+beside the executable), the Windows installer, and the macOS app in
+Applications. AUR, DEB, RPM, Flatpak, Nix, Cargo, and Homebrew installations
+update through their package manager; an AppImage is replaced by downloading
+the new one, or by an updater such as AppImageUpdate.
+
+## The log
+
+Each run starts `sapa.log` afresh and records warnings and errors, never
+message contents, phone numbers, or keys. Include the end of this file when
+reporting an issue. **Settings &gt; Files &gt; Log &gt; Open** shows it. The run before
+is kept beside it as `sapa.previous.log`: if Sapa froze and you had to
+restart it, that file holds what happened.
+
+During a call the log also records the call&apos;s numbers every few seconds: the
+video rate, loss and keyframes in each direction, and the audio devices&apos;
+health. They are counts and sizes only.
+
+### Saving a call&apos;s video for diagnosis
+
+To work on a video call&apos;s picture quality, start Sapa with
+`SAPA_CALL_VIDEO_DUMP` set to a folder. Each video call then writes the
+video it sends and the video it receives there, as raw H.264
+(`&lt;time&gt;-&lt;call&gt;-sent.h264` and `-received.h264`), which `ffmpeg` and media
+players read. Nothing is written without the variable. The files are the
+picture of both people on the call, so only set it for a call whose other side
+agreed, and delete the files when you are done.
+
+### Saving a call&apos;s audio for diagnosis
+
+To work on echo cancellation, start Sapa with `SAPA_CALL_AUDIO_DUMP` set
+to a folder. Each call&apos;s microphone stream then writes four files there,
+`&lt;time&gt;-&lt;stream&gt;-reference.wav` (the other side&apos;s voice as your speaker played
+it), `-microphone.wav` (your microphone before any processing), `-output.wav`
+(what was sent after echo cancellation, noise suppression and level control),
+all mono 16 kHz, and `-order.csv`, which lets a developer replay the recording
+through the echo canceller exactly as the call ran it
+(`cargo run --release --example aec_replay -- &lt;folder&gt;/&lt;time&gt;-&lt;stream&gt;-reference.wav`,
+with the options listed at the top of `examples/aec_replay.rs`).
+Nothing is written without the variable. The files are both people&apos;s voices,
+so only set it for a call whose other side agreed, and delete the files when
+you are done.
+
+## Chat exports
+
+Choose **Export chat…** from a conversation&apos;s menu to save all of its locally
+stored messages as a UTF-8 text file. **Include downloaded attachments (ZIP)**
+adds the existing files and `_chat.txt` to one ZIP. The text uses UTC timestamps
+and preserves multiline messages and captions. Missing attachments are listed as
+unavailable; this never downloads files or requests older history from the phone.
+
+Exports are unencrypted. Locked chats cannot be exported. Cancel stops the job;
+locking the app, clearing/deleting the chat or unlinking the account also cancels
+it. A cancelled or failed export removes its partial files and preserves an
+existing destination. Completed exports remain where you chose to save them.
+</textarea>
+    
+    <h2 id="file-locations">File locations</h2>
+
+<p>Sapa follows each platform’s conventions. Each linked number has its own
+folder, <code class="language-plaintext highlighter-rouge">&lt;id&gt;</code> below, so files, caches, and keys never mix between numbers.
+On Linux:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>What</th>
+      <th>Where</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Settings</td>
+      <td><code class="language-plaintext highlighter-rouge">~/.config/sapa/settings.json</code></td>
+      <td>JSON, safe to edit, or declared with the <a href="/sapa/download/">Home Manager module</a>; the app lock password and the locked-chats code are kept only as salted verifiers</td>
+    </tr>
+    <tr>
+      <td>Account list</td>
+      <td><code class="language-plaintext highlighter-rouge">~/.config/sapa/accounts.json</code></td>
+      <td>Which numbers are linked here and which one is showing</td>
+    </tr>
+    <tr>
+      <td>Session keys</td>
+      <td><code class="language-plaintext highlighter-rouge">~/.local/state/sapa/accounts/&lt;id&gt;/session.db</code></td>
+      <td>Deleting it unlinks that number</td>
+    </tr>
+    <tr>
+      <td>Message archive</td>
+      <td><code class="language-plaintext highlighter-rouge">~/.local/state/sapa/accounts/&lt;id&gt;/archive.db</code></td>
+      <td>Encrypted; the only copy of history WhatsApp will not send again</td>
+    </tr>
+    <tr>
+      <td>Per-number settings</td>
+      <td><code class="language-plaintext highlighter-rouge">~/.local/state/sapa/accounts/&lt;id&gt;/settings.json</code></td>
+      <td>Notifications, receipts, typing, automatic downloads, background history, the last open chat, the chat-list chip or label, the theme, and the wallpaper</td>
+    </tr>
+    <tr>
+      <td>Stickers and packs</td>
+      <td><code class="language-plaintext highlighter-rouge">~/.local/state/sapa/accounts/&lt;id&gt;/stickers/</code></td>
+      <td>Plain WebP files; each pack is a folder</td>
+    </tr>
+    <tr>
+      <td>Wallpaper image</td>
+      <td><code class="language-plaintext highlighter-rouge">~/.local/state/sapa/accounts/&lt;id&gt;/wallpaper.jpg</code></td>
+      <td>Copy of the chosen picture (or <code class="language-plaintext highlighter-rouge">.png</code>, <code class="language-plaintext highlighter-rouge">.webp</code>, <code class="language-plaintext highlighter-rouge">.gif</code>)</td>
+    </tr>
+    <tr>
+      <td>Notification sounds</td>
+      <td><code class="language-plaintext highlighter-rouge">~/.local/state/sapa/sounds/</code></td>
+      <td>Copies of the chosen message and mention sounds</td>
+    </tr>
+    <tr>
+      <td>Chat notification sounds</td>
+      <td><code class="language-plaintext highlighter-rouge">~/.local/state/sapa/accounts/&lt;id&gt;/chat-sounds/</code></td>
+      <td>Copies of the sounds chosen for each chat</td>
+    </tr>
+    <tr>
+      <td>Attachments, avatars</td>
+      <td><code class="language-plaintext highlighter-rouge">~/.cache/sapa/accounts/&lt;id&gt;/</code></td>
+      <td>Safe to delete; available files download again when viewed</td>
+    </tr>
+    <tr>
+      <td>Last run’s log</td>
+      <td><code class="language-plaintext highlighter-rouge">~/.local/state/sapa/sapa.log</code></td>
+      <td><code class="language-plaintext highlighter-rouge">--verbose</code> for more</td>
+    </tr>
+    <tr>
+      <td>The run before’s log</td>
+      <td><code class="language-plaintext highlighter-rouge">~/.local/state/sapa/sapa.previous.log</code></td>
+      <td>Kept for one more start</td>
+    </tr>
+    <tr>
+      <td>Crash log</td>
+      <td><code class="language-plaintext highlighter-rouge">~/.local/state/sapa/panic.log</code></td>
+      <td>Safe to delete</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Three environment variables put these folders somewhere else, each an absolute
+path to the folder itself: <code class="language-plaintext highlighter-rouge">SAPA_CONFIG_DIR</code> for the settings and the
+account list, <code class="language-plaintext highlighter-rouge">SAPA_STATE_DIR</code> for the numbers’ folders and the logs, and
+<code class="language-plaintext highlighter-rouge">SAPA_CACHE_DIR</code> for the cache. An empty or relative path is ignored. Set
+them before you link: Sapa does not move existing files, and an archive moved
+by hand cannot be opened, because its key in the keyring belongs to the folder
+it was made in. For a second set of numbers, change all three. Only one Sapa
+runs at a time, whatever its folders.</p>
+
+<p>Back up the archive if you need its history. WhatsApp sends only recent
+history to a new device, although Sapa can request some older messages from
+the phone. Clearing the media cache makes Sapa download attachments again.
+Each cached file’s name starts with a digest of its chat and message, so one
+message’s download never replaces another’s; a document’s own name follows it.
+A message deleted for everyone, or deleted for you, takes its downloaded file
+out of the media cache, unless another message uses the same file; a deleted
+for everyone message also keeps no copy of its original in the archive. Files
+in a download folder you chose stay.
+Expired attachments may still be available through the phone.
+If a downloaded file has gone when you try to open it, Sapa says so and its
+message offers the download again, without a restart.
+A download is reported as complete only after its local path is recorded in
+the archive. If that write fails, the attachment shows a failure instead;
+the downloaded file is kept in its destination.
+<strong>Settings &gt; Files &gt; Storage used</strong> shows how much space the account on screen
+has in its media cache, split into images, videos and GIFs, stickers, and other
+files. <strong>Clear…</strong> there deletes that account’s cached attachments after asking:
+its messages, its other caches, and the other accounts’ files stay, and so do
+files in a download folder you chose.
+<strong>Settings &gt; Files &gt; Change…</strong> sends new downloads to another folder, leaving
+earlier ones in place. New downloads use one fixed layout inside that folder:
+<code class="language-plaintext highlighter-rouge">&lt;account&gt;/&lt;chat name&gt;/file</code>, where the account folder is the account’s phone
+number, such as <code class="language-plaintext highlighter-rouge">+15550001111</code> (<code class="language-plaintext highlighter-rouge">Account 1</code> until the number is known). Chat
+names stay readable, with filesystem-unsafe characters replaced and long names
+shortened. When two chats of one account would share a folder, the first keeps
+it and the others become <code class="language-plaintext highlighter-rouge">Name (2)</code>, <code class="language-plaintext highlighter-rouge">Name (3)</code>, and so on; each chat keeps its
+folder. New downloads use the current name; existing files are not moved.
+The downloaded file itself goes there, without a second copy in the cache.
+If the destination is unavailable, downloads fall back to the account’s normal
+cache as before. This also applies when the folder cannot accept new files or
+publishing the downloaded file fails. Restarting removes unfinished downloads
+from that account’s chat folders, without following linked folders.
+If an account or chat folder is a symbolic link, new downloads use the cache
+instead.
+Documents keep the name they were sent with; a
+file already in the folder is never replaced, and the download becomes
+<code class="language-plaintext highlighter-rouge">name (1).pdf</code>, <code class="language-plaintext highlighter-rouge">name (2).pdf</code>, and so on. Characters a file system refuses
+become <code class="language-plaintext highlighter-rouge">_</code>.</p>
+
+<p>Files you save from a chat, and downloads into a folder you chose, are marked
+as downloaded from the internet, as a browser’s are: with the quarantine
+attribute on macOS and the Mark of the Web on Windows. The system can then warn
+before it opens a risky one, and Office opens a document in Protected View.
+The mark never names the chat, a number, or an address. Files in the cache are
+not marked, and Linux has no such mark.</p>
+
+<p>On macOS, settings, state, and the logs are in
+<code class="language-plaintext highlighter-rouge">~/Library/Application Support/me.paolino.sapa</code> and the caches in
+<code class="language-plaintext highlighter-rouge">~/Library/Caches/me.paolino.sapa</code>. On Windows, settings are in
+<code class="language-plaintext highlighter-rouge">%APPDATA%\paolino\sapa\config</code>, state and the logs in
+<code class="language-plaintext highlighter-rouge">%LOCALAPPDATA%\paolino\sapa\data</code>, and the caches in
+<code class="language-plaintext highlighter-rouge">%LOCALAPPDATA%\paolino\sapa\cache</code>.</p>
+
+<p>On first start, Sapa moves the corresponding <code class="language-plaintext highlighter-rouge">fastsapp</code> directories (or
+<code class="language-plaintext highlighter-rouge">fastwhatsapp</code> from earlier versions), including the session, archive, saved
+stickers, and the remembered window size and position. Existing Sapa
+directories are never overwritten.
+Quit FastsApp first; launching Sapa while it is running brings the existing
+window forward. A single-number setup from before 0.19 moves into
+<code class="language-plaintext highlighter-rouge">accounts/1/</code> on first start, keyring key included; if that cannot finish (a
+locked keyring, or a folder already in the way), Sapa stops without moving
+anything and says why in its log. If <code class="language-plaintext highlighter-rouge">accounts/1/</code> already holds a linked
+session, Sapa uses it and leaves any older files beside it alone; an older
+Sapa still installed can leave such files.</p>
+
+<p>On Linux and macOS, Sapa restricts its configuration, state, and cache
+directories to your user (<code class="language-plaintext highlighter-rouge">0700</code>) and stops at startup if it cannot. Windows
+uses the permissions inherited from your user profile.</p>
+
+<h2 id="archive-encryption">Archive encryption</h2>
+
+<p>The message archive is a SQLCipher database. Its key is a random 256-bit
+secret in the OS credential store: Secret Service on Linux (GNOME Keyring, or
+KeePassXC with Secret Service enabled), Keychain on macOS, or Windows
+Credential Manager. Back up both the archive and its keyring entry: copying
+only <code class="language-plaintext highlighter-rouge">archive.db</code> to another computer is not enough.</p>
+
+<p>If the keyring is locked or unavailable, unlock it and click <strong>Retry</strong>;
+Sapa keeps the archive intact and waits before connecting. It never saves
+a replacement plaintext archive.</p>
+
+<p>A missing key is different from a locked keyring. Restore the original
+credential store or profile location if you can. Deleting the archive or
+creating new credentials will not help: neither can decrypt the existing
+archive. If the key cannot come back, <strong>Start over…</strong> renames the unreadable
+archive to <code class="language-plaintext highlighter-rouge">archive-unreadable-&lt;date&gt;.db</code>, forgets the linked session, and
+shows the linking screen; linking again brings recent history back from your
+phone. Remove the old Sapa entry under <strong>Linked devices</strong> on the phone
+afterwards.</p>
+
+<p>Only the archive and its SQLite journal are encrypted. Session keys,
+downloaded media, profile pictures, stickers, and settings are ordinary files;
+use full-disk encryption for those, and for swap and backups. Keyring
+unlocking does not protect against software running as you while you are
+logged in.</p>
+
+<p>When asking for help, report the OS, the app version, whether the profile was
+moved or restored, and the error text with personal paths removed. Never
+attach the archive, keys, or full logs from older releases.</p>
+
+<h2 id="settings">Settings</h2>
+
+<p>Changes on the Settings page are saved to <code class="language-plaintext highlighter-rouge">settings.json</code> immediately. The
+search field at the top (<code class="language-plaintext highlighter-rouge">Ctrl+F</code>, Command+F on macOS) finds a setting by its
+name or description, in the interface language or in English.</p>
+
+<p><strong>Appearance</strong></p>
+
+<ul>
+  <li><strong>Theme</strong>: dark, light, follow the system, Messages, or a local JSON
+palette from the themes folder. See <a href="/sapa/themes/">Making a theme</a>.
+<strong>Messages</strong> follows the system’s light or dark appearance in macOS’s
+greys, with bubbles shaped, spaced and coloured as Messages on the Mac
+draws them (yours in iMessage blue, shading deeper down the window), the
+Mac’s system blue for buttons and highlights, a frosted header that
+messages scroll under, and photos without a bubble. Its sidebar and
+conversation show the desktop through the window where the platform
+offers a material: AppKit’s on macOS, Mica on Windows 11 22H2 and later,
+and Hyprland’s blur on Linux. Elsewhere, including other Linux desktops,
+where an unblurred desktop behind the sidebar would cost its text
+contrast, and in a window opened before choosing it on Windows or Linux,
+the window is opaque in the theme’s colours; it turns translucent from
+the next window. On macOS, changing between an opaque and translucent
+theme replaces the window while keeping the current chat and connection.</li>
+  <li><strong>Wallpaper</strong>: WhatsApp’s light and dark chat wallpaper colours, with or
+without doodles. With a picture of your own, a reopened window shows the
+colour until the picture loads, and keeps it if the file cannot be read.</li>
+  <li><strong>Zoom</strong>: interface scale, also <code class="language-plaintext highlighter-rouge">Ctrl+Plus</code>, <code class="language-plaintext highlighter-rouge">Ctrl+Minus</code> and <code class="language-plaintext highlighter-rouge">Ctrl+0</code>.</li>
+  <li><strong>Language</strong>: the interface language, or <strong>Auto</strong> to follow the system.
+Brazilian Portuguese, European Portuguese, German, Spanish, Italian, French,
+Russian, Ukrainian, Simplified Chinese, Traditional Chinese, Turkish,
+Indonesian, Javanese, Sundanese, Dutch, Polish, Czech, Arabic, and Hebrew are
+available; otherwise English. Auto picks Brazilian Portuguese for a Brazilian
+system and European Portuguese for any other Portuguese one.
+Message contents, names, and logs are never translated. In Arabic and
+Hebrew the interface is mirrored to read from the right: the chat list sits
+on the right, rows start with their picture on the right, and back arrows
+point right. Your messages sit on the left. The window’s own buttons stay in
+their corner.</li>
+  <li><strong>Custom title bar</strong> (Windows and Linux, off by default): Sapa draws
+its own title bar instead of the desktop’s. The window buttons sit in the
+top corner of whichever pane is there (the open chat’s header, the info
+panel, Settings, the Calls page, the call screen), on the left or the
+right as GNOME’s button layout says, or Windows’ three square buttons;
+the headers drag the window and a double-click maximizes or restores it,
+and the window’s edges resize it. Turning it on or off replaces the
+window at once, keeping the open chat and any call. It is off by default
+because some Intel graphics drivers draw a frameless window with a black
+band at the top, with clicks landing below where they are drawn. macOS
+always keeps its own traffic lights.</li>
+</ul>
+
+<p><strong>Chats</strong></p>
+
+<ul>
+  <li><strong>Enter sends</strong>: when off, Enter adds a line and <code class="language-plaintext highlighter-rouge">Ctrl+Enter</code> (Command+Enter
+on macOS) sends.</li>
+  <li><strong>Download files automatically</strong>: attachments up to 64 MiB download as they
+come into view. When off, click one to download it. Visible stickers still
+download automatically. Larger attachments download only when clicked.</li>
+  <li><strong>Fetch older history</strong>: off by default, and set for
+each number. When on, Sapa asks the phone for older messages without you
+scrolling: the open chat first, then pinned chats and the ten most recently
+active ones (never channels). It sends at most one request every five
+minutes, since each one wakes the phone, and only while no other history request is waiting. Each chat is
+asked for at most five pages each time Sapa runs, and a chat the phone
+does not answer goes to the back of the queue. Unanswered requests back off
+for that chat only; other chats keep the normal twenty-second gap. After
+three unanswered requests in a row, that chat’s background recovery pauses
+until one of those requests gets a late reply, or Sapa reconnects or
+restarts. This does not mark history complete or prevent manual requests.
+A short chat you open asks the phone once; if nothing comes, a link at its
+top asks again.
+A matched background reply resets that chat’s timeout count, even if late.
+Requests that cannot be sent still back off the whole account. Pages fetched
+this way go into the archive without moving the view. A chat the phone says
+has nothing older is not asked again. When off, Sapa does not ask the
+phone for older messages on its own: opening a chat stays quiet (an iPhone
+shows a “Finished syncing” notification for each request). It still asks
+when you scroll to the top of a chat, click <strong>Load older messages from your
+phone</strong> above an empty or short one, or choose <strong>Reload earlier messages</strong>.
+A poll you can see whose earlier votes are missing also asks for history
+with this off, but only once each time Sapa runs.</li>
+  <li><strong>Keep chats archived</strong>: on by default. When off, a new message, received or
+sent, brings an archived chat back to the list. Applies to all accounts here
+whose phone has not sent its own <strong>Keep chats archived</strong>; once a phone has,
+Sapa follows the phone for that account. It does not change the phone’s
+setting.</li>
+  <li><strong>Pause other media while recording or playing</strong>: pause music and videos in
+other apps while you record, or while a voice message, audio, or video plays
+with sound, and resume them afterwards. Linux and Windows only.</li>
+  <li><strong>Locked chats code</strong>: the local code that opens the <strong>Locked</strong> tab. It hides
+chats and adds no encryption beyond the encrypted message archive.</li>
+</ul>
+
+<p><strong>Notifications</strong></p>
+
+<ul>
+  <li><strong>Desktop notifications</strong>: for chats you are not looking at. New messages wait
+briefly (about one second) for read sync so chats you are actively reading on
+your phone do not ring here. Muted chats stay quiet. The bell beside each
+number in the account switcher turns the same setting off and on for that
+number without switching to it.</li>
+  <li><strong>Show message content in notifications</strong>: on by default. When off, every
+notification says only “New message” from Sapa, without the chat, the
+sender, the text, or a picture, as behind the app lock. A chat with a sound
+of its own still plays it, so people nearby who know the sound can tell who
+wrote; every other notification plays the message sound. Clicking one still
+opens the message. Applies to every account.</li>
+  <li><strong>Message sound</strong> and <strong>Mention sound</strong>: Pidgin’s sounds, the system sound,
+none, or an audio file. On macOS, Pidgin’s sounds and the system sound play
+with the notification, so Do Not Disturb, Focus, and the notification
+settings for Sapa silence them; an audio file of your own plays
+regardless. Sapa keeps its own copy of a chosen audio file (WAV, MP3 or
+Ogg Vorbis, up to 10 MB), so moving or deleting the original keeps the
+sound; a chat’s own sound is copied the same way. Copies no setting uses any
+more are deleted the next time Sapa starts.</li>
+  <li><strong>Play sounds for group messages</strong>: when off, only mentions and replies to
+you make a sound in groups.</li>
+  <li><strong>Limit repeat notifications</strong>: off by default. Choose <strong>Direct messages</strong>,
+<strong>Groups</strong>, or <strong>Direct messages and groups</strong>. A limited chat sends one
+notification (and its sound), then stays quiet for 10 minutes. Reading the
+chat, here or on another device, starts over. In groups, a mention of you or a reply to you always
+notifies. Settings for this account. Even when it is off, messages that
+arrive within 5 seconds of a notification in the same chat make no new
+notification or sound.</li>
+</ul>
+
+<p><strong>Audio and video</strong></p>
+
+<ul>
+  <li><strong>Microphone</strong>: what voice messages record from and calls send. <strong>System
+default</strong> follows the system’s own default microphone as it changes.
+From an audio interface with more than two input channels, the first two
+are recorded: connect the microphone to input 1 or 2.</li>
+  <li><strong>Speaker</strong>: what voice messages, videos, calls, their ringing, and the
+notification sounds Sapa plays itself play through (the system sound,
+and on macOS every sound that plays with a notification, follow the
+system). The change waits until nothing plays: a sound already playing,
+or a video left paused, keeps the previous speaker until it ends or is
+closed, and the sounds after it use the new one. The next call starts on it.</li>
+  <li><strong>Camera</strong>: what video calls send. <strong>First camera</strong> is the first camera the
+machine reports, since cameras have no system default.</li>
+</ul>
+
+<p>Each is kept in <code class="language-plaintext highlighter-rouge">settings.json</code> by the system’s own id for the device, which
+is what finds it again, so a renamed device keeps its place, together with the
+name it was listed under. One that is unplugged stays picked and is shown by
+that name as not connected (a choice saved by an older version shows its id
+until the device is seen again, and a device seen under a new name takes it);
+until it comes back the default stands in for it, and a call says so, by name.
+The menus on the arrows of the call screen’s mute, camera and speaker buttons
+change only the call that is running, and the speaker button silences that
+call here without changing anything saved. The lists are read again each time
+Settings opens.</p>
+
+<p><strong>Privacy</strong></p>
+
+<ul>
+  <li><strong>Send read receipts</strong>: the blue ticks others see, subject to the account
+setting below. When account read receipts are off, read ticks are also hidden
+on outgoing direct messages in the conversation, chat list, and Message info,
+as on the phone. Group receipts and voice-message played receipts are
+unaffected. With account read receipts off, reading a direct message still
+tells your own devices, so your phone stops counting it as unread; the sender
+is not told.
+The chat Sapa reopens when it starts stays unread until you press a key,
+click, or scroll in the window, so starting Sapa never sends receipts by
+itself. Unlocking the app lock does not count.</li>
+  <li><strong>Show when you are typing</strong>: send typing and recording state.</li>
+  <li><strong>Last seen</strong>, <strong>Online</strong>, <strong>Profile photo</strong>, <strong>About</strong>, <strong>Groups</strong>, <strong>Read
+receipts</strong>, <strong>Calls</strong>: your WhatsApp account privacy, stored on WhatsApp’s
+servers and shared with your phone. They can be changed while connected.</li>
+  <li><strong>Blocked contacts</strong>: view your WhatsApp account’s blocked contacts and unblock
+them, including people without a local chat. Changes require a connection.</li>
+  <li><strong>App lock</strong>: hide Sapa behind a password. See <a href="#app-lock">App lock</a>.</li>
+</ul>
+
+<p><strong>System</strong></p>
+
+<ul>
+  <li><strong>Keep running when the window closes</strong> (Linux and Windows): keep Sapa
+linked in the tray. With this off Sapa has no tray icon; an icon already
+there leaves at the next start.</li>
+  <li><strong>Tray icon</strong> (Linux and Windows): <strong>Colour</strong>, the default, or <strong>White</strong> or
+<strong>Black</strong> to match your panel or taskbar. The macOS menu bar draws its icon
+black or white to match itself, so there is nothing to choose there.</li>
+  <li><strong>Show in the menu bar</strong> (macOS): the menu bar icon. Closing the window
+always keeps Sapa running in the Dock, which reopens it; <strong>Quit</strong>
+(Command+Q) quits. With this off Sapa has no menu bar icon; an icon
+already there leaves at the next start, and <strong>Start at login</strong> opens the
+window, since the Dock cannot bring back a window that was never made.</li>
+  <li><strong>Start at login</strong>: start in the tray without a window, where the platform
+supports it. If the desktop’s tray is not up yet, Sapa waits up to 30
+seconds for it, then opens the window, since a desktop without a tray could
+not bring it back. On macOS this is a login item under System Settings &gt;
+General &gt; Login Items, which macOS may ask you to allow there; inside a
+Flatpak the desktop’s background portal asks first.</li>
+  <li><strong>Check for updates</strong>: ask GitHub once a day whether a newer release exists.</li>
+  <li><strong>Check for updates now</strong>: <strong>Check now</strong> asks at once, even with automatic
+checks off, and the line beside it shows the result.</li>
+  <li><strong>Download updates automatically</strong>: download and verify a new release in the
+background; restarting stays your choice. Package managers and Flatpak update
+Sapa themselves.</li>
+  <li><strong>Proxy</strong>: for the WhatsApp connection, media, profile pictures, GIF search,
+Signal sticker imports, link previews for the messages you write, and update
+checks. It accepts <code class="language-plaintext highlighter-rouge">socks5h://host:port</code> (the proxy resolves names, as Tor
+expects), <code class="language-plaintext highlighter-rouge">socks5://host:port</code>, and <code class="language-plaintext highlighter-rouge">http://host:port</code>, each with an optional
+<code class="language-plaintext highlighter-rouge">user:password@</code>; a bare <code class="language-plaintext highlighter-rouge">host:port</code> is an HTTP proxy. Changing it reconnects
+at once. Empty uses <code class="language-plaintext highlighter-rouge">ALL_PROXY</code> or <code class="language-plaintext highlighter-rouge">HTTPS_PROXY</code> from the environment and
+honors <code class="language-plaintext highlighter-rouge">NO_PROXY</code>. Downloads are refused, never sent directly, through an
+address they cannot use, such as one whose password is not valid text. A
+saved value that is not a proxy address at all is ignored. A call’s
+signaling goes through the proxy, but its audio and video do not: they
+travel over UDP straight to WhatsApp’s call relays, which see this
+computer’s address. Sapa remembers approval for the
+current proxy’s protocol, host, and port. Changing any of those makes
+Sapa ask again. Changing only the username or password keeps approval.
+On a ringing call, <strong>Accept</strong> opens the warning when the proxy still needs
+approval. Choose <strong>Answer anyway</strong> to answer or <strong>Decline</strong> to reject the
+call. If the proxy is already approved, <strong>Accept</strong> answers immediately.
+For a call link, the join confirmation includes the warning when the
+proxy needs approval.</li>
+  <li><strong>Company certificate authorities</strong>: Sapa trusts the certificate roots built
+into it, not the system’s. On a network that re-signs TLS with its own
+authority, the connection fails with “TLS failure”. Start Sapa with
+<code class="language-plaintext highlighter-rouge">SAPA_CA_BUNDLE</code> set to a PEM file, such as
+<code class="language-plaintext highlighter-rouge">/etc/ssl/certs/ca-certificates.crt</code> on Debian and Ubuntu, and its
+certificates replace the built-in roots for the WhatsApp connection, linking,
+media, profile pictures and GIFs, with or without a proxy. A file that cannot
+be read or holds no usable certificate leaves the built-in roots in use.
+Signal sticker imports keep their pinned authority, and link previews and
+update checks do not use <code class="language-plaintext highlighter-rouge">SAPA_CA_BUNDLE</code>.</li>
+  <li><strong>GIPHY API key</strong>: for GIF search, unless the build includes one. Set
+<code class="language-plaintext highlighter-rouge">SAPA_GIPHY_KEY</code> at compile time to include a default key. The earlier
+<code class="language-plaintext highlighter-rouge">FASTSAPP_GIPHY_KEY</code> remains a fallback for existing builds.</li>
+</ul>
+
+<p><strong>Account</strong> edits your WhatsApp name, About, and picture, and unlinks this
+computer. <strong>Files</strong> shows the archive, the downloads folder (which you can
+change; earlier downloads stay where they are), and this run’s log.</p>
+
+<p>Some choices are made where they are used and remembered in <code class="language-plaintext highlighter-rouge">settings.json</code>:
+the shortcut hints bar under the composer (its × hides it, and <strong>Show shortcut
+hints under the message box</strong> in the Keyboard shortcuts dialog brings it back),
+<strong>Also save to your phone’s contacts</strong> where you add or rename a contact, voice
+playback speed, and the chat list and search pane widths.</p>
+
+<p>Sapa also remembers the window’s size, position, and maximized state in
+<code class="language-plaintext highlighter-rouge">settings.json</code>, including when reopening from the tray or a notification. The
+window opens at the same size whatever the interface’s zoom. On Wayland the
+compositor controls placement, so Sapa keeps the size without choosing the
+position.</p>
+
+<p>Labels always get a chip each, in a row under the filter chips, once a label
+exists. They are kept in the message archive, next to your chats, and never
+leave this computer. Sender pictures appear in groups only, and names from your
+address book come before public profile names. Hiding the chat list (<code class="language-plaintext highlighter-rouge">Ctrl+B</code>)
+collapses it to a column of avatars with unread badges.</p>
+
+<p>Settings from earlier versions that no longer exist are ignored and dropped
+the next time settings are saved. The two earlier media pause switches become
+the one above: it stays on only if both were on.</p>
+
+<h2 id="app-lock">App lock</h2>
+
+<p>Like WhatsApp Web’s screen lock, <strong>Settings &gt; Privacy &gt; App lock</strong> hides
+Sapa behind a password of at least six characters. Sapa then starts
+locked and locks again after 1 minute, 15 minutes (the default), or 1 hour
+without input, a choice under <strong>Lock after</strong>; time hidden in the tray counts.
+<strong>Lock Sapa</strong> in the tray menu and <code class="language-plaintext highlighter-rouge">Ctrl+Shift+L</code> lock it at once.</p>
+
+<p>While locked, the window shows only the lock screen. Messages keep arriving
+but stay unread, and notifications say only “New message”, without the chat,
+sender, text, or picture, and play only the message sound, never a chat’s own.
+Clicking one opens the message after you unlock.
+Voice messages and videos stop, and a recording in progress is discarded.</p>
+
+<p>Wrong passwords make the next try wait, up to half a minute. <strong>Forgot
+password? Unlink this computer</strong> is the only way back in without it: it
+unlinks this computer and deletes the chats stored here. The app lock turns
+off once no account is left here, also when you unlink from your phone. If the
+message archive of an account does not open, Sapa cannot delete its chats:
+the app lock stays on and the lock screen says so. Unlock the keyring if it is
+locked, or restore the original one if the archive’s key is missing, as described
+under <a href="#archive-encryption">Archive encryption</a>. Then quit Sapa, start it
+again, and unlink. Closing the window can leave it running, and <strong>Start over…</strong>
+is there only while Sapa is unlocked.</p>
+
+<p>The app lock keeps people using this computer out of your chats; it encrypts
+nothing beyond the archive, and someone who can edit your files can remove it
+from <code class="language-plaintext highlighter-rouge">settings.json</code>, which keeps only a salted PBKDF2 verifier of the
+password. It is independent of the locked-chats code: unlocking one never
+opens the other.</p>
+
+<h2 id="updates">Updates</h2>
+
+<p>With <strong>Check for updates</strong> on, Sapa asks GitHub once a day for a newer
+release. <strong>Update</strong> in the banner downloads and verifies it, and <strong>Restart to
+update</strong> installs it when convenient. Downloads are checked against the
+release’s SHA-256 checksums, whose manifest must carry a valid Ed25519
+publisher signature; a missing or invalid signature stops the update. The
+updater keeps a backup and restores it if the new version cannot start.
+When an update fails, the dialog shows the error in at most four lines; a
+server that answers with an error page instead of a release shows as “The
+update server answered with an error page. Try again later.”
+Release builds also carry GitHub provenance attestations
+(<code class="language-plaintext highlighter-rouge">gh attestation verify FILE -R crmne/zapfast</code>).</p>
+
+<p>The in-app updater handles portable downloads (keep <code class="language-plaintext highlighter-rouge">sapa-portable.txt</code>
+beside the executable), the Windows installer, and the macOS app in
+Applications. AUR, DEB, RPM, Flatpak, Nix, Cargo, and Homebrew installations
+update through their package manager; an AppImage is replaced by downloading
+the new one, or by an updater such as AppImageUpdate.</p>
+
+<h2 id="the-log">The log</h2>
+
+<p>Each run starts <code class="language-plaintext highlighter-rouge">sapa.log</code> afresh and records warnings and errors, never
+message contents, phone numbers, or keys. Include the end of this file when
+reporting an issue. <strong>Settings &gt; Files &gt; Log &gt; Open</strong> shows it. The run before
+is kept beside it as <code class="language-plaintext highlighter-rouge">sapa.previous.log</code>: if Sapa froze and you had to
+restart it, that file holds what happened.</p>
+
+<p>During a call the log also records the call’s numbers every few seconds: the
+video rate, loss and keyframes in each direction, and the audio devices’
+health. They are counts and sizes only.</p>
+
+<h3 id="saving-a-calls-video-for-diagnosis">Saving a call’s video for diagnosis</h3>
+
+<p>To work on a video call’s picture quality, start Sapa with
+<code class="language-plaintext highlighter-rouge">SAPA_CALL_VIDEO_DUMP</code> set to a folder. Each video call then writes the
+video it sends and the video it receives there, as raw H.264
+(<code class="language-plaintext highlighter-rouge">&lt;time&gt;-&lt;call&gt;-sent.h264</code> and <code class="language-plaintext highlighter-rouge">-received.h264</code>), which <code class="language-plaintext highlighter-rouge">ffmpeg</code> and media
+players read. Nothing is written without the variable. The files are the
+picture of both people on the call, so only set it for a call whose other side
+agreed, and delete the files when you are done.</p>
+
+<h3 id="saving-a-calls-audio-for-diagnosis">Saving a call’s audio for diagnosis</h3>
+
+<p>To work on echo cancellation, start Sapa with <code class="language-plaintext highlighter-rouge">SAPA_CALL_AUDIO_DUMP</code> set
+to a folder. Each call’s microphone stream then writes four files there,
+<code class="language-plaintext highlighter-rouge">&lt;time&gt;-&lt;stream&gt;-reference.wav</code> (the other side’s voice as your speaker played
+it), <code class="language-plaintext highlighter-rouge">-microphone.wav</code> (your microphone before any processing), <code class="language-plaintext highlighter-rouge">-output.wav</code>
+(what was sent after echo cancellation, noise suppression and level control),
+all mono 16 kHz, and <code class="language-plaintext highlighter-rouge">-order.csv</code>, which lets a developer replay the recording
+through the echo canceller exactly as the call ran it
+(<code class="language-plaintext highlighter-rouge">cargo run --release --example aec_replay -- &lt;folder&gt;/&lt;time&gt;-&lt;stream&gt;-reference.wav</code>,
+with the options listed at the top of <code class="language-plaintext highlighter-rouge">examples/aec_replay.rs</code>).
+Nothing is written without the variable. The files are both people’s voices,
+so only set it for a call whose other side agreed, and delete the files when
+you are done.</p>
+
+<h2 id="chat-exports">Chat exports</h2>
+
+<p>Choose <strong>Export chat…</strong> from a conversation’s menu to save all of its locally
+stored messages as a UTF-8 text file. <strong>Include downloaded attachments (ZIP)</strong>
+adds the existing files and <code class="language-plaintext highlighter-rouge">_chat.txt</code> to one ZIP. The text uses UTC timestamps
+and preserves multiline messages and captions. Missing attachments are listed as
+unavailable; this never downloads files or requests older history from the phone.</p>
+
+<p>Exports are unencrypted. Locked chats cannot be exported. Cancel stops the job;
+locking the app, clearing/deleting the chat or unlinking the account also cancels
+it. A cancelled or failed export removes its partial files and preserves an
+existing destination. Completed exports remain where you chose to save them.</p>
+
+  </div>
+</main>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <footer class="VPDocFooter">
+    
+      <div class="edit-info">
+        
+          <div class="edit-link">
+            <a class="VPLink link vp-external-link-icon no-icon edit-link-button" href="https://github.com/adisaputra10/sapa/edit/main/docs/_reference/settings-and-files.md" target="_blank" rel="noreferrer">
+              <span class="vpi-square-pen edit-link-icon"></span>
+              Edit this page on GitHub
+            </a>
+          </div>
+        
+        
+          <div class="last-updated">
+            <p class="VPLastUpdated">Last updated: <time datetime="2027-01-01T00:55:13+01:00" lang="en-US">2026-12-31 23:55</time></p>
+          </div>
+        
+      </div>
+    
+
+    
+      <nav class="prev-next" aria-labelledby="doc-footer-aria-label">
+        <span class="visually-hidden" id="doc-footer-aria-label">Pager</span>
+
+        <div class="pager">
+          
+        </div>
+
+        <div class="pager">
+          
+            <a class="VPLink link pager-link next" href="/sapa/how-it-links/" data-turbo-frame="vp-content-frame" data-turbo-action="advance">
+              <span class="desc">Next page</span>
+              <span class="title">How it links</span>
+            </a>
+          
+        </div>
+      </nav>
+    
+
+    
+  </footer>
+
+
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </turbo-frame>
+          
+        </div>
+
+        
+        
+        
+
+        
+        
+
+        
+
+        
+      </div>
+    </div>
+  </body>
+</html>
