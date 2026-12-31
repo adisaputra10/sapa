@@ -1,5 +1,7 @@
 name: Docs
 
+# Publishes to https://adisaputra10.github.io/sapa/ (the repository's Pages
+# source must be GitHub Actions).
 # The stable site at / is built from the newest release tag and /next/
 # from main (jekyll_vitepress.versions in docs/_config.yml), so a release
 # tag deploys too. Path filters do not apply to tag pushes.
