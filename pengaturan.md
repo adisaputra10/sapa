@@ -36,25 +36,24 @@ menambah enkripsi.
 
 ## Lokasi berkas
 
-Di Windows:
+| Isi | Windows | Linux |
+| --- | --- | --- |
+| Pengaturan dan daftar akun | `%APPDATA%\paolino\sapa\config` | `~/.config/sapa` |
+| Arsip pesan, kunci sesi, stiker, dan log | `%LOCALAPPDATA%\paolino\sapa\data` | `~/.local/state/sapa` |
+| Lampiran dan foto profil | `%LOCALAPPDATA%\paolino\sapa\cache` | `~/.cache/sapa` |
 
-| Isi | Lokasi |
-| --- | --- |
-| Pengaturan dan daftar akun | `%APPDATA%\paolino\sapa\config` |
-| Arsip pesan, kunci sesi, stiker, dan log | `%LOCALAPPDATA%\paolino\sapa\data` |
-| Lampiran dan foto profil | `%LOCALAPPDATA%\paolino\sapa\cache` |
-
-Setiap nomor punya foldernya sendiri di `accounts\<id>`. Folder cache aman dihapus;
+Setiap nomor punya foldernya sendiri di `accounts/<id>`. Folder cache aman dihapus;
 lampiran yang masih tersedia akan diunduh lagi. Jangan menghapus folder data kalau
 riwayat chat di dalamnya masih Anda perlukan.
 
 ## Enkripsi arsip
 
-Arsip pesan dienkripsi dengan kunci acak yang disimpan di Windows Credential Manager.
+Arsip pesan dienkripsi dengan kunci acak yang disimpan di Windows Credential
+Manager, atau di Secret Service (misalnya GNOME Keyring) pada Linux.
 Arsip yang disalin ke komputer lain tidak bisa dibuka tanpa kunci itu.
 
 Lampiran, foto profil, stiker, dan pengaturan adalah berkas biasa yang tidak
-dienkripsi Sapa. Gunakan enkripsi disk seperti BitLocker untuk melindunginya.
+dienkripsi Sapa. Gunakan enkripsi disk seperti BitLocker atau LUKS untuk melindunginya.
 
 ## Log
 

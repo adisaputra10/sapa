@@ -50,7 +50,7 @@
     
 
     
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://adisaputra10.github.io/sapa/#identity","name":"adisaputra10","url":"https://github.com/adisaputra10","logo":{"@type":"ImageObject","url":"https://adisaputra10.github.io/sapa/assets/images/logo.svg"},"sameAs":["https://github.com/adisaputra10/sapa"]},{"@type":"WebSite","@id":"https://adisaputra10.github.io/sapa/#website","url":"https://adisaputra10.github.io/sapa/","name":"Sapa","description":"Aplikasi WhatsApp yang ringan dan cepat untuk Windows.","inLanguage":"id","publisher":{"@id":"https://adisaputra10.github.io/sapa/#identity"}},{"@type":"ImageObject","@id":"https://adisaputra10.github.io/sapa/screenshot.png#primaryimage","url":"https://adisaputra10.github.io/sapa/screenshot.png","contentUrl":"https://adisaputra10.github.io/sapa/screenshot.png","caption":"Memakai Sapa"},{"@type":"BreadcrumbList","@id":"https://adisaputra10.github.io/sapa/panduan/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Sapa","item":"https://adisaputra10.github.io/sapa/"},{"@type":"ListItem","position":2,"name":"Memakai Sapa","item":"https://adisaputra10.github.io/sapa/panduan/"}]},{"@type":"WebPage","@id":"https://adisaputra10.github.io/sapa/panduan/#webpage","url":"https://adisaputra10.github.io/sapa/panduan/","name":"Memakai Sapa","description":"Menulis pesan, mengirim berkas, menelepon, mengatur chat, dan notifikasi di Sapa.","isPartOf":{"@id":"https://adisaputra10.github.io/sapa/#website"},"inLanguage":"id","primaryImageOfPage":{"@id":"https://adisaputra10.github.io/sapa/screenshot.png#primaryimage"},"breadcrumb":{"@id":"https://adisaputra10.github.io/sapa/panduan/#breadcrumb"},"mainEntity":{"@id":"https://adisaputra10.github.io/sapa/panduan/#article"}},{"@type":"TechArticle","@id":"https://adisaputra10.github.io/sapa/panduan/#article","mainEntityOfPage":{"@id":"https://adisaputra10.github.io/sapa/panduan/#webpage"},"isPartOf":{"@id":"https://adisaputra10.github.io/sapa/#website"},"headline":"Memakai Sapa","description":"Menulis pesan, mengirim berkas, menelepon, mengatur chat, dan notifikasi di Sapa.","inLanguage":"id","image":{"@id":"https://adisaputra10.github.io/sapa/screenshot.png#primaryimage"},"publisher":{"@id":"https://adisaputra10.github.io/sapa/#identity"}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://adisaputra10.github.io/sapa/#identity","name":"adisaputra10","url":"https://github.com/adisaputra10","logo":{"@type":"ImageObject","url":"https://adisaputra10.github.io/sapa/assets/images/logo.svg"},"sameAs":["https://github.com/adisaputra10/sapa"]},{"@type":"WebSite","@id":"https://adisaputra10.github.io/sapa/#website","url":"https://adisaputra10.github.io/sapa/","name":"Sapa","description":"Aplikasi WhatsApp yang ringan dan cepat untuk Windows dan Linux.","inLanguage":"id","publisher":{"@id":"https://adisaputra10.github.io/sapa/#identity"}},{"@type":"ImageObject","@id":"https://adisaputra10.github.io/sapa/screenshot.png#primaryimage","url":"https://adisaputra10.github.io/sapa/screenshot.png","contentUrl":"https://adisaputra10.github.io/sapa/screenshot.png","caption":"Memakai Sapa"},{"@type":"BreadcrumbList","@id":"https://adisaputra10.github.io/sapa/panduan/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Sapa","item":"https://adisaputra10.github.io/sapa/"},{"@type":"ListItem","position":2,"name":"Memakai Sapa","item":"https://adisaputra10.github.io/sapa/panduan/"}]},{"@type":"WebPage","@id":"https://adisaputra10.github.io/sapa/panduan/#webpage","url":"https://adisaputra10.github.io/sapa/panduan/","name":"Memakai Sapa","description":"Menulis pesan, mengirim berkas, menelepon, mengatur chat, dan notifikasi di Sapa.","isPartOf":{"@id":"https://adisaputra10.github.io/sapa/#website"},"inLanguage":"id","primaryImageOfPage":{"@id":"https://adisaputra10.github.io/sapa/screenshot.png#primaryimage"},"breadcrumb":{"@id":"https://adisaputra10.github.io/sapa/panduan/#breadcrumb"},"mainEntity":{"@id":"https://adisaputra10.github.io/sapa/panduan/#article"}},{"@type":"TechArticle","@id":"https://adisaputra10.github.io/sapa/panduan/#article","mainEntityOfPage":{"@id":"https://adisaputra10.github.io/sapa/panduan/#webpage"},"isPartOf":{"@id":"https://adisaputra10.github.io/sapa/#website"},"headline":"Memakai Sapa","description":"Menulis pesan, mengirim berkas, menelepon, mengatur chat, dan notifikasi di Sapa.","inLanguage":"id","image":{"@id":"https://adisaputra10.github.io/sapa/screenshot.png#primaryimage"},"publisher":{"@id":"https://adisaputra10.github.io/sapa/#identity"}}]}</script>
   
 
 
@@ -1134,8 +1134,12 @@ dan chat terkunci tidak bisa diekspor.
 ## Notifikasi dan ikon tray
 
 Menutup jendela tidak menghentikan Sapa: aplikasi tetap berjalan di area notifikasi
-Windows. Klik ikonnya untuk membuka jendela lagi. Untuk benar-benar keluar, klik kanan
+(tray). Klik ikonnya untuk membuka jendela lagi. Untuk benar-benar keluar, klik kanan
 ikon itu dan pilih keluar, atau tekan `Ctrl+Q`.
+
+Di Linux, ini hanya berlaku kalau desktop Anda menampilkan ikon tray. GNOME
+membutuhkan ekstensi seperti AppIndicator; tanpa itu, menutup jendela akan mengakhiri
+Sapa.
 
 Klik notifikasi untuk membuka pesannya. Agar isi pesan tidak tampil di layar, matikan
 **Tampilkan isi pesan di notifikasi** di Pengaturan. Untuk chat yang terlalu ramai,
@@ -1240,8 +1244,12 @@ dan chat terkunci tidak bisa diekspor.</p>
 <h2 id="notifikasi-dan-ikon-tray">Notifikasi dan ikon tray</h2>
 
 <p>Menutup jendela tidak menghentikan Sapa: aplikasi tetap berjalan di area notifikasi
-Windows. Klik ikonnya untuk membuka jendela lagi. Untuk benar-benar keluar, klik kanan
+(tray). Klik ikonnya untuk membuka jendela lagi. Untuk benar-benar keluar, klik kanan
 ikon itu dan pilih keluar, atau tekan <code class="language-plaintext highlighter-rouge">Ctrl+Q</code>.</p>
+
+<p>Di Linux, ini hanya berlaku kalau desktop Anda menampilkan ikon tray. GNOME
+membutuhkan ekstensi seperti AppIndicator; tanpa itu, menutup jendela akan mengakhiri
+Sapa.</p>
 
 <p>Klik notifikasi untuk membuka pesannya. Agar isi pesan tidak tampil di layar, matikan
 <strong>Tampilkan isi pesan di notifikasi</strong> di Pengaturan. Untuk chat yang terlalu ramai,

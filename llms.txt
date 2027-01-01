@@ -10,17 +10,17 @@ Berisi cara mengunduh, memasang, menautkan HP, dan memakai Sapa.
 
 ## Overview
 
-- [Sapa: aplikasi WhatsApp native untuk Windows](https://adisaputra10.github.io/sapa/): Aplikasi WhatsApp gratis dan open source untuk Windows, tanpa mesin browser di dalamnya. Chat, panggilan, pesan suara, dan beberapa nomor.
+- [Sapa: aplikasi WhatsApp native untuk Windows dan Linux](https://adisaputra10.github.io/sapa/): Aplikasi WhatsApp gratis dan open source untuk Windows dan Linux, tanpa mesin browser di dalamnya. Chat, panggilan, pesan suara, dan beberapa nomor.
 
 ## Panduan
 
 - [Apa itu Sapa?](https://adisaputra10.github.io/sapa/tentang/): Apa yang bisa dilakukan Sapa, apa yang belum bisa, dan risikonya untuk akun Anda.
-- [Unduh Sapa untuk Windows](https://adisaputra10.github.io/sapa/unduh/): Unduh Sapa untuk Windows, lengkap dengan cara memasang, memperbarui, dan menghapusnya.
+- [Unduh Sapa untuk Windows dan Linux](https://adisaputra10.github.io/sapa/unduh/): Unduh Sapa untuk Windows dan Linux, lengkap dengan cara memasang, memperbarui, dan menghapusnya.
 - [Mulai memakai Sapa](https://adisaputra10.github.io/sapa/mulai/): Tautkan HP Anda ke Sapa dan muat riwayat chat.
 - [Memakai Sapa](https://adisaputra10.github.io/sapa/panduan/): Menulis pesan, mengirim berkas, menelepon, mengatur chat, dan notifikasi di Sapa.
 
 ## Referensi
 
-- [Pengaturan dan berkas](https://adisaputra10.github.io/sapa/pengaturan/): Pengaturan utama Sapa, lokasi berkasnya di Windows, enkripsi arsip, dan kunci aplikasi.
+- [Pengaturan dan berkas](https://adisaputra10.github.io/sapa/pengaturan/): Pengaturan utama Sapa, lokasi berkasnya, enkripsi arsip, dan kunci aplikasi.
 - [Privasi](https://adisaputra10.github.io/sapa/privasi/): Apa yang disimpan Sapa, server mana yang dihubungi, dan cara menghapus semuanya.
 - [Membuat tema](https://adisaputra10.github.io/sapa/tema/): Tulis berkas JSON kecil untuk mewarnai Sapa sesuai selera.
