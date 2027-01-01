@@ -10,11 +10,11 @@ Canonical URL: https://adisaputra10.github.io/sapa/
 
 Sapa adalah aplikasi desktop tanpa browser di dalamnya. Tautkan HP Anda, dan semua chat tersedia di komputer.
 
-[Unduh untuk Windows (30 MB)](/sapa/files/sapa-v0.23.0-x86_64-pc-windows-msvc-setup.exe) [Unduh untuk Linux](/sapa/unduh/#linux)
+[Unduh untuk Windows (30 MB)](/sapa/files/sapa-v0.23.1-x86_64-pc-windows-msvc-setup.exe) [Unduh untuk Linux](/sapa/unduh/#linux)
 
 [Cara memasang dan pilihan unduhan lain](/sapa/unduh/)
 
-Versi 0.23.0, Windows dan Linux 64-bit. Gratis dan open source.
+Versi 0.23.1, Windows dan Linux 64-bit. Gratis dan open source.
 
 Sapa dalam mode gelap dengan chat contoh: PDF, dua pesan suara, balasan, dan pratinjau tautan Chat contoh yang sama dalam mode terang
 
@@ -186,15 +186,15 @@ WhatsApp LLC atau Meta.
 
 Canonical URL: https://adisaputra10.github.io/sapa/unduh/
 
-Versi saat ini: **0.23.0**, untuk Windows dan Linux 64-bit (prosesor Intel atau AMD).
+Versi saat ini: **0.23.1**, untuk Windows dan Linux 64-bit (prosesor Intel atau AMD).
 
 ## Windows
 
 | Berkas | Ukuran | Cocok untuk |
 | --- | --- | --- |
-| [**Installer .exe**](/sapa/files/sapa-v0.23.0-x86_64-pc-windows-msvc-setup.exe) | 30 MB | Kebanyakan orang |
-| [Installer .msi](/sapa/files/sapa-v0.23.0-x86_64-pc-windows-msvc.msi) | 33 MB | Pemasangan lewat kebijakan kantor |
-| [Portable .zip](/sapa/files/sapa-v0.23.0-x86_64-pc-windows-msvc-portable.zip) | 38 MB | Dipakai tanpa dipasang |
+| [**Installer .exe**](/sapa/files/sapa-v0.23.1-x86_64-pc-windows-msvc-setup.exe) | 30 MB | Kebanyakan orang |
+| [Installer .msi](/sapa/files/sapa-v0.23.1-x86_64-pc-windows-msvc.msi) | 33 MB | Pemasangan lewat kebijakan kantor |
+| [Portable .zip](/sapa/files/sapa-v0.23.1-x86_64-pc-windows-msvc-portable.zip) | 38 MB | Dipakai tanpa dipasang |
 
 Pilih satu saja. Jangan memasang `.exe` dan `.msi` sekaligus.
 
@@ -225,8 +225,8 @@ tetap disimpan di profil Windows Anda, bukan di folder ini. Lihat
 
 | Berkas | Ukuran | Cocok untuk |
 | --- | --- | --- |
-| [**Paket .deb**](/sapa/files/sapa_0.23.0_amd64.deb) | 34 MB | Debian 12 ke atas, Ubuntu 24.04 ke atas, dan turunannya |
-| [Arsip .tar.gz](/sapa/files/sapa-v0.23.0-x86_64-unknown-linux-gnu.tar.gz) | 44 MB | Distro lain, seperti Fedora dan Arch |
+| [**Paket .deb**](/sapa/files/sapa_0.23.1_amd64.deb) | 34 MB | Debian 12 ke atas, Ubuntu 24.04 ke atas, dan turunannya |
+| [Arsip .tar.gz](/sapa/files/sapa-v0.23.1-x86_64-unknown-linux-gnu.tar.gz) | 44 MB | Distro lain, seperti Fedora dan Arch |
 
 Ubuntu 22.04 tidak didukung, karena PipeWire-nya terlalu lama.
 
@@ -235,7 +235,7 @@ Ubuntu 22.04 tidak didukung, karena PipeWire-nya terlalu lama.
 Buka terminal di folder unduhan dan jalankan:
 
 ```sh
-sudo apt install ./sapa_0.23.0_amd64.deb
+sudo apt install ./sapa_0.23.1_amd64.deb
 ```
 
 Setelah itu buka **Sapa** dari menu aplikasi, lalu
@@ -247,8 +247,8 @@ Cara ini tidak membutuhkan `sudo`. Sapa dipasang di `~/.local` untuk pengguna An
 saja:
 
 ```sh
-tar xzf sapa-v0.23.0-x86_64-unknown-linux-gnu.tar.gz
-cd sapa-v0.23.0-x86_64-unknown-linux-gnu
+tar xzf sapa-v0.23.1-x86_64-unknown-linux-gnu.tar.gz
+cd sapa-v0.23.1-x86_64-unknown-linux-gnu
 ./packaging/install-user.sh ./sapa
 ```
 
@@ -275,7 +275,7 @@ Untuk memastikan unduhan tidak rusak atau diubah, buka PowerShell di folder
 unduhan dan jalankan:
 
 ```powershell
-Get-FileHash .\sapa-v0.23.0-x86_64-pc-windows-msvc-setup.exe
+Get-FileHash .\sapa-v0.23.1-x86_64-pc-windows-msvc-setup.exe
 ```
 
 Di Linux:
@@ -288,11 +288,11 @@ Cocokkan hasilnya dengan SHA-256 berikut:
 
 | Berkas | SHA-256 |
 | --- | --- |
-| Installer .exe | `4307115dcdf476047658cda05cc2f130a62cab39069e988c6295419b4013c480` |
-| Installer .msi | `fafe70bc0815532af0b2b283ce1d3096e58012c62b47aaf74dbef47c745f725c` |
-| Portable .zip | `fe69abe160cf9db55e5594480a5beacf2703102d0d31bc7329faf5af2bca9005` |
-| Paket .deb | `7a8027769ff5f635255697f1e7822a457dad40b3f2b38b2ff6cfd7b50f64a2ce` |
-| Arsip .tar.gz | `bfdf42d8f691fde45787bc06db5c3689227f4cadb8f933bd655f05ba3421d438` |
+| Installer .exe | `58ffc68a1b7985f4ffb65f7ab8914c63d0a50408ba0186dd0ff467a2a1ee1354` |
+| Installer .msi | `a85f5763c8a83c637e8ceadcf668fc2c5644abc2d5a40d41b68cdab978a7fe34` |
+| Portable .zip | `b35e07c575dec5cd75300b5751e1715328d3b5876edcf5d3d052e7f36259ac0e` |
+| Paket .deb | `456b410d750cb91e525aa73f0fb73631a6ec5ee5c1211661f5afabff509fe3f5` |
+| Arsip .tar.gz | `34292beb43f7fade9e7ac07443de2b019d641e081c1e0805ae90fb6a6af3b69f` |
 
 ## Memperbarui
 

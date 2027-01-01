@@ -474,7 +474,7 @@
               
                 <div class="VPVersionSelector" id="vp-version-selector">
                   <button type="button" class="button" id="vp-version-button" aria-haspopup="true" aria-expanded="false" aria-controls="vp-version-menu"><span class="text">
-                      <span>v0.23.0</span>
+                      <span>v0.23.1</span>
                       <span class="vpi-chevron-down text-icon"></span>
                     </span>
                   </button>
@@ -487,7 +487,7 @@
 
 
   <a class="VPLink link" href="/sapa/unduh/">
-    <span>v0.23.0</span>
+    <span>v0.23.1</span>
   </a>
 
 
@@ -630,7 +630,7 @@
       
         <div class="VPNavScreenVersion VPNavScreenMenuGroup version" id="vp-nav-screen-version-group">
           <button type="button" class="button" id="vp-nav-screen-version-button" aria-controls="vp-nav-screen-version-items" aria-expanded="false">
-            <span class="button-text">v0.23.0</span>
+            <span class="button-text">v0.23.1</span>
             <span class="vpi-plus button-icon" aria-hidden="true"></span>
           </button>
           <div class="items" id="vp-nav-screen-version-items" aria-hidden="true">
@@ -646,7 +646,7 @@
   
   <div class="item">
     <a class="VPLink link VPNavScreenVersionLink active" href="/sapa/unduh/">
-      <span>v0.23.0</span>
+      <span>v0.23.1</span>
     </a>
   </div>
 
@@ -1049,15 +1049,15 @@
 
 
 
-Versi saat ini: **0.23.0**, untuk Windows dan Linux 64-bit (prosesor Intel atau AMD).
+Versi saat ini: **0.23.1**, untuk Windows dan Linux 64-bit (prosesor Intel atau AMD).
 
 ## Windows
 
 | Berkas | Ukuran | Cocok untuk |
 | --- | --- | --- |
-| [**Installer .exe**](/sapa/files/sapa-v0.23.0-x86_64-pc-windows-msvc-setup.exe) | 30 MB | Kebanyakan orang |
-| [Installer .msi](/sapa/files/sapa-v0.23.0-x86_64-pc-windows-msvc.msi) | 33 MB | Pemasangan lewat kebijakan kantor |
-| [Portable .zip](/sapa/files/sapa-v0.23.0-x86_64-pc-windows-msvc-portable.zip) | 38 MB | Dipakai tanpa dipasang |
+| [**Installer .exe**](/sapa/files/sapa-v0.23.1-x86_64-pc-windows-msvc-setup.exe) | 30 MB | Kebanyakan orang |
+| [Installer .msi](/sapa/files/sapa-v0.23.1-x86_64-pc-windows-msvc.msi) | 33 MB | Pemasangan lewat kebijakan kantor |
+| [Portable .zip](/sapa/files/sapa-v0.23.1-x86_64-pc-windows-msvc-portable.zip) | 38 MB | Dipakai tanpa dipasang |
 
 Pilih satu saja. Jangan memasang `.exe` dan `.msi` sekaligus.
 
@@ -1088,8 +1088,8 @@ tetap disimpan di profil Windows Anda, bukan di folder ini. Lihat
 
 | Berkas | Ukuran | Cocok untuk |
 | --- | --- | --- |
-| [**Paket .deb**](/sapa/files/sapa_0.23.0_amd64.deb) | 34 MB | Debian 12 ke atas, Ubuntu 24.04 ke atas, dan turunannya |
-| [Arsip .tar.gz](/sapa/files/sapa-v0.23.0-x86_64-unknown-linux-gnu.tar.gz) | 44 MB | Distro lain, seperti Fedora dan Arch |
+| [**Paket .deb**](/sapa/files/sapa_0.23.1_amd64.deb) | 34 MB | Debian 12 ke atas, Ubuntu 24.04 ke atas, dan turunannya |
+| [Arsip .tar.gz](/sapa/files/sapa-v0.23.1-x86_64-unknown-linux-gnu.tar.gz) | 44 MB | Distro lain, seperti Fedora dan Arch |
 
 Ubuntu 22.04 tidak didukung, karena PipeWire-nya terlalu lama.
 
@@ -1098,7 +1098,7 @@ Ubuntu 22.04 tidak didukung, karena PipeWire-nya terlalu lama.
 Buka terminal di folder unduhan dan jalankan:
 
 ```sh
-sudo apt install ./sapa_0.23.0_amd64.deb
+sudo apt install ./sapa_0.23.1_amd64.deb
 ```
 
 Setelah itu buka **Sapa** dari menu aplikasi, lalu
@@ -1110,8 +1110,8 @@ Cara ini tidak membutuhkan `sudo`. Sapa dipasang di `~/.local` untuk pengguna An
 saja:
 
 ```sh
-tar xzf sapa-v0.23.0-x86_64-unknown-linux-gnu.tar.gz
-cd sapa-v0.23.0-x86_64-unknown-linux-gnu
+tar xzf sapa-v0.23.1-x86_64-unknown-linux-gnu.tar.gz
+cd sapa-v0.23.1-x86_64-unknown-linux-gnu
 ./packaging/install-user.sh ./sapa
 ```
 
@@ -1138,7 +1138,7 @@ Untuk memastikan unduhan tidak rusak atau diubah, buka PowerShell di folder
 unduhan dan jalankan:
 
 ```powershell
-Get-FileHash .\sapa-v0.23.0-x86_64-pc-windows-msvc-setup.exe
+Get-FileHash .\sapa-v0.23.1-x86_64-pc-windows-msvc-setup.exe
 ```
 
 Di Linux:
@@ -1151,11 +1151,11 @@ Cocokkan hasilnya dengan SHA-256 berikut:
 
 | Berkas | SHA-256 |
 | --- | --- |
-| Installer .exe | `4307115dcdf476047658cda05cc2f130a62cab39069e988c6295419b4013c480` |
-| Installer .msi | `fafe70bc0815532af0b2b283ce1d3096e58012c62b47aaf74dbef47c745f725c` |
-| Portable .zip | `fe69abe160cf9db55e5594480a5beacf2703102d0d31bc7329faf5af2bca9005` |
-| Paket .deb | `7a8027769ff5f635255697f1e7822a457dad40b3f2b38b2ff6cfd7b50f64a2ce` |
-| Arsip .tar.gz | `bfdf42d8f691fde45787bc06db5c3689227f4cadb8f933bd655f05ba3421d438` |
+| Installer .exe | `58ffc68a1b7985f4ffb65f7ab8914c63d0a50408ba0186dd0ff467a2a1ee1354` |
+| Installer .msi | `a85f5763c8a83c637e8ceadcf668fc2c5644abc2d5a40d41b68cdab978a7fe34` |
+| Portable .zip | `b35e07c575dec5cd75300b5751e1715328d3b5876edcf5d3d052e7f36259ac0e` |
+| Paket .deb | `456b410d750cb91e525aa73f0fb73631a6ec5ee5c1211661f5afabff509fe3f5` |
+| Arsip .tar.gz | `34292beb43f7fade9e7ac07443de2b019d641e081c1e0805ae90fb6a6af3b69f` |
 
 ## Memperbarui
 
@@ -1201,7 +1201,7 @@ sudo apt install build-essential cmake perl clang libclang-dev libasound2-dev li
 </textarea>
     
     
-<p>Versi saat ini: <strong>0.23.0</strong>, untuk Windows dan Linux 64-bit (prosesor Intel atau AMD).</p>
+<p>Versi saat ini: <strong>0.23.1</strong>, untuk Windows dan Linux 64-bit (prosesor Intel atau AMD).</p>
 
 <h2 id="windows">Windows</h2>
 
@@ -1215,17 +1215,17 @@ sudo apt install build-essential cmake perl clang libclang-dev libasound2-dev li
   </thead>
   <tbody>
     <tr>
-      <td><a href="/sapa/files/sapa-v0.23.0-x86_64-pc-windows-msvc-setup.exe"><strong>Installer .exe</strong></a></td>
+      <td><a href="/sapa/files/sapa-v0.23.1-x86_64-pc-windows-msvc-setup.exe"><strong>Installer .exe</strong></a></td>
       <td>30 MB</td>
       <td>Kebanyakan orang</td>
     </tr>
     <tr>
-      <td><a href="/sapa/files/sapa-v0.23.0-x86_64-pc-windows-msvc.msi">Installer .msi</a></td>
+      <td><a href="/sapa/files/sapa-v0.23.1-x86_64-pc-windows-msvc.msi">Installer .msi</a></td>
       <td>33 MB</td>
       <td>Pemasangan lewat kebijakan kantor</td>
     </tr>
     <tr>
-      <td><a href="/sapa/files/sapa-v0.23.0-x86_64-pc-windows-msvc-portable.zip">Portable .zip</a></td>
+      <td><a href="/sapa/files/sapa-v0.23.1-x86_64-pc-windows-msvc-portable.zip">Portable .zip</a></td>
       <td>38 MB</td>
       <td>Dipakai tanpa dipasang</td>
     </tr>
@@ -1273,12 +1273,12 @@ tetap disimpan di profil Windows Anda, bukan di folder ini. Lihat
   </thead>
   <tbody>
     <tr>
-      <td><a href="/sapa/files/sapa_0.23.0_amd64.deb"><strong>Paket .deb</strong></a></td>
+      <td><a href="/sapa/files/sapa_0.23.1_amd64.deb"><strong>Paket .deb</strong></a></td>
       <td>34 MB</td>
       <td>Debian 12 ke atas, Ubuntu 24.04 ke atas, dan turunannya</td>
     </tr>
     <tr>
-      <td><a href="/sapa/files/sapa-v0.23.0-x86_64-unknown-linux-gnu.tar.gz">Arsip .tar.gz</a></td>
+      <td><a href="/sapa/files/sapa-v0.23.1-x86_64-unknown-linux-gnu.tar.gz">Arsip .tar.gz</a></td>
       <td>44 MB</td>
       <td>Distro lain, seperti Fedora dan Arch</td>
     </tr>
@@ -1291,7 +1291,7 @@ tetap disimpan di profil Windows Anda, bukan di folder ini. Lihat
 
 <p>Buka terminal di folder unduhan dan jalankan:</p>
 
-<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>apt <span class="nb">install</span> ./sapa_0.23.0_amd64.deb
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>apt <span class="nb">install</span> ./sapa_0.23.1_amd64.deb
 </code></pre></div></div>
 
 <p>Setelah itu buka <strong>Sapa</strong> dari menu aplikasi, lalu
@@ -1302,8 +1302,8 @@ tetap disimpan di profil Windows Anda, bukan di folder ini. Lihat
 <p>Cara ini tidak membutuhkan <code class="language-plaintext highlighter-rouge">sudo</code>. Sapa dipasang di <code class="language-plaintext highlighter-rouge">~/.local</code> untuk pengguna Anda
 saja:</p>
 
-<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">tar </span>xzf sapa-v0.23.0-x86_64-unknown-linux-gnu.tar.gz
-<span class="nb">cd </span>sapa-v0.23.0-x86_64-unknown-linux-gnu
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">tar </span>xzf sapa-v0.23.1-x86_64-unknown-linux-gnu.tar.gz
+<span class="nb">cd </span>sapa-v0.23.1-x86_64-unknown-linux-gnu
 ./packaging/install-user.sh ./sapa
 </code></pre></div></div>
 
@@ -1328,7 +1328,7 @@ masuk lagi ke desktop, lalu buka Sapa kembali:</p>
 <p>Untuk memastikan unduhan tidak rusak atau diubah, buka PowerShell di folder
 unduhan dan jalankan:</p>
 
-<div class="language-powershell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">Get-FileHash</span><span class="w"> </span><span class="o">.</span><span class="nx">\sapa-v0.23.0-x86_64-pc-windows-msvc-setup.exe</span><span class="w">
+<div class="language-powershell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">Get-FileHash</span><span class="w"> </span><span class="o">.</span><span class="nx">\sapa-v0.23.1-x86_64-pc-windows-msvc-setup.exe</span><span class="w">
 </span></code></pre></div></div>
 
 <p>Di Linux:</p>
@@ -1348,23 +1348,23 @@ unduhan dan jalankan:</p>
   <tbody>
     <tr>
       <td>Installer .exe</td>
-      <td><code class="language-plaintext highlighter-rouge">4307115dcdf476047658cda05cc2f130a62cab39069e988c6295419b4013c480</code></td>
+      <td><code class="language-plaintext highlighter-rouge">58ffc68a1b7985f4ffb65f7ab8914c63d0a50408ba0186dd0ff467a2a1ee1354</code></td>
     </tr>
     <tr>
       <td>Installer .msi</td>
-      <td><code class="language-plaintext highlighter-rouge">fafe70bc0815532af0b2b283ce1d3096e58012c62b47aaf74dbef47c745f725c</code></td>
+      <td><code class="language-plaintext highlighter-rouge">a85f5763c8a83c637e8ceadcf668fc2c5644abc2d5a40d41b68cdab978a7fe34</code></td>
     </tr>
     <tr>
       <td>Portable .zip</td>
-      <td><code class="language-plaintext highlighter-rouge">fe69abe160cf9db55e5594480a5beacf2703102d0d31bc7329faf5af2bca9005</code></td>
+      <td><code class="language-plaintext highlighter-rouge">b35e07c575dec5cd75300b5751e1715328d3b5876edcf5d3d052e7f36259ac0e</code></td>
     </tr>
     <tr>
       <td>Paket .deb</td>
-      <td><code class="language-plaintext highlighter-rouge">7a8027769ff5f635255697f1e7822a457dad40b3f2b38b2ff6cfd7b50f64a2ce</code></td>
+      <td><code class="language-plaintext highlighter-rouge">456b410d750cb91e525aa73f0fb73631a6ec5ee5c1211661f5afabff509fe3f5</code></td>
     </tr>
     <tr>
       <td>Arsip .tar.gz</td>
-      <td><code class="language-plaintext highlighter-rouge">bfdf42d8f691fde45787bc06db5c3689227f4cadb8f933bd655f05ba3421d438</code></td>
+      <td><code class="language-plaintext highlighter-rouge">34292beb43f7fade9e7ac07443de2b019d641e081c1e0805ae90fb6a6af3b69f</code></td>
     </tr>
   </tbody>
 </table>

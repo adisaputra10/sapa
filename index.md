@@ -2,11 +2,11 @@
 
 Sapa adalah aplikasi desktop tanpa browser di dalamnya. Tautkan HP Anda, dan semua chat tersedia di komputer.
 
-[Unduh untuk Windows (30 MB)](/sapa/files/sapa-v0.23.0-x86_64-pc-windows-msvc-setup.exe) [Unduh untuk Linux](/sapa/unduh/#linux)
+[Unduh untuk Windows (30 MB)](/sapa/files/sapa-v0.23.1-x86_64-pc-windows-msvc-setup.exe) [Unduh untuk Linux](/sapa/unduh/#linux)
 
 [Cara memasang dan pilihan unduhan lain](/sapa/unduh/)
 
-Versi 0.23.0, Windows dan Linux 64-bit. Gratis dan open source.
+Versi 0.23.1, Windows dan Linux 64-bit. Gratis dan open source.
 
 Sapa dalam mode gelap dengan chat contoh: PDF, dua pesan suara, balasan, dan pratinjau tautan Chat contoh yang sama dalam mode terang
 
