@@ -1,22 +1,22 @@
 # Berkas di folder files/ pada branch gh-pages.
-versi: 0.23.0
+versi: 0.23.1
 setup:
-  file: sapa-v0.23.0-x86_64-pc-windows-msvc-setup.exe
+  file: sapa-v0.23.1-x86_64-pc-windows-msvc-setup.exe
   ukuran: 30 MB
-  sha256: 4307115dcdf476047658cda05cc2f130a62cab39069e988c6295419b4013c480
+  sha256: 58ffc68a1b7985f4ffb65f7ab8914c63d0a50408ba0186dd0ff467a2a1ee1354
 msi:
-  file: sapa-v0.23.0-x86_64-pc-windows-msvc.msi
+  file: sapa-v0.23.1-x86_64-pc-windows-msvc.msi
   ukuran: 33 MB
-  sha256: fafe70bc0815532af0b2b283ce1d3096e58012c62b47aaf74dbef47c745f725c
+  sha256: a85f5763c8a83c637e8ceadcf668fc2c5644abc2d5a40d41b68cdab978a7fe34
 portable:
-  file: sapa-v0.23.0-x86_64-pc-windows-msvc-portable.zip
+  file: sapa-v0.23.1-x86_64-pc-windows-msvc-portable.zip
   ukuran: 38 MB
-  sha256: fe69abe160cf9db55e5594480a5beacf2703102d0d31bc7329faf5af2bca9005
+  sha256: b35e07c575dec5cd75300b5751e1715328d3b5876edcf5d3d052e7f36259ac0e
 deb:
-  file: sapa_0.23.0_amd64.deb
+  file: sapa_0.23.1_amd64.deb
   ukuran: 34 MB
-  sha256: 7a8027769ff5f635255697f1e7822a457dad40b3f2b38b2ff6cfd7b50f64a2ce
+  sha256: 456b410d750cb91e525aa73f0fb73631a6ec5ee5c1211661f5afabff509fe3f5
 tar:
-  file: sapa-v0.23.0-x86_64-unknown-linux-gnu.tar.gz
+  file: sapa-v0.23.1-x86_64-unknown-linux-gnu.tar.gz
   ukuran: 44 MB
-  sha256: bfdf42d8f691fde45787bc06db5c3689227f4cadb8f933bd655f05ba3421d438
+  sha256: 34292beb43f7fade9e7ac07443de2b019d641e081c1e0805ae90fb6a6af3b69f
