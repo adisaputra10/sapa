@@ -33,16 +33,16 @@
 
   function getAppearanceLabel(mode, isDark) {
     if (mode === 'dark') {
-      return 'Appearance: Dark (forced). Click to force light.';
+      return 'Tampilan: gelap. Klik untuk terang.';
     }
 
     if (mode === 'light') {
-      return 'Appearance: Light (forced). Click to follow system.';
+      return 'Tampilan: terang. Klik untuk mengikuti sistem.';
     }
 
     return isDark
-      ? 'Appearance: Auto (system dark). Click to force dark.'
-      : 'Appearance: Auto (system light). Click to force dark.';
+      ? 'Tampilan: mengikuti sistem. Klik untuk gelap.'
+      : 'Tampilan: mengikuti sistem. Klik untuk gelap.';
   }
 
   function applyMode(mode) {
@@ -1430,13 +1430,13 @@
     writeToClipboard(text)
       .then(function () {
         button.classList.add('copied');
-        button.textContent = 'Copied';
+        button.textContent = 'Tersalin';
         if (button._copyTimeout) {
           window.clearTimeout(button._copyTimeout);
         }
         button._copyTimeout = window.setTimeout(function () {
           button.classList.remove('copied');
-          button.textContent = 'Copy';
+          button.textContent = 'Salin';
         }, 2000);
       })
       .catch(function () {
@@ -1502,7 +1502,7 @@
         icon.classList.toggle('vpi-copy', !copied);
         icon.classList.toggle('vpi-check', copied);
       }
-      if (label) label.textContent = copied ? 'Copied' : 'Copy page';
+      if (label) label.textContent = copied ? 'Tersalin' : 'Salin halaman';
     }
 
     writeToClipboard(textarea.value)

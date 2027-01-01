@@ -1,64 +1,56 @@
-# Sapa
+# Sapa: WhatsApp, native dan cepat.
 
-{::nomarkdown}
+Sapa adalah aplikasi desktop tanpa browser di dalamnya. Tautkan HP Anda, dan semua chat tersedia di komputer.
 
-# Sapa: WhatsApp, native and fast.
+[Unduh untuk Windows (30 MB)](/sapa/files/sapa-v0.23.0-x86_64-pc-windows-msvc-setup.exe)
 
-WhatsApp makes no app for Linux, and its Windows app is WhatsApp Web in a browser window. Sapa is a desktop app with no browser inside. Link your phone, and your chats are on your computer.
+[Cara memasang dan pilihan unduhan lain](/sapa/unduh/)
 
-[Build Sapa from source](/sapa/getting-started/)
+Versi 0.23.0, Windows 64-bit. Gratis dan open source.
 
-[Star](https://github.com/adisaputra10/sapa)
+Sapa dalam mode gelap dengan chat contoh: PDF, dua pesan suara, balasan, dan pratinjau tautan Chat contoh yang sama dalam mode terang
 
-Built with [fastframe](https://fastframe.dev)
+## Pasang dalam tiga langkah
 
-Sapa in dark mode with demo chats: a PDF, two voice messages, a quoted reply and a link preview The same demo chat in light mode
+**1.** Unduh dan jalankan installer. Tidak perlu hak administrator.
 
-## Chat without a browser running underneath
+**2.** Buka Sapa dari menu Start. Kode QR akan muncul.
 
-On Linux, WhatsApp means a browser tab or an app that wraps one. On Windows, WhatsApp's own app now [loads WhatsApp Web in Microsoft's WebView2](https://www.notebookcheck.net/WhatsApp-ditches-native-Windows-11-app-in-favor-of-Microsoft-WebView2.1063682.0.html). Sapa speaks WhatsApp's linked-device protocol itself, so there is no web page to load.
+**3.** Di HP, buka WhatsApp, pilih **Perangkat tertaut**, lalu pindai kodenya.
 
-In our Linux test, Sapa used 150 MB of memory. WhatsApp Web in Chromium used 1.13 GB.
+[Panduan lengkap menautkan HP](/sapa/mulai/)
 
-Memory in use, idle (PSS, lower is better)
+## Panggilan berdering di komputer
 
-Sapa 150 MB
+Terima dan lakukan panggilan suara maupun video, lalu pilih mikrofon, speaker, dan kamera untuk tiap panggilan. Panggilan grup juga bisa, sebagai fitur percobaan.
 
-WhatsApp Web in Chromium 1,128 MB
+[Tentang panggilan](/sapa/panduan/#panggilan)
 
-Sapa 0.13.1 and Chromium 152 on one Linux desktop, same account, median of four paired runs, 15 September 2026. [How we measured](/sapa/benchmarks/).
+Contoh panggilan video: gambar lawan bicara memenuhi layar, kamera sendiri di sudut, dan tombol panggilan di bagian bawah
 
-## Calls ring on your computer
+## Semua nomor dalam satu jendela
 
-Answer and place voice and video calls, and pick the microphone, speaker and camera for each one. Group calls work too, as an experiment.
+Tautkan nomor kerja dan nomor pribadi, lalu berpindah dengan mengeklik foto profil Anda. Titik kecil menandakan ada chat belum dibaca di nomor lain.
 
-[Calls in the guide](/sapa/using-sapa/#calls)
+[Menambah nomor lain](/sapa/mulai/#beberapa-nomor)
 
-A demo video call with Ada Lovelace: her video fills the screen, your own camera sits in a corner, and the microphone, camera, speaker and hang-up buttons run along the bottom
+Pengalih akun dengan dua nomor contoh dan pilihan menambah akun
 
-## Every number in one window
+## Riwayat tersimpan di komputer Anda
 
-Link your work and personal numbers and switch with a click on your picture. A dot tells you when another one has unread chats.
+Chat disimpan dalam [arsip terenkripsi](/sapa/pengaturan/#enkripsi-arsip). Gulir ke atas, dan pesan lama diambil dari HP. Anda juga bisa [mengekspor chat](/sapa/panduan/#ekspor-chat), mengunci [chat tertentu dengan kode](/sapa/panduan/#chat-terkunci), atau [seluruh jendela](/sapa/pengaturan/#kunci-aplikasi) dengan kata sandi.
 
-[Link another number](/sapa/getting-started/#link-with-your-phone)
+Dialog ekspor chat dengan pilihan menyertakan lampiran sebagai ZIP
 
-The account switcher open over the rail with two demo numbers, the second showing two unread chats, and Add account below them
+## Tutup jendelanya, tetap terhubung
 
-## Your history stays on your computer
+Sapa tetap berjalan di area notifikasi Windows. Klik notifikasi untuk langsung membuka pesannya, dan jumlah pesan belum dibaca tampil di taskbar.
 
-Chats live in an [encrypted archive](/sapa/settings-and-files/#archive-encryption), its key in your system's keyring. Scroll up and older messages come from your phone. [Export any chat](/sapa/settings-and-files/#chat-exports) as text, with its attachments. Lock [a chat behind a code](/sapa/using-sapa/#locked-chats), or [the whole window](/sapa/settings-and-files/#app-lock) behind a password.
+[Notifikasi dan ikon tray](/sapa/panduan/#notifikasi-dan-ikon-tray)
 
-The Export chat dialog over a demo chat, with the option to include downloaded attachments as a ZIP
+## Tampilan sesuai selera
 
-## Close the window, stay reachable
-
-Sapa keeps running in the tray. A notification opens the chat at the message it announced, and the unread count sits on the taskbar or the Dock.
-
-[Notifications and the tray](/sapa/using-sapa/#notifications-and-the-tray)
-
-## It looks like your desktop
-
-Light, dark or your system's choice. On Omarchy it follows your theme. Or write your own colours in a few lines:
+Terang, gelap, atau mengikuti sistem. Anda juga bisa menulis warna sendiri dalam beberapa baris:
 
 ```
 {
@@ -73,76 +65,54 @@ Light, dark or your system's choice. On Omarchy it follows your theme. Or write 
 }
 ```
 
-[Make a theme](/sapa/themes/#a-first-theme)
+[Membuat tema](/sapa/tema/)
 
-A demo chat with Ada Lovelace in the Nord theme The same chat in the light Catppuccin Latte theme
+Chat contoh dengan tema Nord Chat yang sama dengan tema terang Catppuccin Latte
 
-## The rest of WhatsApp, on your desk
+## Fitur WhatsApp lainnya, di meja Anda
 
-**[Write as on your phone](/sapa/using-sapa/#writing)**
+**[Menulis seperti di HP](/sapa/panduan/#menulis-pesan)**
 
-Formatting, replies, edits, reactions, forwards, stickers, GIFs, polls, and view-once photos and videos.
+Format teks, balasan, edit, reaksi, teruskan, stiker, GIF, polling, serta foto dan video sekali lihat.
 
-**[Media plays where it lands](/sapa/using-sapa/#videos-and-photos)**
+**[Media diputar di chat](/sapa/panduan/#foto-video-dan-berkas)**
 
-Voice messages, videos, round videos, GIFs and animated stickers.
+Pesan suara, video, video bulat, GIF, dan stiker animasi.
 
-**[Answer by voice](/sapa/using-sapa/#voice-messages)**
+**[Membalas dengan suara](/sapa/panduan/#pesan-suara)**
 
-Record from the message field; unheard messages play one after another.
+Rekam dari kolom pesan; pesan yang belum didengar diputar berurutan.
 
-**[Keep chats in order](/sapa/using-sapa/#chats)**
+**[Chat tetap rapi](/sapa/panduan/#mengatur-chat)**
 
-Pins, stars, labels, favorites and mute, in sync with your phone.
+Sematkan, beri bintang, beri label, favoritkan, dan bisukan.
 
-**[Run your groups](/sapa/using-sapa/#chats)**
+**[Mengelola grup](/sapa/panduan/#grup)**
 
-Create them, add people, choose admins and permissions, share the invite link.
+Buat grup, tambah orang, atur admin dan izin, bagikan tautan undangan.
 
-**[Business messages work](/sapa/using-sapa/#interactive-messages)**
+**[Telegram](/sapa/panduan/#telegram)**
 
-Reply buttons and lists send your choice; copy-code buttons copy.
+Masuk dengan nomor HP, baca chat, dan kirim pesan teks. Masih percobaan.
 
-**[Keyboard first](/sapa/using-sapa/#notifications-and-the-tray)**
+## Yang tidak ada di Sapa
 
-Shortcuts for search, switching chats, replying and recording.
+**Mesin browser**
 
-**[Copy a conversation](/sapa/using-sapa/#copying)**
+Tidak ada halaman web yang harus dimuat.
 
-Sweep across messages and paste them with time and sender.
+**Telemetri atau akun khusus Sapa**
 
-**[Screen readers](/sapa/using-sapa/#screen-readers)**
+Sapa tidak mengirim data pemakaian ke pembuatnya.
 
-Move through messages, each read with its sender and time.
+**Bot atau kirim massal**
 
-**[Your language](/sapa/settings-and-files/#settings)**
+WhatsApp memblokir akun yang memakai otomatisasi, jadi Sapa hanya untuk dipakai dengan tangan.
 
-17 of them, English included.
+### Amankah untuk akun saya?
 
-## What Sapa will never add
+Sapa adalah aplikasi tidak resmi. Cara menautkannya sama seperti WhatsApp Web dan Sapa tidak mengirim pesan sendiri, tetapi WhatsApp tetap bisa membatasi akun yang memakai aplikasi tidak resmi. Baca [keamanan akun](/sapa/tentang/#keamanan-akun).
 
-**A browser engine**
+## WhatsApp, native dan cepat.
 
-Nothing to update but the app.
-
-**Telemetry, or an account with us**
-
-Nothing sits between you and WhatsApp.
-
-**Bots or bulk sending**
-
-WhatsApp bans accounts for automation, so Sapa stays a client you use by hand.
-
-### Is it safe for my account?
-
-Sapa is unofficial. It links like WhatsApp Web, sends normal receipts and never sends anything on its own. WhatsApp may still restrict accounts that use unofficial clients. Read more under [account safety](/sapa/what-is-sapa/#account-safety).
-
-Not yet: status posts, communities, screen sharing and creating call links.
-
-## WhatsApp, native and fast.
-
-[Build Sapa from source](/sapa/getting-started/)
-
-
-
-{:/nomarkdown}
+[Unduh Sapa](/sapa/unduh/)

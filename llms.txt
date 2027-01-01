@@ -1,8 +1,8 @@
 # Sapa
 
-> Documentation for Sapa, a native WhatsApp client for chats, voice messages, attachments, and notifications on Linux, macOS, and Windows.
+> Panduan Sapa, aplikasi WhatsApp native untuk chat, pesan suara, lampiran, dan panggilan.
 
-Covers installation, phone linking, everyday use, settings, and the WhatsApp connection. Source is on [GitHub](https://github.com/adisaputra10/sapa).
+Berisi cara mengunduh, memasang, menautkan HP, dan memakai Sapa.
 
 ## Full Documentation
 
@@ -10,21 +10,17 @@ Covers installation, phone linking, everyday use, settings, and the WhatsApp con
 
 ## Overview
 
-- [Sapa: native WhatsApp client for Linux, Mac and Windows](https://adisaputra10.github.io/sapa/): A free, open-source WhatsApp client for Linux, Mac and Windows, with no browser engine inside. Chats, calls, voice messages and several numbers.
+- [Sapa: aplikasi WhatsApp native untuk Windows](https://adisaputra10.github.io/sapa/): Aplikasi WhatsApp gratis dan open source untuk Windows, tanpa mesin browser di dalamnya. Chat, panggilan, pesan suara, dan beberapa nomor.
 
-## Guide
+## Panduan
 
-- [What is Sapa? An Open-Source WhatsApp Client](https://adisaputra10.github.io/sapa/what-is-sapa/): Why Sapa exists, what it supports, and its current limitations.
-- [Download for Linux, macOS, and Windows](https://adisaputra10.github.io/sapa/download/): Get Sapa for Linux, macOS, or Windows, with install instructions for each.
-- [Getting Started](https://adisaputra10.github.io/sapa/getting-started/): Install Sapa, link your phone, and load chat history.
-- [Using Sapa](https://adisaputra10.github.io/sapa/using-sapa/): Send messages, open chats from links, and use attachments, interactive messages, voice messages, and keyboard shortcuts.
-- [WhatsApp for Linux: a Native App](https://adisaputra10.github.io/sapa/whatsapp-on-linux/): WhatsApp has no Linux app. Sapa is a native WhatsApp client for Linux, built from source.
+- [Apa itu Sapa?](https://adisaputra10.github.io/sapa/tentang/): Apa yang bisa dilakukan Sapa, apa yang belum bisa, dan risikonya untuk akun Anda.
+- [Unduh Sapa untuk Windows](https://adisaputra10.github.io/sapa/unduh/): Unduh Sapa untuk Windows, lengkap dengan cara memasang, memperbarui, dan menghapusnya.
+- [Mulai memakai Sapa](https://adisaputra10.github.io/sapa/mulai/): Tautkan HP Anda ke Sapa dan muat riwayat chat.
+- [Memakai Sapa](https://adisaputra10.github.io/sapa/panduan/): Menulis pesan, mengirim berkas, menelepon, mengatur chat, dan notifikasi di Sapa.
 
-## Reference
+## Referensi
 
-- [Settings & Files](https://adisaputra10.github.io/sapa/settings-and-files/): Settings and paths for the archive, configuration, caches, and logs.
-- [How it links](https://adisaputra10.github.io/sapa/how-it-links/): How Sapa links, when it needs the phone, and what it stores locally.
-- [Privacy](https://adisaputra10.github.io/sapa/privacy/): What Sapa stores, which servers it contacts and when, and how to delete everything.
-- [Memory and Startup: Sapa vs WhatsApp Web](https://adisaputra10.github.io/sapa/benchmarks/): Four paired Linux runs comparing idle RAM, first-window timing, and observed chat display. Includes the method and downloadable results.
-- [Making a theme](https://adisaputra10.github.io/sapa/themes/): Write a JSON palette to colour Sapa your way.
-- [Release packaging](https://adisaputra10.github.io/sapa/packaging/): Shared packaging automation and application-specific release definitions.
+- [Pengaturan dan berkas](https://adisaputra10.github.io/sapa/pengaturan/): Pengaturan utama Sapa, lokasi berkasnya di Windows, enkripsi arsip, dan kunci aplikasi.
+- [Privasi](https://adisaputra10.github.io/sapa/privasi/): Apa yang disimpan Sapa, server mana yang dihubungi, dan cara menghapus semuanya.
+- [Membuat tema](https://adisaputra10.github.io/sapa/tema/): Tulis berkas JSON kecil untuk mewarnai Sapa sesuai selera.
