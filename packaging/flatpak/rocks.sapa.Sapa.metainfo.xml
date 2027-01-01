@@ -37,6 +37,9 @@
     <control>keyboard</control>
   </supports>
   <releases>
+    <release version="0.23.1" date="2027-01-01">
+      <url>https://adisaputra10.github.io/sapa/unduh/</url>
+    </release>
     <release version="0.23.0" date="2026-12-27">
       <url>https://github.com/crmne/zapfast/releases/tag/v0.23.0</url>
     </release>

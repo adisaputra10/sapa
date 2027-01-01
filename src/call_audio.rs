@@ -95,6 +95,9 @@ const RETRY: Duration = Duration::from_millis(500);
 const BACKOFF: Duration = Duration::from_millis(5);
 /// How long a microphone may deliver nothing before it is taken for gone and reopened.
 const MIC_SILENT: Duration = Duration::from_secs(1);
+/// How long a microphone just opened may take to deliver its first sample. One redirected over
+/// Remote Desktop can take over a second, and reopening it then only starts the wait again.
+const MIC_STARTUP: Duration = Duration::from_secs(4);
 /// How often the echo canceller says in the log how much echo it takes out.
 const ECHO_REPORT: Duration = Duration::from_secs(10);
 
@@ -447,8 +450,9 @@ impl Mic {
     }
 
     /// The next sample, waiting for it; `None` when the device went away: it failed, or delivered
-    /// nothing for [`MIC_SILENT`].
-    fn next(&mut self) -> Option<f32> {
+    /// nothing for as long as [`mic_patience`] allows. `heard` says whether this stream has
+    /// delivered anything yet. `stop` ends the wait, since whoever sets it waits for this thread.
+    fn next(&mut self, heard: bool, stop: &AtomicBool) -> Option<f32> {
         match self {
             Mic::Real(microphone) => {
                 let started = Instant::now();
@@ -456,7 +460,10 @@ impl Mic {
                     if let Some(sample) = microphone.next() {
                         return Some(sample);
                     }
-                    if microphone.failed() || started.elapsed() >= MIC_SILENT {
+                    if stop.load(Ordering::Relaxed)
+                        || microphone.failed()
+                        || started.elapsed() >= mic_patience(heard)
+                    {
                         return None;
                     }
                     std::thread::sleep(BACKOFF);
@@ -466,6 +473,11 @@ impl Mic {
             Mic::Fake(microphone) => microphone.next(),
         }
     }
+}
+
+/// How long to wait for a microphone's next sample: longer for the first one of a stream.
+fn mic_patience(heard: bool) -> Duration {
+    if heard { MIC_SILENT } else { MIC_STARTUP }
 }
 
 fn open_microphone(device: Option<&str>) -> Result<Mic, String> {
@@ -875,6 +887,7 @@ fn read_microphone(
     let mut reported = Instant::now();
     let mut replaced = 0_usize;
     let mut replaced_logged = Instant::now();
+    let mut heard = false;
     while !stop.load(Ordering::Relaxed) {
         if reported.elapsed() >= ECHO_REPORT {
             reported = Instant::now();
@@ -891,8 +904,11 @@ fn read_microphone(
             return;
         }
         for slot in &mut block {
-            match microphone.next() {
-                Some(sample) => *slot = sample,
+            match microphone.next(heard, stop) {
+                Some(sample) => {
+                    heard = true;
+                    *slot = sample;
+                }
                 // The device went away mid-read.
                 None => return,
             }
@@ -2466,6 +2482,14 @@ mod tests {
         assert!(speaker.played_count() > before, "the call kept playing");
     }
 
+    /// A microphone redirected over Remote Desktop was measured taking 1.15 s to start: it must
+    /// not be taken for gone before then, while one that stops mid-call is reopened quickly.
+    #[test]
+    fn a_slow_microphone_gets_longer_for_its_first_sample_only() {
+        assert!(mic_patience(false) >= Duration::from_secs(3));
+        assert_eq!(mic_patience(true), MIC_SILENT);
+    }
+
     /// Opens the machine's own devices and reads real frames from the microphone.
     /// `cargo test --lib -- --ignored --nocapture call_audio::tests::hardware`
     #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
@@ -2486,10 +2510,17 @@ mod tests {
             let (input, frames) = AudioInput::spawn(target.clone(), &FarEnd::new());
             let started = Instant::now();
             let mut heard = 0;
-            while started.elapsed() < Duration::from_millis(600) {
+            // A microphone redirected over Remote Desktop takes over a second to start, so the
+            // window runs from the first frame.
+            let mut first = None;
+            while first.map_or(
+                started.elapsed() < Duration::from_secs(4),
+                |first: Instant| first.elapsed() < Duration::from_millis(600),
+            ) {
                 match frames.try_recv() {
                     Ok(frame) => {
                         assert_eq!(frame.len(), FRAME_SAMPLES, "the engine's frame size");
+                        first.get_or_insert_with(Instant::now);
                         heard += 1;
                     }
                     Err(_) => std::thread::sleep(Duration::from_millis(10)),

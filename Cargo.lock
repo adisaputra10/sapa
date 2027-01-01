@@ -6852,7 +6852,7 @@ checksum = "c62751faa8bc286982334a082fe125184a29fc89d17775766e4f891b7d726980"
 
 [[package]]
 name = "sapa"
-version = "0.23.0"
+version = "0.23.1"
 dependencies = [
  "aes 0.9.4",
  "anyhow",
