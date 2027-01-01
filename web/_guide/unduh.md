@@ -1,18 +1,18 @@
 ---
 title: Unduh dan pasang
-description: Unduh Sapa untuk Windows, lengkap dengan cara memasang, memperbarui, dan menghapusnya.
+description: Unduh Sapa untuk Windows dan Linux, lengkap dengan cara memasang, memperbarui, dan menghapusnya.
 nav_order: 1
 redirect_from:
   - /download/
 seo:
-  title: Unduh Sapa untuk Windows
+  title: Unduh Sapa untuk Windows dan Linux
 ---
 
 {% assign u = site.data.unduhan %}
 
-Versi saat ini: **{{ u.versi }}**, untuk Windows 64-bit (prosesor Intel atau AMD).
+Versi saat ini: **{{ u.versi }}**, untuk Windows dan Linux 64-bit (prosesor Intel atau AMD).
 
-## Unduhan
+## Windows
 
 | Berkas | Ukuran | Cocok untuk |
 | --- | --- | --- |
@@ -22,10 +22,7 @@ Versi saat ini: **{{ u.versi }}**, untuk Windows 64-bit (prosesor Intel atau AMD
 
 Pilih satu saja. Jangan memasang `.exe` dan `.msi` sekaligus.
 
-Versi Linux dan macOS belum tersedia untuk diunduh. Pengguna Linux dan macOS
-bisa [membangun dari kode sumber](#membangun-dari-kode-sumber).
-
-## Cara memasang dengan installer
+### Cara memasang dengan installer
 
 1. Unduh **Installer .exe** di atas, lalu klik dua kali berkasnya.
 2. Jika muncul **Windows protected your PC**, klik **More info**, lalu **Run
@@ -39,7 +36,7 @@ bisa [membangun dari kode sumber](#membangun-dari-kode-sumber).
 Installer `.msi` dipasang dengan cara yang sama. Pemasangannya bisa selesai tanpa
 menampilkan pesan apa pun; cari **Sapa** di menu Start.
 
-## Cara memakai versi portable
+### Cara memakai versi portable
 
 1. Unduh **Portable .zip**, klik kanan berkasnya, lalu pilih **Extract All**.
 2. Buka folder hasilnya dan jalankan `sapa.exe`.
@@ -47,6 +44,54 @@ menampilkan pesan apa pun; cari **Sapa** di menu Start.
 Biarkan `sapa-portable.txt` tetap di sebelah `sapa.exe`. Chat dan pengaturan
 tetap disimpan di profil Windows Anda, bukan di folder ini. Lihat
 [lokasi berkas]({{ '/pengaturan/#lokasi-berkas' | relative_url }}).
+
+## Linux
+
+| Berkas | Ukuran | Cocok untuk |
+| --- | --- | --- |
+| [**Paket .deb**]({{ u.deb.file | prepend: '/files/' | relative_url }}) | {{ u.deb.ukuran }} | Debian 12 ke atas, Ubuntu 24.04 ke atas, dan turunannya |
+| [Arsip .tar.gz]({{ u.tar.file | prepend: '/files/' | relative_url }}) | {{ u.tar.ukuran }} | Distro lain, seperti Fedora dan Arch |
+
+Ubuntu 22.04 tidak didukung, karena PipeWire-nya terlalu lama.
+
+### Cara memasang paket .deb
+
+Buka terminal di folder unduhan dan jalankan:
+
+```sh
+sudo apt install ./{{ u.deb.file }}
+```
+
+Setelah itu buka **Sapa** dari menu aplikasi, lalu
+[tautkan dengan HP Anda]({{ '/mulai/' | relative_url }}).
+
+### Cara memasang arsip .tar.gz
+
+Cara ini tidak membutuhkan `sudo`. Sapa dipasang di `~/.local` untuk pengguna Anda
+saja:
+
+```sh
+tar xzf {{ u.tar.file }}
+cd {{ u.tar.file | remove: '.tar.gz' }}
+./packaging/install-user.sh ./sapa
+```
+
+Sapa membutuhkan glibc 2.35 atau lebih baru, PipeWire 0.3.53 atau lebih baru, dan ALSA.
+
+### Kalau Sapa meminta keyring dibuka
+
+Sapa menyimpan kunci arsip di Secret Service, yang disediakan GNOME Keyring atau
+KeePassXC. Kalau desktop Anda belum memilikinya, pasang GNOME Keyring, keluar dan
+masuk lagi ke desktop, lalu buka Sapa kembali:
+
+```sh
+sudo apt install gnome-keyring
+```
+
+## macOS
+
+Berkas untuk macOS belum tersedia. Pengguna Mac bisa
+[membangun dari kode sumber](#membangun-dari-kode-sumber).
 
 ## Memeriksa berkas
 
@@ -57,6 +102,12 @@ unduhan dan jalankan:
 Get-FileHash .\{{ u.setup.file }}
 ```
 
+Di Linux:
+
+```sh
+sha256sum sapa*
+```
+
 Cocokkan hasilnya dengan SHA-256 berikut:
 
 | Berkas | SHA-256 |
@@ -64,19 +115,24 @@ Cocokkan hasilnya dengan SHA-256 berikut:
 | Installer .exe | `{{ u.setup.sha256 }}` |
 | Installer .msi | `{{ u.msi.sha256 }}` |
 | Portable .zip | `{{ u.portable.sha256 }}` |
+| Paket .deb | `{{ u.deb.sha256 }}` |
+| Arsip .tar.gz | `{{ u.tar.sha256 }}` |
 
 ## Memperbarui
 
 Sapa belum memeriksa versi baru secara otomatis. Saat ada versi baru di halaman
-ini, unduh dan pasang dengan jenis installer yang sama. Chat dan tautan ke HP
+ini, unduh dan pasang dengan jenis berkas yang sama. Chat dan tautan ke HP
 Anda tetap ada.
 
 ## Menghapus Sapa
 
 1. Kalau chat di komputer ini juga ingin dihapus, buka **Pengaturan > Akun** di
    Sapa dan pilih **Putuskan tautan komputer ini** lebih dulu.
-2. Buka **Settings > Apps > Installed apps** di Windows, cari **Sapa**, lalu
-   pilih **Uninstall**.
+2. Di Windows, buka **Settings > Apps > Installed apps**, cari **Sapa**, lalu
+   pilih **Uninstall**. Di Debian atau Ubuntu, jalankan `sudo apt remove sapa`. Kalau
+   dipasang dari arsip `.tar.gz`, hapus `~/.local/bin/sapa`,
+   `~/.local/share/applications/sapa.desktop`, dan
+   `~/.local/share/icons/hicolor/scalable/apps/sapa.svg`.
 
 Langkah lengkapnya ada di
 [menghapus semua data]({{ '/privasi/#menghapus-semua-data' | relative_url }}).

@@ -54,10 +54,10 @@ and Ukrainian.
 
 ## Install
 
-On Windows, download the installer from the
+On Windows and Linux (x86_64), download an installer or package from the
 [download page](https://adisaputra10.github.io/sapa/unduh/) (in Indonesian).
 
-On Linux and macOS, build Sapa from source with a recent stable
+On macOS, or to build it yourself, build Sapa from source with a recent stable
 [Rust](https://rustup.rs):
 
 ```sh

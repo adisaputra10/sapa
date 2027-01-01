@@ -1,5 +1,5 @@
 # Digabung di atas docs/_config.yml oleh build.sh.
-description: Aplikasi WhatsApp yang ringan dan cepat untuk Windows.
+description: Aplikasi WhatsApp yang ringan dan cepat untuk Windows dan Linux.
 lang: id
 timezone: Asia/Jakarta
 jekyll_vitepress:

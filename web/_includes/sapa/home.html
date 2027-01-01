@@ -5,9 +5,9 @@
   <img class="zf-logo" src="{{ '/assets/images/logo.svg' | relative_url }}" alt="" width="72" height="72">
   <h1><span class="zf-name">Sapa:</span> WhatsApp, native dan&nbsp;cepat.</h1>
   <p class="zf-sub">Sapa adalah aplikasi desktop tanpa browser di dalamnya. Tautkan HP Anda, dan semua chat tersedia di komputer.</p>
-  <p style="margin: 24px auto 0; text-align: center"><a class="VPButton medium brand" href="{{ u.setup.file | prepend: '/files/' | relative_url }}">Unduh untuk Windows ({{ u.setup.ukuran }})</a></p>
+  <p style="margin: 24px auto 0; text-align: center"><a class="VPButton medium brand" href="{{ u.setup.file | prepend: '/files/' | relative_url }}">Unduh untuk Windows ({{ u.setup.ukuran }})</a> <a class="VPButton medium alt" href="{{ '/unduh/#linux' | relative_url }}">Unduh untuk Linux</a></p>
   <p class="zf-more" style="margin: 16px auto 0; text-align: center"><a href="{{ '/unduh/' | relative_url }}">Cara memasang dan pilihan unduhan lain</a></p>
-  <p class="zf-built">Versi {{ u.versi }}, Windows 64-bit. Gratis dan open source.</p>
+  <p class="zf-built">Versi {{ u.versi }}, Windows dan Linux 64-bit. Gratis dan open source.</p>
   <figure class="zf-hero-media">
     <img class="zf-shot zf-dark-only" src="{{ '/assets/images/home/chat-dark.webp' | relative_url }}" width="1200" height="907" alt="Sapa dalam mode gelap dengan chat contoh: PDF, dua pesan suara, balasan, dan pratinjau tautan" fetchpriority="high">
     <img class="zf-shot zf-light-only" src="{{ '/assets/images/home/chat-light.webp' | relative_url }}" width="1200" height="907" alt="Chat contoh yang sama dalam mode terang">
@@ -17,8 +17,8 @@
 <section class="zf-band">
   <h2>Pasang dalam tiga langkah</h2>
   <div>
-    <p><strong>1.</strong> Unduh dan jalankan installer. Tidak perlu hak administrator.</p>
-    <p><strong>2.</strong> Buka Sapa dari menu Start. Kode QR akan muncul.</p>
+    <p><strong>1.</strong> Unduh lalu pasang. Di Windows cukup jalankan installernya; di Linux ada <a href="{{ '/unduh/#linux' | relative_url }}">paket .deb dan .tar.gz</a>.</p>
+    <p><strong>2.</strong> Buka Sapa dari menu aplikasi. Kode QR akan muncul.</p>
     <p><strong>3.</strong> Di HP, buka WhatsApp, pilih <strong>Perangkat tertaut</strong>, lalu pindai kodenya.</p>
     <p class="zf-more"><a href="{{ '/mulai/' | relative_url }}">Panduan lengkap menautkan HP</a></p>
   </div>
@@ -59,7 +59,7 @@
 <section class="zf-band">
   <h2>Tutup jendelanya, tetap terhubung</h2>
   <div>
-    <p>Sapa tetap berjalan di area notifikasi Windows. Klik notifikasi untuk langsung membuka pesannya, dan jumlah pesan belum dibaca tampil di taskbar.</p>
+    <p>Sapa tetap berjalan di area notifikasi. Klik notifikasi untuk langsung membuka pesannya, dan jumlah pesan belum dibaca tampil di taskbar.</p>
     <p class="zf-more"><a href="{{ '/panduan/#notifikasi-dan-ikon-tray' | relative_url }}">Notifikasi dan ikon tray</a></p>
   </div>
 </section>

@@ -8,7 +8,8 @@ redirect_from:
 
 ## Folder tema
 
-Tema adalah berkas JSON kecil di `%APPDATA%\paolino\sapa\config\themes\`. Cara
+Tema adalah berkas JSON kecil di `%APPDATA%\paolino\sapa\config\themes\` di Windows,
+atau `~/.config/sapa/themes/` di Linux. Cara
 tercepat ke sana: **Pengaturan > Tampilan > Buka folder tema**. Berkas `gruvbox.json`
 muncul di pilihan tema sebagai **Gruvbox**.
 

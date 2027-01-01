@@ -93,8 +93,12 @@ dan chat terkunci tidak bisa diekspor.
 ## Notifikasi dan ikon tray
 
 Menutup jendela tidak menghentikan Sapa: aplikasi tetap berjalan di area notifikasi
-Windows. Klik ikonnya untuk membuka jendela lagi. Untuk benar-benar keluar, klik kanan
+(tray). Klik ikonnya untuk membuka jendela lagi. Untuk benar-benar keluar, klik kanan
 ikon itu dan pilih keluar, atau tekan `Ctrl+Q`.
+
+Di Linux, ini hanya berlaku kalau desktop Anda menampilkan ikon tray. GNOME
+membutuhkan ekstensi seperti AppIndicator; tanpa itu, menutup jendela akan mengakhiri
+Sapa.
 
 Klik notifikasi untuk membuka pesannya. Agar isi pesan tidak tampil di layar, matikan
 **Tampilkan isi pesan di notifikasi** di Pengaturan. Untuk chat yang terlalu ramai,

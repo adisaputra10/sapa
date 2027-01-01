@@ -12,3 +12,11 @@ portable:
   file: sapa-v0.23.0-x86_64-pc-windows-msvc-portable.zip
   ukuran: 38 MB
   sha256: fe69abe160cf9db55e5594480a5beacf2703102d0d31bc7329faf5af2bca9005
+deb:
+  file: sapa_0.23.0_amd64.deb
+  ukuran: 34 MB
+  sha256: 7a8027769ff5f635255697f1e7822a457dad40b3f2b38b2ff6cfd7b50f64a2ce
+tar:
+  file: sapa-v0.23.0-x86_64-unknown-linux-gnu.tar.gz
+  ukuran: 44 MB
+  sha256: bfdf42d8f691fde45787bc06db5c3689227f4cadb8f933bd655f05ba3421d438

@@ -40,8 +40,9 @@ Situs web ini dihosting di GitHub Pages dan tidak memasang analitik.
    kunci, dan lampiran di komputer ini dihapus. HP Anda tidak terpengaruh.
 2. Kalau Anda memakai Telegram di Sapa, keluar juga dari halaman Telegram.
 3. Keluar dari Sapa dan hapus pemasangannya.
-4. Hapus folder `%APPDATA%\paolino\sapa` dan `%LOCALAPPDATA%\paolino\sapa`.
-5. Di Windows Credential Manager, hapus entri bernama `rocks.sapa.Sapa`.
+4. Hapus folder `%APPDATA%\paolino\sapa` dan `%LOCALAPPDATA%\paolino\sapa`. Di Linux,
+   hapus `~/.config/sapa`, `~/.local/state/sapa`, dan `~/.cache/sapa`.
+5. Di Windows Credential Manager atau keyring Linux Anda, hapus entri bernama `rocks.sapa.Sapa`.
 
 Berkas yang Anda simpan sendiri dan chat yang Anda ekspor tetap ada sampai Anda
 menghapusnya.
