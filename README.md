@@ -7,6 +7,7 @@
 <p align="center"><strong>WhatsApp, native and fast.</strong><br>A lightweight WhatsApp app for Linux, macOS, and Windows.</p>
 
 <p align="center">
+  <a href="https://adisaputra10.github.io/sapa/unduh/"><strong>Download</strong></a> ·
   <a href="docs/_guide/getting-started.md">Getting started</a> ·
   <a href="docs/_guide/using-sapa.md">User guide</a> ·
   <a href="CONTRIBUTING.md">Contribute</a>
@@ -53,8 +54,11 @@ and Ukrainian.
 
 ## Install
 
-Sapa has no published releases yet, so build it from source with a recent
-stable [Rust](https://rustup.rs):
+On Windows, download the installer from the
+[download page](https://adisaputra10.github.io/sapa/unduh/) (in Indonesian).
+
+On Linux and macOS, build Sapa from source with a recent stable
+[Rust](https://rustup.rs):
 
 ```sh
 git clone https://github.com/adisaputra10/sapa

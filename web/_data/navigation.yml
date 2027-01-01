@@ -1,0 +1,8 @@
+- title: Panduan
+  url: /tentang/
+  collections:
+    - guide
+- title: Referensi
+  url: /pengaturan/
+  collections:
+    - reference

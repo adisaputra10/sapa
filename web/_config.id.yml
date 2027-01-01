@@ -1,0 +1,38 @@
+# Digabung di atas docs/_config.yml oleh build.sh.
+description: Aplikasi WhatsApp yang ringan dan cepat untuk Windows.
+lang: id
+timezone: Asia/Jakarta
+jekyll_vitepress:
+  seo:
+    image:
+      alt: Sapa menampilkan chat berisi foto, pesan suara, balasan, dan pratinjau tautan
+  llms:
+    description: Panduan Sapa, aplikasi WhatsApp native untuk chat, pesan suara, lampiran, dan panggilan.
+    details: Berisi cara mengunduh, memasang, menautkan HP, dan memakai Sapa.
+  nav_cta:
+    text: Unduh
+    url: /unduh/
+  labels:
+    appearance_menu: Tampilan
+    switch_to_dark: Ganti ke tema gelap
+    switch_to_light: Ganti ke tema terang
+    sidebar_menu: Menu
+    outline: Di halaman ini
+    return_to_top: Kembali ke atas
+    skip_to_content: Langsung ke isi
+  footer:
+    message: >-
+      Berbasis <a href="https://github.com/crmne/zapfast">ZapFast</a> karya Carmine Paolino.
+    copyright: >-
+      Sapa adalah proyek independen, tidak berafiliasi dengan atau didukung oleh WhatsApp LLC, Meta, maupun Telegram. WhatsApp adalah merek dagang WhatsApp LLC.
+  doc_footer:
+    previous_label: Halaman sebelumnya
+    next_label: Halaman berikutnya
+  last_updated:
+    enabled: false
+  edit_link:
+    enabled: true
+    pattern: "https://github.com/adisaputra10/sapa/tree/main/web"
+    text: Sunting situs ini di GitHub
+  github_star:
+    text: Bintang

@@ -1,0 +1,14 @@
+# Berkas di folder files/ pada branch gh-pages.
+versi: 0.23.0
+setup:
+  file: sapa-v0.23.0-x86_64-pc-windows-msvc-setup.exe
+  ukuran: 30 MB
+  sha256: 4307115dcdf476047658cda05cc2f130a62cab39069e988c6295419b4013c480
+msi:
+  file: sapa-v0.23.0-x86_64-pc-windows-msvc.msi
+  ukuran: 33 MB
+  sha256: fafe70bc0815532af0b2b283ce1d3096e58012c62b47aaf74dbef47c745f725c
+portable:
+  file: sapa-v0.23.0-x86_64-pc-windows-msvc-portable.zip
+  ukuran: 38 MB
+  sha256: fe69abe160cf9db55e5594480a5beacf2703102d0d31bc7329faf5af2bca9005

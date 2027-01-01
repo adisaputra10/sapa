@@ -1,0 +1,117 @@
+{% assign u = site.data.unduhan %}
+<div class="zf">
+
+<header class="zf-hero">
+  <img class="zf-logo" src="{{ '/assets/images/logo.svg' | relative_url }}" alt="" width="72" height="72">
+  <h1><span class="zf-name">Sapa:</span> WhatsApp, native dan&nbsp;cepat.</h1>
+  <p class="zf-sub">Sapa adalah aplikasi desktop tanpa browser di dalamnya. Tautkan HP Anda, dan semua chat tersedia di komputer.</p>
+  <p style="margin: 24px auto 0; text-align: center"><a class="VPButton medium brand" href="{{ u.setup.file | prepend: '/files/' | relative_url }}">Unduh untuk Windows ({{ u.setup.ukuran }})</a></p>
+  <p class="zf-more" style="margin: 16px auto 0; text-align: center"><a href="{{ '/unduh/' | relative_url }}">Cara memasang dan pilihan unduhan lain</a></p>
+  <p class="zf-built">Versi {{ u.versi }}, Windows 64-bit. Gratis dan open source.</p>
+  <figure class="zf-hero-media">
+    <img class="zf-shot zf-dark-only" src="{{ '/assets/images/home/chat-dark.webp' | relative_url }}" width="1200" height="907" alt="Sapa dalam mode gelap dengan chat contoh: PDF, dua pesan suara, balasan, dan pratinjau tautan" fetchpriority="high">
+    <img class="zf-shot zf-light-only" src="{{ '/assets/images/home/chat-light.webp' | relative_url }}" width="1200" height="907" alt="Chat contoh yang sama dalam mode terang">
+  </figure>
+</header>
+
+<section class="zf-band">
+  <h2>Pasang dalam tiga langkah</h2>
+  <div>
+    <p><strong>1.</strong> Unduh dan jalankan installer. Tidak perlu hak administrator.</p>
+    <p><strong>2.</strong> Buka Sapa dari menu Start. Kode QR akan muncul.</p>
+    <p><strong>3.</strong> Di HP, buka WhatsApp, pilih <strong>Perangkat tertaut</strong>, lalu pindai kodenya.</p>
+    <p class="zf-more"><a href="{{ '/mulai/' | relative_url }}">Panduan lengkap menautkan HP</a></p>
+  </div>
+</section>
+
+<section class="zf-scene">
+  <div class="zf-col">
+    <h2>Panggilan berdering di komputer</h2>
+    <p>Terima dan lakukan panggilan suara maupun video, lalu pilih mikrofon, speaker, dan kamera untuk tiap panggilan. Panggilan grup juga bisa, sebagai fitur percobaan.</p>
+    <p class="zf-more"><a href="{{ '/panduan/#panggilan' | relative_url }}">Tentang panggilan</a></p>
+  </div>
+  <figure class="zf-figure">
+    <img src="{{ '/assets/images/home/call-700.webp' | relative_url }}" srcset="{{ '/assets/images/home/call-700.webp' | relative_url }} 700w, {{ '/assets/images/home/call-1400.webp' | relative_url }} 1400w" sizes="(min-width: 960px) 620px, 100vw" width="700" height="551" loading="lazy" decoding="async" alt="Contoh panggilan video: gambar lawan bicara memenuhi layar, kamera sendiri di sudut, dan tombol panggilan di bagian bawah">
+  </figure>
+</section>
+
+<section class="zf-scene">
+  <div class="zf-col">
+    <h2>Semua nomor dalam satu jendela</h2>
+    <p>Tautkan nomor kerja dan nomor pribadi, lalu berpindah dengan mengeklik foto profil Anda. Titik kecil menandakan ada chat belum dibaca di nomor lain.</p>
+    <p class="zf-more"><a href="{{ '/mulai/#beberapa-nomor' | relative_url }}">Menambah nomor lain</a></p>
+  </div>
+  <figure class="zf-figure">
+    <img src="{{ '/assets/images/home/accounts-700.webp' | relative_url }}" srcset="{{ '/assets/images/home/accounts-700.webp' | relative_url }} 700w, {{ '/assets/images/home/accounts-1400.webp' | relative_url }} 1400w" sizes="(min-width: 960px) 620px, 100vw" width="700" height="537" loading="lazy" decoding="async" alt="Pengalih akun dengan dua nomor contoh dan pilihan menambah akun">
+  </figure>
+</section>
+
+<section class="zf-scene">
+  <div class="zf-col">
+    <h2>Riwayat tersimpan di komputer Anda</h2>
+    <p>Chat disimpan dalam <a href="{{ '/pengaturan/#enkripsi-arsip' | relative_url }}">arsip terenkripsi</a>. Gulir ke atas, dan pesan lama diambil dari HP. Anda juga bisa <a href="{{ '/panduan/#ekspor-chat' | relative_url }}">mengekspor chat</a>, mengunci <a href="{{ '/panduan/#chat-terkunci' | relative_url }}">chat tertentu dengan kode</a>, atau <a href="{{ '/pengaturan/#kunci-aplikasi' | relative_url }}">seluruh jendela</a> dengan kata sandi.</p>
+  </div>
+  <figure class="zf-figure">
+    <img src="{{ '/assets/images/home/export-chat.webp' | relative_url }}" width="1200" height="628" loading="lazy" decoding="async" alt="Dialog ekspor chat dengan pilihan menyertakan lampiran sebagai ZIP">
+  </figure>
+</section>
+
+<section class="zf-band">
+  <h2>Tutup jendelanya, tetap terhubung</h2>
+  <div>
+    <p>Sapa tetap berjalan di area notifikasi Windows. Klik notifikasi untuk langsung membuka pesannya, dan jumlah pesan belum dibaca tampil di taskbar.</p>
+    <p class="zf-more"><a href="{{ '/panduan/#notifikasi-dan-ikon-tray' | relative_url }}">Notifikasi dan ikon tray</a></p>
+  </div>
+</section>
+
+<section class="zf-scene">
+  <div class="zf-col">
+    <h2>Tampilan sesuai selera</h2>
+    <p>Terang, gelap, atau mengikuti sistem. Anda juga bisa menulis warna sendiri dalam beberapa baris:</p>
+<pre class="zf-code"><code>{
+  "base": "dark",
+  "colors": {
+    "window": "#282828",
+    "panel": "#1d2021",
+    "surface": "#32302f",
+    "text": "#ebdbb2",
+    "accent": "#b8bb26"
+  }
+}</code></pre>
+    <p class="zf-more"><a href="{{ '/tema/' | relative_url }}">Membuat tema</a></p>
+  </div>
+  <figure class="zf-themes">
+    <img class="zf-theme-back" src="{{ '/assets/images/home/theme-nord-600.webp' | relative_url }}" srcset="{{ '/assets/images/home/theme-nord-600.webp' | relative_url }} 600w, {{ '/assets/images/home/theme-nord-1200.webp' | relative_url }} 1200w" sizes="(min-width: 960px) 480px, 78vw" width="600" height="375" loading="lazy" decoding="async" alt="Chat contoh dengan tema Nord">
+    <img class="zf-theme-front" src="{{ '/assets/images/home/theme-latte-600.webp' | relative_url }}" srcset="{{ '/assets/images/home/theme-latte-600.webp' | relative_url }} 600w, {{ '/assets/images/home/theme-latte-1200.webp' | relative_url }} 1200w" sizes="(min-width: 960px) 480px, 78vw" width="600" height="375" loading="lazy" decoding="async" alt="Chat yang sama dengan tema terang Catppuccin Latte">
+  </figure>
+</section>
+
+<section class="zf-rest">
+  <h2>Fitur WhatsApp lainnya, di meja Anda</h2>
+  <dl>
+    <div><dt><a href="{{ '/panduan/#menulis-pesan' | relative_url }}">Menulis seperti di HP</a></dt><dd>Format teks, balasan, edit, reaksi, teruskan, stiker, GIF, polling, serta foto dan video sekali lihat.</dd></div>
+    <div><dt><a href="{{ '/panduan/#foto-video-dan-berkas' | relative_url }}">Media diputar di chat</a></dt><dd>Pesan suara, video, video bulat, GIF, dan stiker animasi.</dd></div>
+    <div><dt><a href="{{ '/panduan/#pesan-suara' | relative_url }}">Membalas dengan suara</a></dt><dd>Rekam dari kolom pesan; pesan yang belum didengar diputar berurutan.</dd></div>
+    <div><dt><a href="{{ '/panduan/#mengatur-chat' | relative_url }}">Chat tetap rapi</a></dt><dd>Sematkan, beri bintang, beri label, favoritkan, dan bisukan.</dd></div>
+    <div><dt><a href="{{ '/panduan/#grup' | relative_url }}">Mengelola grup</a></dt><dd>Buat grup, tambah orang, atur admin dan izin, bagikan tautan undangan.</dd></div>
+    <div><dt><a href="{{ '/panduan/#telegram' | relative_url }}">Telegram</a></dt><dd>Masuk dengan nomor HP, baca chat, dan kirim pesan teks. Masih percobaan.</dd></div>
+  </dl>
+</section>
+
+<section class="zf-never">
+  <h2>Yang tidak ada di Sapa</h2>
+  <dl>
+    <div><dt>Mesin browser</dt><dd>Tidak ada halaman web yang harus dimuat.</dd></div>
+    <div><dt>Telemetri atau akun khusus Sapa</dt><dd>Sapa tidak mengirim data pemakaian ke pembuatnya.</dd></div>
+    <div><dt>Bot atau kirim massal</dt><dd>WhatsApp memblokir akun yang memakai otomatisasi, jadi Sapa hanya untuk dipakai dengan tangan.</dd></div>
+  </dl>
+  <h3>Amankah untuk akun saya?</h3>
+  <p>Sapa adalah aplikasi tidak resmi. Cara menautkannya sama seperti WhatsApp Web dan Sapa tidak mengirim pesan sendiri, tetapi WhatsApp tetap bisa membatasi akun yang memakai aplikasi tidak resmi. Baca <a href="{{ '/tentang/#keamanan-akun' | relative_url }}">keamanan akun</a>.</p>
+</section>
+
+<section class="zf-close">
+  <h2>WhatsApp, native dan cepat.</h2>
+  <p style="margin: 24px auto 0; text-align: center"><a class="VPButton medium brand" href="{{ '/unduh/' | relative_url }}">Unduh Sapa</a></p>
+</section>
+
+</div>
